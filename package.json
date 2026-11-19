@@ -1,0 +1,31 @@
+{
+  "name": "zantova-ppt",
+  "version": "1.0.0",
+  "description": "Interactive Pitch Deck & Presentation for ZANTOVA (TypeScript Edition).",
+  "main": "script.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "start": "node src/server.ts",
+    "server": "node server.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ferrrrrdinand/zantova-ppt-.git"
+  },
+  "keywords": [
+    "presentation",
+    "pitch-deck",
+    "typescript",
+    "mqtt",
+    "realtime-sync"
+  ],
+  "author": "Ferrrrrdinand",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}
