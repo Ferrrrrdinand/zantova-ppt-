@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 01: Celestial Morph - Dark/Light Toggle</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="demo-wrapper">
+        <header class="demo-header">
+            <span class="badge">MODULE 01 // PLUG & PLAY</span>
+            <h1>Celestial Morph Toggle</h1>
+            <p>Morfisme SVG halus antara Matahari 8-sinar dan Bulan Sabit kawah kosmis dengan rotasi sudut dinamis.</p>
+        </header>
+
+        <!-- ===== THE PLUG & PLAY TOGGLE BUTTON COMPONENT ===== -->
+        <div class="toggle-container">
+            <button class="celestial-toggle" id="themeToggle" aria-label="Toggle Mode Gelap dan Terang">
+                <svg class="celestial-svg" viewBox="0 0 100 100" width="64" height="64">
+                    <defs>
+                        <mask id="moonMask">
+                            <rect x="0" y="0" width="100" height="100" fill="#ffffff" />
+                            <circle class="mask-cutout" cx="72" cy="28" r="30" fill="#000000" />
+                        </mask>
+                    </defs>
+
+                    <!-- Sun Rays -->
+                    <g class="sun-rays">
+                        <line x1="50" y1="12" x2="50" y2="4" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+                        <line x1="50" y1="88" x2="50" y2="96" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+                        <line x1="12" y1="50" x2="4" y2="50" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+                        <line x1="88" y1="50" x2="96" y2="50" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+                        <line x1="23" y1="23" x2="17" y2="17" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+                        <line x1="77" y1="77" x2="83" y2="83" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+                        <line x1="23" y1="77" x2="17" y2="83" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+                        <line x1="77" y1="23" x2="83" y2="17" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+                    </g>
+
+                    <!-- Core Celestial Body -->
+                    <circle class="celestial-body" cx="50" cy="50" r="26" fill="currentColor" mask="url(#moonMask)" />
+
+                    <!-- Tiny Celestial Stars (Active in Dark Mode) -->
+                    <circle class="star star-1" cx="24" cy="30" r="2.5" fill="currentColor" />
+                    <circle class="star star-2" cx="30" cy="74" r="2" fill="currentColor" />
+                    <circle class="star star-3" cx="76" cy="70" r="3" fill="currentColor" />
+                </svg>
+            </button>
+            <span class="toggle-status" id="modeLabel">Mode Terang Aktif</span>
+        </div>
+
+        <!-- Sample Content Card to Demonstrate Theme Application -->
+        <div class="demo-card">
+            <div class="card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <h3>Uji Coba Tema Halaman</h3>
+            <p>Klik tombol di atas untuk melihat transisi tema secara instan di seluruh elemen halaman. Preferensi tersimpan otomatis di browser.</p>
+            <div class="card-meta">
+                <span><i class="fa-solid fa-code"></i> Data Attribute: <code>data-theme</code></span>
+                <span><i class="fa-solid fa-floppy-disk"></i> Storage: <code>localStorage</code></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

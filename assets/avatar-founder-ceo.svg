@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGradCEO" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1338"/>
+      <stop offset="50%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0B0F1A"/>
+    </linearGradient>
+    <linearGradient id="glowCEO" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <filter id="shadowCEO" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#8B5CF6" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  
+  <!-- Background with border -->
+  <rect width="300" height="300" rx="36" fill="url(#bgGradCEO)"/>
+  <rect width="296" height="296" x="2" y="2" rx="34" fill="none" stroke="url(#glowCEO)" stroke-width="2" opacity="0.6"/>
+
+  <!-- Ambient glowing orb behind avatar -->
+  <circle cx="150" cy="120" r="70" fill="#8B5CF6" opacity="0.25" filter="url(#shadowCEO)"/>
+
+  <!-- Stylized Person Avatar: Founder & CEO -->
+  <!-- Shoulders / Jacket -->
+  <path d="M70 260 C70 205, 110 185, 150 185 C190 185, 230 205, 230 260 Z" fill="#1E293B"/>
+  <path d="M100 260 L150 195 L200 260 Z" fill="#334155"/>
+  <path d="M135 260 L150 205 L165 260 Z" fill="url(#glowCEO)"/>
+  
+  <!-- Head & Hair -->
+  <circle cx="150" cy="125" r="46" fill="#F1F5F9"/>
+  <!-- Modern Hair -->
+  <path d="M104 125 C102 85, 125 70, 150 70 C178 70, 198 82, 196 122 C188 95, 168 88, 145 92 C125 95, 110 108, 104 125 Z" fill="#0F172A"/>
+
+  <!-- Badge / Monogram -->
+  <g transform="translate(195, 20)">
+    <rect width="85" height="28" rx="14" fill="#8B5CF6" opacity="0.9"/>
+    <text x="42.5" y="18" fill="#FFFFFF" font-family="'Sora', sans-serif" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1">CEO</text>
+  </g>
+</svg>
+

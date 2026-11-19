@@ -1,0 +1,267 @@
+/* ==========================================================================
+   MODULE 04: MINIMALIST PILL SLIDE - STYLESHEET
+   Plug & Play Dark/Light Mode Switch
+   ========================================================================== */
+
+/* Light Theme */
+:root, [data-theme="light"] {
+    --bg-page: #f8fafc;
+    --bg-card: #ffffff;
+    --border-card: #e2e8f0;
+    --text-primary: #0f172a;
+    --text-muted: #64748b;
+    --track-bg: #e2e8f0;
+    --track-border: #cbd5e1;
+    --thumb-bg: #ffffff;
+    --thumb-color: #f59e0b;
+    --thumb-shadow: 0 4px 12px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08);
+    --slot-active: #f59e0b;
+    --slot-dim: #94a3b8;
+    --badge-bg: #f1f5f9;
+    --badge-color: #475569;
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+    --bg-page: #0b0f19;
+    --bg-card: #111827;
+    --border-card: #1f2937;
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --track-bg: #1e293b;
+    --track-border: #334155;
+    --thumb-bg: #0f172a;
+    --thumb-color: #38bdf8;
+    --thumb-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    --slot-active: #38bdf8;
+    --slot-dim: #475569;
+    --badge-bg: #1e293b;
+    --badge-color: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.demo-wrapper {
+    max-width: 500px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 32px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 12px;
+    background: var(--badge-bg);
+    color: var(--badge-color);
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 999px;
+    letter-spacing: 0.8px;
+    margin-bottom: 12px;
+}
+
+.demo-header h1 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+}
+
+.demo-header p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   MINIMALIST PILL SLIDER
+   ========================================================================== */
+.pill-slider-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.pill-slider {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    outline: none;
+}
+
+.pill-track {
+    width: 96px;
+    height: 48px;
+    background: var(--track-bg);
+    border: 1px solid var(--track-border);
+    border-radius: 999px;
+    position: relative;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.pill-slot {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    z-index: 1;
+    transition: color 0.3s ease;
+}
+
+.slot-light {
+    color: var(--slot-active);
+}
+
+.slot-dark {
+    color: var(--slot-dim);
+}
+
+.pill-thumb {
+    width: 40px;
+    height: 40px;
+    background: var(--thumb-bg);
+    border-radius: 50%;
+    position: absolute;
+    top: 3px;
+    left: 4px;
+    z-index: 2;
+    box-shadow: var(--thumb-shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.3s ease;
+}
+
+.thumb-icon-wrap {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    color: var(--thumb-color);
+}
+
+.thumb-icon-sun, .thumb-icon-moon {
+    position: absolute;
+    transition: all 0.3s ease;
+}
+
+/* Light Theme States */
+[data-theme="light"] .pill-thumb {
+    transform: translateX(0);
+}
+[data-theme="light"] .thumb-icon-sun {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+[data-theme="light"] .thumb-icon-moon {
+    opacity: 0;
+    transform: scale(0.3) rotate(-90deg);
+}
+[data-theme="light"] .slot-light {
+    color: transparent;
+}
+[data-theme="light"] .slot-dark {
+    color: var(--slot-dim);
+}
+
+/* Dark Theme States */
+[data-theme="dark"] .pill-thumb {
+    transform: translateX(46px);
+}
+[data-theme="dark"] .thumb-icon-sun {
+    opacity: 0;
+    transform: scale(0.3) rotate(90deg);
+}
+[data-theme="dark"] .thumb-icon-moon {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+[data-theme="dark"] .slot-light {
+    color: var(--slot-dim);
+}
+[data-theme="dark"] .slot-dark {
+    color: transparent;
+}
+
+.pill-label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* Demo Card */
+.demo-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 20px;
+    padding: 26px 24px;
+    width: 100%;
+    text-align: left;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease;
+}
+
+.card-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--track-bg);
+    color: var(--thumb-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+}
+
+.demo-card h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.demo-card p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin-bottom: 18px;
+}
+
+.card-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-card);
+    padding-top: 14px;
+}

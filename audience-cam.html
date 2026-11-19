@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>ZANTOVA — Live Student Stage Camera</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Sora:wght@700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- REAL-TIME CROSS-DEVICE SYNC ENGINE -->
+    <script src="assets/paho-mqtt.min.js"></script>
+    <script src="zantova-sync.js"></script>
+
+    <style>
+        :root {
+            --bg: #040711;
+            --surface: #0A0F1D;
+            --card: rgba(14, 20, 36, 0.88);
+            --purple: #8B5CF6;
+            --purple-glow: rgba(139, 92, 246, 0.45);
+            --pink: #EC4899;
+            --pink-glow: rgba(236, 72, 153, 0.45);
+            --blue: #3B82F6;
+            --cyan: #06B6D4;
+            --cyan-glow: rgba(6, 182, 212, 0.45);
+            --emerald: #10B981;
+            --white: #FFFFFF;
+            --text-muted: #94A3B8;
+            --border: rgba(255, 255, 255, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--white);
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 16px 14px;
+            overflow-x: hidden;
+            position: relative;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.28) 0%, transparent 60%),
+                radial-gradient(circle at 50% 100%, rgba(6, 182, 212, 0.2) 0%, transparent 55%);
+            background-attachment: fixed;
+        }
+
+        .portal-container {
+            width: 100%;
+            max-width: 440px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            padding: 20px 18px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 35px rgba(139, 92, 246, 0.22);
+            backdrop-filter: blur(16px);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            margin: auto 0;
+        }
+
+        /* Dual-Tab Mobile Nav */
+        .mobile-app-nav-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background: rgba(4, 8, 18, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 4px;
+            margin-bottom: 16px;
+        }
+
+        .nav-tab-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #94A3B8;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.25s ease;
+        }
+
+        .nav-tab-item.active {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.35) 0%, rgba(99, 102, 241, 0.35) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.5);
+            color: #FFF;
+            box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3);
+        }
+
+        .nav-tab-item:hover:not(.active) {
+            color: #E2E8F0;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .portal-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .portal-logo {
+            width: 32px;
+            height: auto;
+            filter: drop-shadow(0 0 10px var(--purple-glow));
+        }
+
+        .portal-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            background: linear-gradient(135deg, #FFF 0%, #C4B5FD 60%, #93C5FD 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .portal-badge {
+            display: inline-block;
+            font-family: 'Poppins', sans-serif;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--cyan);
+            background: rgba(6, 182, 212, 0.14);
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            padding: 3px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        /* Live Sync Pill */
+        .sync-status-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            background: rgba(10, 15, 29, 0.7);
+            color: #F59E0B;
+            margin: 0 auto 14px auto;
+            letter-spacing: 0.03em;
+            transition: all 0.3s ease;
+        }
+
+        .portal-desc {
+            font-size: 12.5px;
+            color: #CBD5E1;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        /* Slot Selector */
+        .slot-selector-section {
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #E2E8F0;
+            margin-bottom: 8px;
+            letter-spacing: 0.02em;
+        }
+
+        .slot-cards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .slot-card-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 12px 10px;
+            color: #94A3B8;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .slot-card-btn .slot-icon {
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+
+        .slot-card-btn .slot-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #FFF;
+        }
+
+        .slot-card-btn .slot-sub {
+            font-size: 10px;
+            color: #94A3B8;
+        }
+
+        .slot-card-btn.active {
+            background: linear-gradient(145deg, rgba(139, 92, 246, 0.25) 0%, rgba(99, 102, 241, 0.25) 100%);
+            border-color: #8B5CF6;
+            color: #FFF;
+            box-shadow: 0 0 18px rgba(139, 92, 246, 0.35);
+        }
+
+        .slot-card-btn.active .slot-sub {
+            color: #C4B5FD;
+            font-weight: 600;
+        }
+
+        .slot-card-btn.active::after {
+            content: '✓ DIPILIH';
+            position: absolute;
+            top: -6px;
+            right: 8px;
+            background: #10B981;
+            color: #FFF;
+            font-size: 8.5px;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 999px;
+            box-shadow: 0 2px 6px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Camera Viewport */
+        .camera-viewport-wrap {
+            position: relative;
+            width: 100%;
+            height: 270px;
+            background: #000;
+            border-radius: 20px;
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            overflow: hidden;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        #cameraVideo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1);
+        }
+
+        #cameraVideo.back-cam {
+            transform: none;
+        }
+
+        #capturedPreview {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            display: none;
+        }
+
+        #photoCanvas {
+            display: none;
+        }
+
+        /* Cyberpunk Viewfinder HUD */
+        .camera-hud-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hud-corner {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border-color: #06B6D4;
+            border-style: solid;
+            pointer-events: none;
+        }
+
+        .hud-corner.top-left {
+            top: 14px;
+            left: 14px;
+            border-width: 2.5px 0 0 2.5px;
+            border-top-left-radius: 8px;
+        }
+
+        .hud-corner.top-right {
+            top: 14px;
+            right: 14px;
+            border-width: 2.5px 2.5px 0 0;
+            border-top-right-radius: 8px;
+        }
+
+        .hud-corner.bottom-left {
+            bottom: 14px;
+            left: 14px;
+            border-width: 0 0 2.5px 2.5px;
+            border-bottom-left-radius: 8px;
+        }
+
+        .hud-corner.bottom-right {
+            bottom: 14px;
+            right: 14px;
+            border-width: 0 2.5px 2.5px 0;
+            border-bottom-right-radius: 8px;
+        }
+
+        .hud-reticle-circle {
+            width: 130px;
+            height: 130px;
+            border: 1.5px dashed rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .btn-flip-cam {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(10, 15, 29, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #FFF;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            z-index: 5;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-flip-cam:active {
+            transform: scale(0.92);
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #CBD5E1;
+            margin-bottom: 6px;
+        }
+
+        .input-icon-wrap {
+            position: relative;
+        }
+
+        .input-icon-wrap .input-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 15px;
+            color: #94A3B8;
+        }
+
+        .form-input {
+            width: 100%;
+            background: rgba(14, 20, 36, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 12px;
+            padding: 11px 14px 11px 36px;
+            color: var(--white);
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        .form-input:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 12px var(--purple-glow);
+        }
+
+        /* Camera Controls & Shutter */
+        .camera-actions-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .btn-gallery-trigger {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #E2E8F0;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-gallery-trigger:active {
+            transform: scale(0.92);
+        }
+
+        .shutter-btn-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .shutter-outer-ring {
+            position: absolute;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 2px solid rgba(139, 92, 246, 0.5);
+            animation: shutterPulse 2s infinite ease-in-out;
+        }
+
+        @keyframes shutterPulse {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.1); opacity: 1; border-color: #06B6D4; }
+        }
+
+        .btn-shutter {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
+            border: 3px solid #FFF;
+            color: #FFF;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.6);
+            transition: transform 0.15s ease, background 0.2s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-shutter:active {
+            transform: scale(0.9);
+            background: #06B6D4;
+        }
+
+        /* Post-Capture Buttons */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
+            border: none;
+            border-radius: 14px;
+            padding: 13px;
+            color: var(--white);
+            font-family: 'Poppins', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        .btn-pink {
+            background: linear-gradient(135deg, #EC4899 0%, #BE185D 100%);
+            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 12px;
+            padding: 11px;
+            color: #CBD5E1;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.14);
+            color: var(--white);
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        /* Success Box */
+        .success-box {
+            display: none;
+            padding: 14px 4px;
+            text-align: center;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .success-icon {
+            font-size: 54px;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: bounceIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); opacity: 0; }
+            70% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .success-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+            color: #10B981;
+            margin-bottom: 8px;
+        }
+
+        .success-desc {
+            font-size: 12.5px;
+            color: #CBD5E1;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .success-notice-pill {
+            display: inline-block;
+            background: rgba(6, 182, 212, 0.12);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 12px;
+            padding: 8px 12px;
+            font-size: 11.5px;
+            color: #67E8F9;
+            margin-bottom: 18px;
+            line-height: 1.45;
+        }
+
+        /* Official Channels */
+        .portal-social-channels {
+            margin-top: 14px;
+            padding: 12px 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .social-title {
+            font-size: 10px;
+            font-weight: 700;
+            color: #94A3B8;
+            letter-spacing: 0.08em;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .social-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 4px;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .social-link:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-container">
+        <!-- TOP APP BAR NAVIGATION -->
+        <div class="mobile-app-nav-tabs">
+            <a href="audience-cam.html" class="nav-tab-item active">
+                <span>📸 Kamera Selfie</span>
+            </a>
+            <a href="audience-hearts.html" class="nav-tab-item">
+                <span>💖 Misi 5.000 Hati</span>
+            </a>
+        </div>
+
+        <!-- BRAND HEADER -->
+        <div class="portal-brand">
+            <img src="assets/symbol.png" alt="ZANTOVA Logo" class="portal-logo">
+            <span class="portal-title">ZANTOVA</span>
+        </div>
+
+        <span class="portal-badge">📸 LIVE STUDENT STAGE CAMERA</span>
+
+        <!-- LIVE SYNC INDICATOR -->
+        <div id="syncStatusBadge" class="sync-status-badge">
+            <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#F59E0B;margin-right:6px;"></span>Menghubungkan ke Presentasi...
+        </div>
+
+        <p class="portal-desc">
+            Ambil selfie Anda untuk mengisi <strong>2 Slot Panggung Mahasiswa</strong> yang akan dibuka secara spesial di Slide 20!
+        </p>
+
+        <!-- CAMERA FORM & VIEWPORT -->
+        <div id="cameraMainSection">
+            <!-- PILIH SLOT MAHASISWA -->
+            <div class="slot-selector-section">
+                <div class="section-label">
+                    <span>1. Pilih Slot Mahasiswa:</span>
+                    <span style="font-size: 10.5px; color: var(--cyan);">Tersedia 2 Slot</span>
+                </div>
+                <div class="slot-cards-grid">
+                    <button type="button" class="slot-card-btn active" data-slot="1" id="slotCardBtn1">
+                        <span class="slot-icon">🎓</span>
+                        <span class="slot-title">Mahasiswa #1</span>
+                        <span class="slot-sub">Panggung Hadiah</span>
+                    </button>
+                    <button type="button" class="slot-card-btn" data-slot="2" id="slotCardBtn2">
+                        <span class="slot-icon">✨</span>
+                        <span class="slot-title">Mahasiswa #2</span>
+                        <span class="slot-sub">Panggung Hadiah</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- KAMERA / VIEWPORT FOTO -->
+            <div class="camera-viewport-wrap">
+                <video id="cameraVideo" autoplay playsinline muted></video>
+                <img id="capturedPreview" alt="Preview Foto">
+                
+                <!-- VIEWPORT HUD -->
+                <div id="cameraGuide" class="camera-hud-overlay">
+                    <div class="hud-corner top-left"></div>
+                    <div class="hud-corner top-right"></div>
+                    <div class="hud-corner bottom-left"></div>
+                    <div class="hud-corner bottom-right"></div>
+                    <div class="hud-reticle-circle"></div>
+                </div>
+
+                <!-- FLIP CAMERA BUTTON -->
+                <button type="button" id="btnFlipCam" class="btn-flip-cam" title="Ganti Kamera Depan/Belakang">
+                    <span>🔄</span> <span>Kamera</span>
+                </button>
+
+                <canvas id="photoCanvas" width="480" height="480"></canvas>
+            </div>
+
+            <!-- INPUT NAMA SELFIE (Tampil saat preview maupun sebelum jepret) -->
+            <div class="form-group">
+                <label class="form-label" for="studentName">2. Nama / Panggilan &amp; Jurusan:</label>
+                <div class="input-icon-wrap">
+                    <span class="input-icon">👤</span>
+                    <input type="text" id="studentName" class="form-input" placeholder="Contoh: Budi Santoso - TI '23" maxlength="40" required>
+                </div>
+            </div>
+
+            <!-- SHUTTER ACTIONS (Sebelum Jepret) -->
+            <div id="captureControlsRow" class="camera-actions-row">
+                <label for="fileInput" class="btn-gallery-trigger" title="Ambil dari Galeri HP">
+                    <span>📁</span>
+                </label>
+                <div class="shutter-btn-wrap">
+                    <div class="shutter-outer-ring"></div>
+                    <button type="button" id="snapBtn" class="btn-shutter" title="Jepret Foto">
+                        <span>📸</span>
+                    </button>
+                </div>
+                <button type="button" id="btnRefreshCam" class="btn-gallery-trigger" title="Refresh Kamera">
+                    <span>⚡</span>
+                </button>
+            </div>
+
+            <!-- REVIEW & SEND ACTIONS (Setelah Jepret) -->
+            <div id="postCaptureControls" class="btn-group" style="display: none;">
+                <button type="button" id="sendBtn" class="btn-primary">
+                    <span>📸 Kirim Foto ke Layar Presentasi</span>
+                </button>
+                <button type="button" id="retakeBtn" class="btn-secondary">
+                    <span>🔄 Ambil Ulang Selfie</span>
+                </button>
+            </div>
+
+            <input type="file" id="fileInput" accept="image/*" capture="user">
+        </div>
+
+        <!-- SUCCESS VIEW FOTO -->
+        <div id="selfieSuccessSection" class="success-box">
+            <div class="success-icon">🎉</div>
+            <h2 class="success-title">Foto Berhasil Masuk!</h2>
+            <p class="success-desc">
+                Terima kasih, <strong id="successStudentName" style="color: var(--cyan);">Rekan Mahasiswa</strong>!<br>
+                Foto Anda telah aman tersimpan di sistem ZANTOVA.
+            </p>
+            <div class="success-notice-pill">
+                ✨ <strong>Foto Anda akan dibuka secara spesial di Slide 20 (Kotak Hadiah Penutup)!</strong>
+            </div>
+            <a href="audience-hearts.html" class="btn-primary btn-pink" style="text-decoration: none; width: 100%; margin-bottom: 10px;">
+                <span>💖 Lanjut ke Misi 5.000 Hati &amp; Tanya Jawab ▶</span>
+            </a>
+            <button type="button" id="resetBtn" class="btn-secondary" style="width: 100%;">
+                Ganti Slot / Kirim Foto Baru
+            </button>
+        </div>
+
+        <!-- KANAL MEDIA RESMI ZANTOVA -->
+        <div class="portal-social-channels">
+            <div class="social-title">🌐 KANAL RESMI ZANTOVA</div>
+            <div class="social-grid">
+                <a href="https://zantova.my.id/" target="_blank" rel="noopener noreferrer" class="social-link" style="background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.3);">
+                    <span style="font-size: 16px;">🌐</span>
+                    <span style="font-size: 10px; font-weight: 700; color: #C4B5FD;">Website</span>
+                </a>
+                <a href="https://www.instagram.com/zantova.officiall?stkn=cm5naGQ1cHc2cGd6" target="_blank" rel="noopener noreferrer" class="social-link" style="background: rgba(244, 114, 182, 0.1); border: 1px solid rgba(244, 114, 182, 0.3);">
+                    <span style="font-size: 16px;">📸</span>
+                    <span style="font-size: 10px; font-weight: 700; color: #F472B6;">Instagram</span>
+                </a>
+                <a href="https://www.tiktok.com/@zantova.id?_r=1&amp;_t=ZS-99cXsbwW97h" target="_blank" rel="noopener noreferrer" class="social-link" style="background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3);">
+                    <span style="font-size: 16px;">🎵</span>
+                    <span style="font-size: 10px; font-weight: 700; color: #67E8F9;">TikTok</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const video = document.getElementById("cameraVideo");
+            const canvas = document.getElementById("photoCanvas");
+            const preview = document.getElementById("capturedPreview");
+            const guide = document.getElementById("cameraGuide");
+            const snapBtn = document.getElementById("snapBtn");
+            const retakeBtn = document.getElementById("retakeBtn");
+            const sendBtn = document.getElementById("sendBtn");
+            const fileInput = document.getElementById("fileInput");
+            const btnFlipCam = document.getElementById("btnFlipCam");
+            const btnRefreshCam = document.getElementById("btnRefreshCam");
+            const captureControlsRow = document.getElementById("captureControlsRow");
+            const postCaptureControls = document.getElementById("postCaptureControls");
+            const slotCardButtons = document.querySelectorAll(".slot-card-btn");
+            const cameraMainSection = document.getElementById("cameraMainSection");
+            const selfieSuccessSection = document.getElementById("selfieSuccessSection");
+            const successStudentName = document.getElementById("successStudentName");
+            const studentNameInput = document.getElementById("studentName");
+            const resetBtn = document.getElementById("resetBtn");
+
+            let currentSlot = 1;
+            let currentStream = null;
+            let photoDataUrl = null;
+            let currentFacingMode = "user"; // "user" (front) or "environment" (back)
+
+            // Slot button selection
+            slotCardButtons.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    slotCardButtons.forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    currentSlot = parseInt(btn.dataset.slot, 10) || 1;
+                });
+            });
+
+            // Start Camera Stream
+            async function startCamera() {
+                if (currentStream) {
+                    currentStream.getTracks().forEach(track => track.stop());
+                }
+                try {
+                    const constraints = {
+                        video: {
+                            facingMode: { ideal: currentFacingMode },
+                            width: { ideal: 640 },
+                            height: { ideal: 640 }
+                        },
+                        audio: false
+                    };
+                    currentStream = await navigator.mediaDevices.getUserMedia(constraints);
+                    video.srcObject = currentStream;
+                    video.classList.toggle("back-cam", currentFacingMode === "environment");
+                } catch (err) {
+                    console.warn("Camera permission denied or not available:", err);
+                }
+            }
+
+            // Flip Camera Toggle
+            if (btnFlipCam) {
+                btnFlipCam.addEventListener("click", () => {
+                    currentFacingMode = (currentFacingMode === "user") ? "environment" : "user";
+                    startCamera();
+                });
+            }
+
+            if (btnRefreshCam) {
+                btnRefreshCam.addEventListener("click", () => {
+                    startCamera();
+                });
+            }
+
+            // Snap photo (Otomatis dikompresi agar instan dikirim via Wi-Fi/4G)
+            snapBtn.addEventListener("click", async () => {
+                if (!video.videoWidth) {
+                    fileInput.click();
+                    return;
+                }
+                try {
+                    snapBtn.disabled = true;
+                    photoDataUrl = await ZantovaSync.compressPhoto(video, 480, 0.72);
+                    preview.src = photoDataUrl;
+                    preview.style.display = "block";
+                    video.style.display = "none";
+                    guide.style.display = "none";
+                    if (btnFlipCam) btnFlipCam.style.display = "none";
+                    captureControlsRow.style.display = "none";
+                    postCaptureControls.style.display = "flex";
+                } catch (err) {
+                    console.error("Gagal memproses foto kamera:", err);
+                    // Fallback manual snapshot
+                    const size = Math.min(video.videoWidth, video.videoHeight);
+                    canvas.width = Math.min(size, 480);
+                    canvas.height = Math.min(size, 480);
+                    const ctx = canvas.getContext("2d");
+                    if (currentFacingMode === "user") {
+                        ctx.translate(canvas.width, 0);
+                        ctx.scale(-1, 1);
+                    }
+                    const sx = (video.videoWidth - size) / 2;
+                    const sy = (video.videoHeight - size) / 2;
+                    ctx.drawImage(video, sx, sy, size, size, 0, 0, canvas.width, canvas.height);
+                    photoDataUrl = canvas.toDataURL("image/jpeg", 0.72);
+                    preview.src = photoDataUrl;
+                    preview.style.display = "block";
+                    video.style.display = "none";
+                    guide.style.display = "none";
+                    if (btnFlipCam) btnFlipCam.style.display = "none";
+                    captureControlsRow.style.display = "none";
+                    postCaptureControls.style.display = "flex";
+                } finally {
+                    snapBtn.disabled = false;
+                }
+            });
+
+            // Retake photo
+            retakeBtn.addEventListener("click", () => {
+                photoDataUrl = null;
+                preview.style.display = "none";
+                video.style.display = "block";
+                guide.style.display = "flex";
+                if (btnFlipCam) btnFlipCam.style.display = "inline-flex";
+                captureControlsRow.style.display = "flex";
+                postCaptureControls.style.display = "none";
+            });
+
+            // File upload fallback
+            fileInput.addEventListener("change", (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = async (evt) => {
+                    try {
+                        photoDataUrl = await ZantovaSync.compressPhoto(evt.target.result, 480, 0.72);
+                        preview.src = photoDataUrl;
+                        preview.style.display = "block";
+                        video.style.display = "none";
+                        guide.style.display = "none";
+                        if (btnFlipCam) btnFlipCam.style.display = "none";
+                        captureControlsRow.style.display = "none";
+                        postCaptureControls.style.display = "flex";
+                    } catch(err) {
+                        const img = new Image();
+                        img.onload = () => {
+                            const size = Math.min(img.width, img.height);
+                            canvas.width = Math.min(size, 480);
+                            canvas.height = Math.min(size, 480);
+                            const ctx = canvas.getContext("2d");
+                            const sx = (img.width - size) / 2;
+                            const sy = (img.height - size) / 2;
+                            ctx.drawImage(img, sx, sy, size, size, 0, 0, canvas.width, canvas.height);
+                            photoDataUrl = canvas.toDataURL("image/jpeg", 0.72);
+                            preview.src = photoDataUrl;
+                            preview.style.display = "block";
+                            video.style.display = "none";
+                            guide.style.display = "none";
+                            if (btnFlipCam) btnFlipCam.style.display = "none";
+                            captureControlsRow.style.display = "none";
+                            postCaptureControls.style.display = "flex";
+                        };
+                        img.src = evt.target.result;
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+
+            // Send photo to presentation (Multi-Layer Real-Time Bridge)
+            sendBtn.addEventListener("click", () => {
+                const name = studentNameInput.value.trim() || ("Mahasiswa #" + currentSlot);
+                if (!photoDataUrl) {
+                    alert("Silakan ambil foto terlebih dahulu!");
+                    return;
+                }
+
+                sendBtn.disabled = true;
+                sendBtn.innerHTML = `<span>⏳ Mengirim ke Layar Presentasi...</span>`;
+
+                const payload = {
+                    type: "ZANTOVA_AUDIENCE_PHOTO",
+                    slot: currentSlot,
+                    name: name,
+                    photo: photoDataUrl,
+                    timestamp: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
+                };
+
+                // Kirim via Multi-Transport Real-Time Engine (Cloud MQTT + BroadcastChannel + LocalStorage)
+                if (window.ZantovaSync) {
+                    ZantovaSync.send(payload);
+                }
+
+                // Simpan ke local storage juga sebagai backup
+                try {
+                    localStorage.setItem("zantova_audience_photo_slot_" + currentSlot, JSON.stringify(payload));
+                    localStorage.setItem("zantova_audience_photo_latest", JSON.stringify(payload));
+                } catch (e) {}
+
+                if (navigator.vibrate) navigator.vibrate([40, 60, 40]);
+
+                setTimeout(() => {
+                    sendBtn.disabled = false;
+                    sendBtn.innerHTML = `<span>📸 Kirim Foto ke Layar Presentasi</span>`;
+                    successStudentName.textContent = name;
+                    cameraMainSection.style.display = "none";
+                    selfieSuccessSection.style.display = "block";
+                }, 350);
+            });
+
+            resetBtn.addEventListener("click", () => {
+                selfieSuccessSection.style.display = "none";
+                cameraMainSection.style.display = "block";
+                retakeBtn.click();
+            });
+
+            /* =========================================================
+               SISTEM RESET FOTO MAHASISWA DARI LAPTOP PRESENTER
+               ========================================================= */
+            function showMobileCameraResetNotice(message) {
+                let notice = document.getElementById("mobileCameraResetBanner");
+                if (!notice) {
+                    notice = document.createElement("div");
+                    notice.id = "mobileCameraResetBanner";
+                    notice.style.cssText = `
+                        position: fixed;
+                        top: 14px;
+                        left: 14px;
+                        right: 14px;
+                        background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%);
+                        border: 1px solid rgba(255, 255, 255, 0.35);
+                        border-radius: 14px;
+                        padding: 12px 14px;
+                        color: #FFF;
+                        font-family: 'Poppins', sans-serif;
+                        font-size: 12px;
+                        font-weight: 700;
+                        text-align: center;
+                        box-shadow: 0 10px 30px rgba(239, 68, 68, 0.6);
+                        z-index: 99999;
+                        animation: slideDown 0.3s ease;
+                    `;
+                    document.body.appendChild(notice);
+                }
+                notice.innerHTML = message || "🔄 <strong>SLOT FOTO DIRESET OLEH PRESENTER:</strong><br>Kamera telah disiapkan kembali. Silakan ambil selfie baru!";
+                notice.style.display = "block";
+                setTimeout(() => {
+                    if (notice) notice.style.display = "none";
+                }, 5000);
+            }
+
+            function handlePhotosResetRemote(slot) {
+                photoDataUrl = null;
+                preview.src = "";
+                preview.style.display = "none";
+                video.style.display = "block";
+                guide.style.display = "flex";
+                if (btnFlipCam) btnFlipCam.style.display = "inline-flex";
+                captureControlsRow.style.display = "flex";
+                postCaptureControls.style.display = "none";
+
+                selfieSuccessSection.style.display = "none";
+                cameraMainSection.style.display = "block";
+
+                const slotText = (slot === 1 || slot === 2) ? `Slot #${slot}` : "Semua Slot";
+                showMobileCameraResetNotice(`🔄 <strong>PRESENTER MERESET FOTO (${slotText}):</strong><br>Slot panggung telah dibersihkan. Silakan jepret selfie baru!`);
+            }
+
+            // Inisialisasi ZantovaSync Listener
+            if (window.ZantovaSync) {
+                ZantovaSync.init({
+                    onMessage: (data) => {
+                        if (data && (data.type === "ZANTOVA_PHOTOS_RESET" || data.type === "ZANTOFA_PHOTOS_RESET")) {
+                            handlePhotosResetRemote(data.slot);
+                        }
+                    }
+                });
+            }
+
+            // Real-time listener via BroadcastChannel
+            try {
+                const bc = new BroadcastChannel("zantova_audience_cam");
+                bc.addEventListener("message", (evt) => {
+                    if (evt.data && (evt.data.type === "ZANTOVA_PHOTOS_RESET" || evt.data.type === "ZANTOFA_PHOTOS_RESET")) {
+                        handlePhotosResetRemote(evt.data.slot);
+                    }
+                });
+            } catch(e) {}
+
+            // Cross-tab / cross-window storage event listener
+            window.addEventListener("storage", (e) => {
+                if (e.key === "zantova_photos_reset_trigger" || e.key === "zantova_photos_reset_event" || e.key === "zantofa_photos_reset_trigger") {
+                    handlePhotosResetRemote("all");
+                }
+            });
+
+            // Sinkronisasi saat REFRESH halaman audience-cam:
+            selfieSuccessSection.style.display = "none";
+            cameraMainSection.style.display = "block";
+            preview.style.display = "none";
+            video.style.display = "block";
+            guide.style.display = "flex";
+            if (btnFlipCam) btnFlipCam.style.display = "inline-flex";
+            captureControlsRow.style.display = "flex";
+            postCaptureControls.style.display = "none";
+
+            // Start camera on page load
+            startCamera();
+        })();
+    </script>
+</body>
+</html>

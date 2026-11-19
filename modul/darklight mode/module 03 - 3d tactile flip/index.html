@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 03: 3D Tactile Flip - Dark/Light Toggle</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="demo-wrapper">
+        <header class="demo-header">
+            <span class="badge">MODULE 03 // 3D SKEUOMORPHIC</span>
+            <h1>3D Tactile Rocker Switch</h1>
+            <p>Saklar rocker fisik 3D dengan perspektif realistis, kedalaman bayangan dinamis, dan efek pantulan cahaya.</p>
+        </header>
+
+        <!-- ===== 3D TACTILE SWITCH COMPONENT ===== -->
+        <div class="switch-stage">
+            <button class="tactile-switch" id="themeToggle" aria-label="Toggle 3D Switch">
+                <div class="switch-base">
+                    <div class="rocker-plate">
+                        <div class="rocker-face face-light">
+                            <i class="fa-solid fa-sun"></i>
+                            <span>DAY</span>
+                        </div>
+                        <div class="rocker-divider"></div>
+                        <div class="rocker-face face-dark">
+                            <i class="fa-solid fa-moon"></i>
+                            <span>NIGHT</span>
+                        </div>
+                    </div>
+                </div>
+            </button>
+            <div class="tactile-status" id="modeLabel">Saklar: Posisi Terang (DAY)</div>
+        </div>
+
+        <!-- Demo Card -->
+        <div class="demo-card">
+            <div class="card-icon"><i class="fa-solid fa-cube"></i></div>
+            <h3>Sensasi Taktil Berkelas</h3>
+            <p>Memberikan kesan interaktif yang sangat memuaskan (*satisfying tactile feedback*) saat ditekan pada website e-commerce, dashboard modern, ataupun landing page.</p>
+            <div class="card-meta">
+                <span><i class="fa-solid fa-layer-group"></i> Pure CSS 3D Transforms</span>
+                <span><i class="fa-solid fa-bolt"></i> Plug & Play Ready</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

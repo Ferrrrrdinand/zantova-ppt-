@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 05: Day Night Horizon - Dark/Light Toggle</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="demo-wrapper">
+        <header class="demo-header">
+            <span class="badge">MODULE 05 // LIVING HORIZON</span>
+            <h1>Day & Night Horizon</h1>
+            <p>Jendela panorama atmosferik: awan berarak di siang hari berganti rasi bintang dan bulan saat malam tiba.</p>
+        </header>
+
+        <!-- ===== DAY NIGHT HORIZON SWITCH ===== -->
+        <div class="horizon-switch-box">
+            <button class="horizon-toggle" id="themeToggle" aria-label="Toggle Day Night Horizon">
+                <!-- Sky Background -->
+                <div class="sky-background">
+                    <!-- Clouds (Day) -->
+                    <div class="cloud cloud-1"></div>
+                    <div class="cloud cloud-2"></div>
+                    <div class="cloud cloud-3"></div>
+
+                    <!-- Stars (Night) -->
+                    <div class="star-cluster">
+                        <span class="sky-star s1"></span>
+                        <span class="sky-star s2"></span>
+                        <span class="sky-star s3"></span>
+                        <span class="sky-star s4"></span>
+                        <span class="sky-star s5"></span>
+                    </div>
+                </div>
+
+                <!-- Celestial Orb (Sun/Moon) -->
+                <div class="celestial-orb">
+                    <div class="sun-face"></div>
+                    <div class="moon-craters">
+                        <span class="crater c1"></span>
+                        <span class="crater c2"></span>
+                        <span class="crater c3"></span>
+                    </div>
+                </div>
+            </button>
+            <span class="horizon-status" id="modeLabel">Suasana: Siang Cerah (Day)</span>
+        </div>
+
+        <!-- Demo Card -->
+        <div class="demo-card">
+            <div class="card-icon"><i class="fa-solid fa-cloud-sun"></i></div>
+            <h3>Animasi Alam yang Hidup</h3>
+            <p>Sangat cocok untuk website pariwisata, e-commerce fashion, majalah online, atau landing page kreatif yang ingin memikat pengunjung dalam pandangan pertama.</p>
+            <div class="card-meta">
+                <span><i class="fa-solid fa-wand-magic-sparkles"></i> Pure CSS Sky Motion</span>
+                <span><i class="fa-solid fa-mobile"></i> Ultra Lightweight</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,466 @@
+/* ==========================================================================
+   BUSINESS PRO DASHBOARD - STYLESHEET
+   Commercial Loading Page Template
+   ========================================================================== */
+
+:root {
+    --bg-dark: #090d16;
+    --card-bg: #0f172a;
+    --card-border: #1e293b;
+    --card-border-hover: #334155;
+    --primary-blue: #3b82f6;
+    --primary-indigo: #6366f1;
+    --accent-emerald: #10b981;
+    --text-heading: #f8fafc;
+    --text-body: #94a3b8;
+    --text-muted: #64748b;
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --shadow-pro: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    font-family: var(--font-primary);
+    color: var(--text-heading);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ==========================================================================
+   MESH GRID BACKGROUND
+   ========================================================================== */
+.biz-mesh-grid {
+    position: fixed;
+    inset: 0;
+    background-image: 
+        linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+    background-size: 36px 36px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.biz-mesh-grid::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 40%, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+}
+
+/* ==========================================================================
+   LOADER OVERLAY & CARD
+   ========================================================================== */
+#biz-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(9, 13, 22, 0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.7s;
+}
+
+#biz-loader.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.biz-card {
+    position: relative;
+    z-index: 10;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 36px 36px 30px;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: var(--shadow-pro);
+    transition: var(--transition);
+}
+
+.biz-card:hover {
+    border-color: var(--card-border-hover);
+}
+
+/* Header Telemetry */
+.biz-meta-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    margin-bottom: 24px;
+}
+
+.biz-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--primary-blue);
+    letter-spacing: 0.5px;
+}
+
+.live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-emerald);
+    box-shadow: 0 0 8px var(--accent-emerald);
+    animation: livePulse 1.8s infinite;
+}
+
+@keyframes livePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.biz-telemetry {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.biz-telemetry strong {
+    color: var(--text-body);
+}
+
+.biz-telemetry .sep {
+    margin: 0 4px;
+    opacity: 0.4;
+}
+
+/* Spinner Box */
+.biz-spinner-box {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.biz-spinner-ring {
+    position: absolute;
+    inset: 0;
+    border: 3px solid rgba(59, 130, 246, 0.15);
+    border-top-color: var(--primary-blue);
+    border-right-color: var(--primary-indigo);
+    border-radius: 50%;
+    animation: bizSpin 1.2s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
+}
+
+.biz-center-logo {
+    font-size: 1.6rem;
+    color: var(--primary-blue);
+    animation: logoBreathe 2s ease-in-out infinite alternate;
+}
+
+@keyframes bizSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes logoBreathe {
+    0% { transform: scale(0.92); opacity: 0.8; }
+    100% { transform: scale(1.08); opacity: 1; }
+}
+
+/* Title & Descriptions */
+.biz-header {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.biz-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-heading);
+    margin-bottom: 6px;
+}
+
+.biz-desc {
+    font-size: 0.82rem;
+    color: var(--text-body);
+    line-height: 1.45;
+}
+
+/* Progress Bar */
+.biz-progress-wrapper {
+    margin-bottom: 24px;
+}
+
+.biz-progress-track {
+    width: 100%;
+    height: 6px;
+    background: #1e293b;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.biz-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-blue), var(--primary-indigo));
+    border-radius: 999px;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+    transition: width 0.1s linear;
+}
+
+.biz-progress-labels {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+}
+
+.biz-status-text {
+    color: var(--text-body);
+    font-weight: 500;
+    min-height: 18px;
+}
+
+.biz-percent {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+/* Step Verification Checklist */
+.biz-steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+    padding: 14px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 14px;
+}
+
+.step-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+
+.step-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #1e293b;
+    border: 1px solid #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    color: transparent;
+    transition: var(--transition);
+}
+
+.step-item.active {
+    color: var(--text-heading);
+}
+
+.step-item.active .step-icon {
+    border-color: var(--primary-blue);
+    background: rgba(59, 130, 246, 0.15);
+    color: var(--primary-blue);
+}
+
+.step-item.completed {
+    color: var(--text-body);
+}
+
+.step-item.completed .step-icon {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: var(--accent-emerald);
+    color: var(--accent-emerald);
+}
+
+/* Mode Toggle */
+.biz-controls {
+    display: flex;
+    justify-content: center;
+}
+
+.biz-btn-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--card-border);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.biz-btn-control:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-heading);
+}
+
+.biz-btn-control.active {
+    background: rgba(59, 130, 246, 0.15);
+    border-color: var(--primary-blue);
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   REVEALED DASHBOARD HERO
+   ========================================================================== */
+.page-content {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.loaded .page-content {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.dashboard-preview-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 48px 40px;
+    max-width: 680px;
+    width: 100%;
+    text-align: center;
+    box-shadow: var(--shadow-pro);
+}
+
+.dashboard-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: var(--accent-emerald);
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 999px;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+}
+
+.dashboard-preview-card h1 {
+    font-size: 2.1rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+}
+
+.dashboard-preview-card p {
+    color: var(--text-body);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Stats mini grid */
+.stats-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.stat-mini-card {
+    background: #090d16;
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.stat-title {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.stat-value {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.text-green { color: var(--accent-emerald); }
+.text-blue { color: var(--primary-blue); }
+.text-purple { color: #a855f7; }
+
+.biz-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--primary-blue), var(--primary-indigo));
+    border: none;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 13px 28px;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+    transition: var(--transition);
+}
+
+.biz-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(59, 130, 246, 0.4);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 640px) {
+    .biz-card {
+        padding: 28px 20px 24px;
+    }
+    .stats-preview-grid {
+        grid-template-columns: 1fr;
+    }
+    .dashboard-preview-card h1 {
+        font-size: 1.6rem;
+    }
+}

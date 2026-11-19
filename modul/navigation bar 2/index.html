@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Indicator Navigation</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <nav class="navigation">
+        <ul>
+            <li class="list-item">
+                <a href="#">
+                    <span class="icon"><i data-lucide="home"></i></span>
+                    <span class="text">Home</span>
+                </a>
+            </li>
+            <li class="list-item active">
+                <a href="#">
+                    <span class="icon"><i data-lucide="user"></i></span>
+                    <span class="text">Profile</span>
+                </a>
+            </li>
+            <li class="list-item">
+                <a href="#">
+                    <span class="icon"><i data-lucide="briefcase"></i></span>
+                    <span class="text">Project</span>
+                </a>
+            </li>
+            <li class="list-item">
+                <a href="#">
+                    <span class="icon"><i data-lucide="award"></i></span>
+                    <span class="text">Experience</span>
+                </a>
+            </li>
+            <li class="list-item">
+                <a href="#">
+                    <span class="icon"><i data-lucide="mail"></i></span>
+                    <span class="text">Contact</span>
+                </a>
+            </li>
+            <li class="list-item search-item">
+                <a href="#">
+                    <span class="icon"><i data-lucide="search"></i></span>
+                    <span class="text"><input type="text" class="search-input" placeholder="Cari..."></span>
+                </a>
+            </li>
+            <div class="indicator"></div>
+        </ul>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>

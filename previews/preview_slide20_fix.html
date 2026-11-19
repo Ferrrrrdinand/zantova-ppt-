@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview Slide 20 Fix</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        body {
+            margin: 0;
+            background: #040711;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            color: #FFF;
+        }
+        .preview-viewport {
+            width: 1280px;
+            height: 720px; /* Exact 16:9 720p viewport */
+            border: 2px dashed #8B5CF6;
+            position: relative;
+            background: #080E1E;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .fake-topbar {
+            height: 50px;
+            background: rgba(15, 23, 42, 0.9);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 12px;
+            color: #94A3B8;
+        }
+        .fake-bottombar {
+            height: 50px;
+            background: rgba(15, 23, 42, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            font-size: 12px;
+            color: #94A3B8;
+        }
+        .presentation-slide {
+            position: relative !important;
+            opacity: 1 !important;
+            pointer-events: auto !important;
+            transform: none !important;
+            flex: 1;
+            height: calc(100% - 100px);
+        }
+    </style>
+</head>
+<body>
+    <div style="margin-bottom: 10px; font-size: 14px; color: #A78BFA;">
+        Simulasi Layar Presenter 16:9 (1280 x 720px) — Cek apakah Slide 20 muat 100% tanpa terpotong
+    </div>
+
+    <div class="preview-viewport" id="viewport">
+        <div class="fake-topbar">Topbar Presentasi (50px)</div>
+        
+        <section class="presentation-slide" id="slide20Partnership" data-title="20 / Kemitraan: Peluang Kerja Sama & Apresiasi">
+                <div class="slide-inner">
+                    <div class="slide-header">
+                        <div class="section-number-pill">20 / KEMITRAAN &amp; APRESIASI</div>
+                        <h2 class="slide-heading">Mari Membangun Masa Depan Bersama</h2>
+                        <p class="slide-subheading">Bergabunglah bersama kami membangun ekonomi kreatif yang mandiri dan berdaya saing global.</p>
+                    </div>
+
+                    
+                    <!-- ZONA MYSTERY GIFT & APRESIASI LIVE REKAN MAHASISWA -->
+                    <div class="ask-audience-spotlight" id="finalAudienceSpotlight">
+                        <!-- TAHAP 1: KOTAK HADIAH TERKUNCI (0 / 1.000 HATI) -->
+                        <div class="gift-locked-stage" id="giftLockedStage">
+                            <div class="gift-locked-header">
+                                <span class="spotlight-badge badge-gold">🎁 MYSTERY GIFT TERKUNCI</span>
+                                <h3 class="spotlight-title">Buka Hadiah Kejutan Bersama Rekan Mahasiswa!</h3>
+                                <p class="spotlight-subtitle">Scan QR dengan smartphone Anda dan ketuk tombol hati (❤️) bersama-sama untuk mengumpulkan <strong>1.000 Hati</strong>. Kotak hadiah akan otomatis terbuka!</p>
+                            </div>
+
+                            <div class="gift-interactive-grid">
+                                <!-- KARTU KOTAK HADIAH & METER PROGRESS -->
+                                <div class="gift-box-card" id="giftBoxCard">
+                                    <div class="gift-box-visual">
+                                        <div class="gift-box-glow"></div>
+                                        <div class="gift-emoji-wrap">
+                                            <span class="gift-emoji" id="giftBoxEmoji">🎁</span>
+                                        </div>
+                                        <div class="gift-lock-badge" id="giftLockBadge">🔒</div>
+                                    </div>
+                                    <div class="gift-meter-details">
+                                        <div class="gift-meter-title">PROGRESS PENGUMPULAN HATI AUDIENS</div>
+                                        <div class="gift-count-wrap">
+                                            <span class="gift-count-val" id="giftCurrentCount">0</span>
+                                            <span class="gift-count-target">/ 1.000</span>
+                                            <span class="gift-heart-pulse">❤️</span>
+                                        </div>
+                                        <div class="gift-progress-track">
+                                            <div class="gift-progress-bar" id="giftProgressBar" style="width: 0%;"></div>
+                                        </div>
+                                        <div class="gift-status-label" id="giftStatusLabel">
+                                            Menunggu kiriman hati dari para mahasiswa di ruangan...
+                                        </div>
+                                        <!-- KONTROL CADANGAN PRESENTER -->
+                                        <div class="gift-presenter-actions">
+                                            <button type="button" class="gift-ctrl-btn" id="btnGiftAdd50Hearts" title="Tambah 50 Hati">+50 Hati</button>
+                                            <button type="button" class="gift-ctrl-btn" id="btnGiftAdd100Hearts" title="Tambah 100 Hati">+100 Hati</button>
+                                            <button type="button" class="gift-ctrl-btn gift-btn-unlock" id="btnGiftInstantUnlock" title="Buka Hadiah Sekarang">⚡ Buka Hadiah</button>
+                                            <button type="button" class="gift-ctrl-btn gift-btn-danger" id="btnGiftMasterReset" title="Reset Seluruh Hati ke 0 (Perlu PIN)">🗑️ Reset (PIN)</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- QR SCAN CARD UNTUK AUDIENS -->
+                                <div class="gift-qr-card">
+                                    <div class="gift-qr-inner">
+                                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;data=audience-hearts.html" alt="Scan QR Hati" class="gift-qr-img gift-dynamic-qr" id="giftDeckQrImg">
+                                        <div class="gift-qr-scanner-line"></div>
+                                    </div>
+                                    <span class="gift-qr-pill">SCAN DI SINI</span>
+                                    <p class="gift-qr-desc">Scan di HP &amp; tap 1.000 hati untuk membuka kotak hadiah</p>
+                                    <a href="audience-hearts.html" target="_blank" class="direct-hearts-link" style="color: #F472B6; font-size: 11px; font-weight: 600; text-decoration: underline; margin-top: 4px; display: inline-block;">Buka Halaman Misi Hati Manual ↗</a>
+                                    <button type="button" class="btn-configure-qr-host" id="btnConfigureQrHostSlide20" style="font-size: 10px; padding: 3px 8px; margin-top: 4px;">⚙️ Atur IP Wi-Fi (<span class="current-qr-host-label">10.163.6.64:5501</span>)</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAHAP 2: KOTAK HADIAH TERBUKA (MENAMPILKAN 2 FOTO MAHASISWA) -->
+                        <div class="gift-unlocked-stage" id="giftUnlockedStage" style="display: none;">
+                            <div class="gift-unlocked-banner">
+                                <div class="unlocked-fanfare-icon">🎉</div>
+                                <div class="unlocked-fanfare-text">
+                                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                                        <span class="spotlight-badge badge-green">✨ 1.000 HATI TERCAPAI! HADIAH TERBUKA</span>
+                                    </div>
+                                    <h3 class="spotlight-title" style="margin-bottom: 2px;">Inilah 2 Rekan Mahasiswa Spesial Kita Hari Ini!</h3>
+                                    <p class="spotlight-subtitle" style="margin-bottom: 0;">Terima kasih atas partisipasi aktif seluruh rekan mahasiswa yang telah bergabung di awal presentasi.</p>
+                                </div>
+                                <div style="display: flex; gap: 8px; align-items: center;">
+                                    <button type="button" class="gift-relock-btn btn-danger-action" id="btnDeleteAllPhotos" title="Hapus Semua Foto Mahasiswa (Hak Presenter)">🗑️ Hapus Foto</button>
+                                    <button type="button" class="gift-relock-btn" id="btnGiftRelock" title="Kunci Ulang & Reset Misi Hati">🔒 Kunci &amp; Reset Hati (PIN)</button>
+                                </div>
+                            </div>
+
+                            <div class="audience-photos-grid">
+                                <!-- FRAME MAHASISWA 1 -->
+                                <div class="audience-photo-card" id="finalCardSlot1">
+                                    <div class="audience-photo-frame">
+                                        <img id="finalPhoto1" src="assets/avatar-student-1.svg" alt="Slot Mahasiswa 1" class="audience-img">
+                                        <span class="live-check-badge">✓</span>
+                                        <button type="button" class="btn-slot-delete" id="btnDeletePhotoSlot1" title="Hapus Foto Slot 1">🗑️ Hapus</button>
+                                    </div>
+                                    <div class="audience-photo-info">
+                                        <span class="audience-badge-tag tag-violet">PARTISIPAN KREATIF #1</span>
+                                        <h4 id="finalName1" class="audience-name">Slot Mahasiswa #1</h4>
+                                        <span id="finalMeta1" class="audience-meta">Standby • Menunggu Foto...</span>
+                                    </div>
+                                </div>
+
+                                <!-- FRAME MAHASISWA 2 -->
+                                <div class="audience-photo-card" id="finalCardSlot2">
+                                    <div class="audience-photo-frame">
+                                        <img id="finalPhoto2" src="assets/avatar-student-2.svg" alt="Slot Mahasiswa 2" class="audience-img">
+                                        <span class="live-check-badge">✓</span>
+                                        <button type="button" class="btn-slot-delete" id="btnDeletePhotoSlot2" title="Hapus Foto Slot 2">🗑️ Hapus</button>
+                                    </div>
+                                    <div class="audience-photo-info">
+                                        <span class="audience-badge-tag tag-cyan">PARTISIPAN KREATIF #2</span>
+                                        <h4 id="finalName2" class="audience-name">Slot Mahasiswa #2</h4>
+                                        <span id="finalMeta2" class="audience-meta">Standby • Menunggu Foto...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ask-closing-stage">
+                        <div class="ask-looking-card">
+                            <div class="ask-looking-title">KOLABORASI &amp; KEMITRAAN STRATEGIS:</div>
+                            <ul class="ask-looking-list">
+                                <li><span>✦</span> <strong>Investor Strategis (Pre-Seed / Seed):</strong> Akselerasi pengembangan platform dan pertumbuhan tim inti.</li>
+                                <li><span>✦</span> <strong>Kreator &amp; Studio Perintis:</strong> Onboarding ke dalam gelombang awal kreator terverifikasi ZANTOVA.</li>
+                                <li><span>✦</span> <strong>Mitra Agensi &amp; Enterprise:</strong> Uji coba pengadaan lisensi komersial dan alur pasokan aset digital terpadu.</li>
+                                <li><span>✦</span> <strong>Mitra Teknologi &amp; Pembayaran:</strong> Kolaborasi integrasi infrastruktur digital dan ekosistem AI.</li>
+                            </ul>
+
+                            <div class="hero-buttons" style="gap: 12px; margin-top: 20px;">
+                                <button id="restartPresentation" class="button button-primary">
+                                    ↺ Mulai Ulang (Slide 1)
+                                </button>
+                                <button id="gridFromClosing" class="button button-secondary">
+                                    ⊞ Kisi Slide (O)
+                                </button>
+                                <button id="exitToScrollView" class="button button-ghost">
+                                    📄 Tampilan Web
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="ask-contact-card">
+                            <div class="closing-social-qr-row" style="display: flex; gap: 12px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap;">
+                                <a href="https://zantova.my.id/" target="_blank" rel="noopener noreferrer" class="social-qr-item" style="display: flex; flex-direction: column; align-items: center; gap: 5px; text-decoration: none; padding: 6px 8px; border-radius: 12px; background: rgba(139, 92, 246, 0.08); border: 1px solid rgba(167, 139, 250, 0.3); transition: all 0.25s ease;">
+                                    <div class="qr-placeholder-box" style="width: 76px; height: 76px; background: #FFFFFF; border-radius: 10px; padding: 5px; box-shadow: 0 0 16px rgba(167, 139, 250, 0.45); margin-bottom: 0;">
+                                        <img src="assets/qr-website-zantova.png" alt="Website Resmi ZANTOVA zantova.my.id" style="width: 100%; height: 100%; object-fit: contain;">
+                                    </div>
+                                    <span style="font-size: 9.5px; font-weight: 800; color: #C4B5FD; letter-spacing: 0.06em;">🌐 WEBSITE</span>
+                                    <span style="font-size: 8px; color: rgba(255,255,255,0.75);">zantova.my.id ↗</span>
+                                </a>
+                                <a href="https://www.instagram.com/zantova.officiall?stkn=cm5naGQ1cHc2cGd6" target="_blank" rel="noopener noreferrer" class="social-qr-item" style="display: flex; flex-direction: column; align-items: center; gap: 5px; text-decoration: none; padding: 6px 8px; border-radius: 12px; background: rgba(244, 114, 182, 0.08); border: 1px solid rgba(244, 114, 182, 0.3); transition: all 0.25s ease;">
+                                    <div class="qr-placeholder-box" style="width: 76px; height: 76px; background: #FFFFFF; border-radius: 10px; padding: 5px; box-shadow: 0 0 16px rgba(244, 114, 182, 0.45); margin-bottom: 0;">
+                                        <img src="assets/qr-instagram-zantova.jpg" alt="Instagram ZANTOVA @zantova.officiall" style="width: 100%; height: 100%; object-fit: contain;">
+                                    </div>
+                                    <span style="font-size: 9.5px; font-weight: 800; color: #F472B6; letter-spacing: 0.06em;">📸 INSTAGRAM</span>
+                                    <span style="font-size: 8px; color: rgba(255,255,255,0.75);">@zantova.officiall ↗</span>
+                                </a>
+                                <a href="https://www.tiktok.com/@zantova.id?_r=1&amp;_t=ZS-99cXsbwW97h" target="_blank" rel="noopener noreferrer" class="social-qr-item" style="display: flex; flex-direction: column; align-items: center; gap: 5px; text-decoration: none; padding: 6px 8px; border-radius: 12px; background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.3); transition: all 0.25s ease;">
+                                    <div class="qr-placeholder-box" style="width: 76px; height: 76px; background: #FFFFFF; border-radius: 10px; padding: 5px; box-shadow: 0 0 16px rgba(6, 182, 212, 0.45); margin-bottom: 0;">
+                                        <img src="assets/qr-tiktok-zantova.jpg" alt="TikTok ZANTOVA @zantova.id" style="width: 100%; height: 100%; object-fit: contain;">
+                                    </div>
+                                    <span style="font-size: 9.5px; font-weight: 800; color: #67E8F9; letter-spacing: 0.06em;">🎵 TIKTOK</span>
+                                    <span style="font-size: 8px; color: rgba(255,255,255,0.75);">@zantova.id ↗</span>
+                                </a>
+                            </div>
+
+                            <h4 style="font-family: var(--font-display); font-size: 18px; color: var(--white); margin-bottom: 4px;">ZANTOVA</h4>
+                            <div style="font-family: var(--font-heading); font-size: 10.5px; letter-spacing: 0.15em; color: var(--purple-light); margin-bottom: 10px;">
+                                CIPTAKAN • BANGUN • BERDAYAKAN
+                            </div>
+
+                            <div class="contact-meta-links">
+                                <div>Email: <a href="mailto:hello@zantova.com">hello@zantova.com</a></div>
+                                <div>Website: <a href="https://zantova.my.id/" target="_blank" rel="noopener noreferrer" style="color: #A78BFA; font-weight: 600;">zantova.my.id ↗</a></div>
+                                <div>Instagram: <a href="https://www.instagram.com/zantova.officiall?stkn=cm5naGQ1cHc2cGd6" target="_blank" rel="noopener noreferrer" style="color: #F472B6; font-weight: 600;">@zantova.officiall ↗</a></div>
+                                <div>TikTok: <a href="https://www.tiktok.com/@zantova.id?_r=1&amp;_t=ZS-99cXsbwW97h" target="_blank" rel="noopener noreferrer" style="color: #67E8F9; font-weight: 600;">@zantova.id ↗</a></div>
+                                <div style="color: var(--neutral-muted); font-size: 11px; margin-top: 2px;">Pusat Operasional: Jakarta &amp; Singapura</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        <div class="fake-bottombar">
+            <span>◀ Sebelumnya</span>
+            <span>Slide 20 / 21</span>
+            <span>Selanjutnya ▶</span>
+        </div>
+    </div>
+</body>
+</html>

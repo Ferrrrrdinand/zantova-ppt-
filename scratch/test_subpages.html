@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Subpages Functional Test Suite</title>
+</head>
+<body>
+    <pre id="test-results">INITIALIZING SUBPAGES TEST...</pre>
+    <iframe id="frameRemote" src="../presenter-remote.html" style="width: 400px; height: 700px;"></iframe>
+    <iframe id="frameCam" src="../audience-cam.html" style="width: 400px; height: 700px;"></iframe>
+    <iframe id="frameHearts" src="../audience-hearts.html" style="width: 400px; height: 700px;"></iframe>
+    <script>
+        const logs = [];
+        function log(msg) {
+            logs.push(msg);
+            document.getElementById('test-results').innerText = logs.join('\n');
+        }
+
+        function wireFrame(frame, name) {
+            frame.onload = () => {
+                log(`[HARNESS] Loaded ${name}`);
+                const win = frame.contentWindow;
+                win.onerror = (msg, url, line, col, err) => {
+                    log(`[ERROR in ${name}] ${msg} at ${url}:${line}:${col}`);
+                };
+                win.addEventListener('unhandledrejection', (e) => {
+                    log(`[REJECTION in ${name}] ${e.reason ? (e.reason.stack || e.reason) : e}`);
+                });
+            };
+        }
+
+        wireFrame(document.getElementById('frameRemote'), 'presenter-remote.html');
+        wireFrame(document.getElementById('frameCam'), 'audience-cam.html');
+        wireFrame(document.getElementById('frameHearts'), 'audience-hearts.html');
+
+        setTimeout(() => {
+            try {
+                log('--- TESTING PRESENTER-REMOTE.HTML ---');
+                const docR = document.getElementById('frameRemote').contentDocument;
+                const winR = document.getElementById('frameRemote').contentWindow;
+                const btnNextR = docR.getElementById('btnNextSlide');
+                const btnPrevR = docR.getElementById('btnPrevSlide');
+                const btnLaserR = docR.getElementById('fxLaser');
+                log(`[REMOTE] btnNextSlide exists: ${!!btnNextR}, btnPrevSlide: ${!!btnPrevR}, fxLaser: ${!!btnLaserR}`);
+                if (btnNextR) {
+                    btnNextR.click();
+                    log('[REMOTE] btnNextSlide clicked without crash');
+                }
+
+                log('--- TESTING AUDIENCE-CAM.HTML ---');
+                const docC = document.getElementById('frameCam').contentDocument;
+                const winC = document.getElementById('frameCam').contentWindow;
+                const snapBtn = docC.getElementById('snapBtn') || docC.getElementById('btnCapture') || docC.querySelector('button');
+                log(`[AUDIENCE-CAM] snap/action button exists: ${!!snapBtn}`);
+                log(`[AUDIENCE-CAM] ZantovaSync defined: ${typeof winC.ZantovaSync !== 'undefined'}`);
+
+                log('--- TESTING AUDIENCE-HEARTS.HTML ---');
+                const docH = document.getElementById('frameHearts').contentDocument;
+                const winH = document.getElementById('frameHearts').contentWindow;
+                const heartBtn = docH.getElementById('btnTapHeart');
+                const boost10 = docH.getElementById('btnBoost10');
+                log(`[AUDIENCE-HEARTS] btnTapHeart exists: ${!!heartBtn}, btnBoost10: ${!!boost10}`);
+                if (heartBtn) {
+                    heartBtn.click();
+                    log('[AUDIENCE-HEARTS] heart button clicked without crash');
+                }
+                if (boost10) {
+                    boost10.click();
+                    log('[AUDIENCE-HEARTS] boost10 clicked without crash');
+                }
+                log(`[AUDIENCE-HEARTS] ZantovaSync defined: ${typeof winH.ZantovaSync !== 'undefined'}`);
+
+                log('[ALL SUBPAGES TEST FINISHED]');
+            } catch (err) {
+                log(`[FATAL EXCEPTION] ${err.stack || err.message}`);
+            }
+        }, 3000);
+    </script>
+</body>
+</html>

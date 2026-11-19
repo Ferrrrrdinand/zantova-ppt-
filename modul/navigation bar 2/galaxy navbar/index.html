@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxy Curved Navigation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar Utama -->
+    <nav class="navbar">
+        <!-- Tombol Navigasi Kiri -->
+        <a href="#" class="nav-item">
+            <i data-lucide="home"></i>
+            <span>Home</span>
+        </a>
+
+        <!-- Tombol Navigasi Kanan -->
+        <a href="#" class="nav-item">
+            <i data-lucide="user-circle"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <!-- Kontainer Tombol Aksi Melayang (FAB) -->
+    <div class="fab-container">
+        <!-- Tombol Menu Planet yang Tersembunyi -->
+        <div class="fab-options">
+            <a href="#" class="mini-planet" id="option-phone">
+                <i data-lucide="phone"></i>
+            </a>
+            <a href="#" class="mini-planet" id="option-calendar">
+                <i data-lucide="calendar-days"></i>
+            </a>
+            <a href="#" class="mini-planet" id="option-clock">
+                <i data-lucide="clock"></i>
+            </a>
+        </div>
+        <!-- Tombol Utama (FAB) -->
+        <button class="fab" aria-label="Toggle Menu">
+            <i data-lucide="x"></i>
+        </button>
+    </div>
+
+    <!-- Script untuk Ikon dan Interaksi -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="script.js"></script>
+</body>
+</html>

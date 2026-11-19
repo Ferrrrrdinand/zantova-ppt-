@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        body {
+            background: #040711;
+            padding: 30px 20px;
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        .section-pad {
+            padding: 20px 0 !important;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="ambient-background" aria-hidden="true">
+        <div class="ambient-glow-orb orb-primary"></div>
+        <div class="ambient-glow-orb orb-secondary"></div>
+        <div class="ambient-grid-mesh"></div>
+    </div>
+    <section id="kompetisi" class="section-pad bg-surface">
+            <div class="container">
+                    
+                    <div class="section-header-top">
+                        <div class="section-number">15 / KEUNGGULAN ZANTOVA</div>
+                        <button class="section-ppt-jump" onclick="jumpToSlide(14)">Buka Slide Ini ▶</button>
+                    </div>
+                    <h2 class="section-title">
+                        Mengapa
+                        <br>
+                        <span class="gradient-text">ZANTOVA Unggul?</span>
+                    </h2>
+                    <p class="section-description">
+                        Eksplorasi dialog interaktif mengenai nilai unggul, proteksi hak cipta, dan keandalan ekosistem ZANTOVA.
+                    </p>
+
+                    <div class="chat-showcase-stage reveal">
+                        <div class="chat-window-frame">
+                            <!-- HEADER JENDELA CHAT -->
+                            <div class="chat-window-header">
+                                <div class="chat-window-dots">
+                                    <span class="chat-dot red"></span>
+                                    <span class="chat-dot yellow"></span>
+                                    <span class="chat-dot green"></span>
+                                </div>
+                                <div class="chat-profile-info">
+                                    <div class="chat-profile-avatar">
+                                        <img src="../assets/symbol.png" alt="ZANTOVA AI Assistant">
+                                    </div>
+                                    <div class="chat-profile-text">
+                                        <div class="chat-profile-name">
+                                            ZANTOVA Concierge
+                                            <span class="chat-verified-badge">🛡️ RESMI</span>
+                                        </div>
+                                        <div class="chat-profile-status">
+                                            <span class="chat-status-pulse"></span>
+                                            <span>Aktif • Asisten Keunggulan Platform</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="chat-header-actions">
+                                    <span class="chat-header-tag">CREATOR-FIRST</span>
+                                </div>
+                            </div>
+
+                            <!-- FEED PESAN CHAT -->
+                            <div class="chat-messages-feed">
+                                <!-- 1. PESAN USER / MITRA (OUTGOING) -->
+                                <div class="chat-message-row outgoing">
+                                    <div class="chat-msg-bubble">
+                                        <div class="chat-sender-tag">👤 Calon Mitra &amp; Kreator</div>
+                                        <p>Halo ZANTOVA! Kenapa kami harus memilih dan bergabung dengan ekosistem ZANTOVA? Apa saja keunggulan mutlak yang ditawarkan?</p>
+                                        <div class="chat-msg-meta">
+                                            <span>09:41</span>
+                                            <span class="chat-read-ticks">✓✓</span>
+                                        </div>
+                                    </div>
+                                    <div class="chat-msg-avatar user-avatar">👤</div>
+                                </div>
+
+                                <!-- 2. PESAN BALASAN ZANTOVA (INCOMING) -->
+                                <div class="chat-message-row incoming">
+                                    <div class="chat-msg-avatar zantova-avatar">
+                                        <img src="../assets/symbol.png" alt="Z">
+                                    </div>
+                                    <div class="chat-msg-bubble">
+                                        <div class="chat-sender-tag" style="color: var(--purple-light);">✨ ZANTOVA Assistant</div>
+                                        <p>Senang Anda bertanya! ZANTOVA dirancang dengan <strong>5 Pilar Keunggulan Mutlak</strong> yang dibangun untuk memberdayakan potensi kreatif Anda secara maksimal:</p>
+                                        
+                                        <!-- KARTU KEUNGGULAN INTERAKTIF DI DALAM CHAT -->
+                                        <div class="chat-features-grid">
+                                            <div class="chat-feature-item" data-feature="ecosystem" onclick="highlightChatFeature(this, 'ecosystem')">
+                                                <div class="chat-feat-header">
+                                                    <span class="chat-feat-icon">💎</span>
+                                                    <span class="chat-feat-title">Ekosistem Terpadu All-in-One</span>
+                                                </div>
+                                                <p class="chat-feat-desc">Studio kreasi, etalase portofolio, marketplace global, dan pembayaran instan dalam satu platform tanpa repot berpindah tool.</p>
+                                            </div>
+
+                                            <div class="chat-feature-item" data-feature="shield" onclick="highlightChatFeature(this, 'shield')">
+                                                <div class="chat-feat-header">
+                                                    <span class="chat-feat-icon">🛡️</span>
+                                                    <span class="chat-feat-title">Smart IP Shield &amp; Lisensi Legal</span>
+                                                </div>
+                                                <p class="chat-feat-desc">Perlindungan hak cipta dengan watermark dinamis, hashing enkripsi unik, dan automasi sertifikat lisensi komersial terverifikasi.</p>
+                                            </div>
+
+                                            <div class="chat-feature-item" data-feature="revenue" onclick="highlightChatFeature(this, 'revenue')">
+                                                <div class="chat-feat-header">
+                                                    <span class="chat-feat-icon">💰</span>
+                                                    <span class="chat-feat-title">Bagi Hasil Adil (Hingga 95%)</span>
+                                                </div>
+                                                <p class="chat-feat-desc">Kreator memegang kendali penuh atas nilai karyanya. Skema bagi hasil transparan tanpa potongan tersembunyi yang merugikan.</p>
+                                            </div>
+
+                                            <div class="chat-feature-item" data-feature="b2b" onclick="highlightChatFeature(this, 'b2b')">
+                                                <div class="chat-feat-header">
+                                                    <span class="chat-feat-icon">🏢</span>
+                                                    <span class="chat-feat-title">Akses Kebutuhan Klien Korporat B2B</span>
+                                                </div>
+                                                <p class="chat-feat-desc">Jembatan langsung yang menghubungkan talenta ke pesanan riil UMKM, agensi komersial, studio, hingga korporasi enterprise.</p>
+                                            </div>
+
+                                            <div class="chat-feature-item" data-feature="ai" onclick="highlightChatFeature(this, 'ai')">
+                                                <div class="chat-feat-header">
+                                                    <span class="chat-feat-icon">⚡</span>
+                                                    <span class="chat-feat-title">Infrastruktur Cloud &amp; AI-Native</span>
+                                                </div>
+                                                <p class="chat-feat-desc">Mesin pencarian semantik cerdas, performa cepat, analitik penjualan real-time, dan transaksi multi-mata uang global.</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="chat-msg-meta">
+                                            <span>09:41</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 3. PERTANYAAN LANJUTAN (OUTGOING) -->
+                                <div class="chat-message-row outgoing">
+                                    <div class="chat-msg-bubble">
+                                        <p>Sangat terarah! Apakah seluruh alur transaksi dan lisensi komersialnya sudah legal dan siap dipakai?</p>
+                                        <div class="chat-msg-meta">
+                                            <span>09:42</span>
+                                            <span class="chat-read-ticks">✓✓</span>
+                                        </div>
+                                    </div>
+                                    <div class="chat-msg-avatar user-avatar">👤</div>
+                                </div>
+
+                                <!-- 4. JAWABAN AKHIR ZANTOVA (INCOMING) -->
+                                <div class="chat-message-row incoming">
+                                    <div class="chat-msg-avatar zantova-avatar">
+                                        <img src="../assets/symbol.png" alt="Z">
+                                    </div>
+                                    <div class="chat-msg-bubble">
+                                        <p>Pasti! Setiap transaksi di ZANTOVA otomatis menerbitkan invoice resmi, klausul lisensi digital standar industri, dan perlindungan dana aman. Bersama ZANTOVA, Anda fokus berkarya — urusan legal dan monetisasi kami amankan. 🚀</p>
+                                        <div class="chat-msg-meta">
+                                            <span>09:42</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- QUICK QUESTION CHIPS -->
+                            <div class="chat-quick-chips">
+                                <span style="font-size: 10px; color: var(--neutral-muted); font-weight: 600; padding-right: 4px;">Topik:</span>
+                                <button type="button" class="chat-chip-btn" onclick="highlightChatFeature(this, 'ecosystem')">💎 All-in-One</button>
+                                <button type="button" class="chat-chip-btn" onclick="highlightChatFeature(this, 'shield')">🛡️ Proteksi HKI</button>
+                                <button type="button" class="chat-chip-btn" onclick="highlightChatFeature(this, 'revenue')">💰 Bagi Hasil 95%</button>
+                                <button type="button" class="chat-chip-btn" onclick="highlightChatFeature(this, 'b2b')">🏢 Akses B2B</button>
+                                <button type="button" class="chat-chip-btn" onclick="highlightChatFeature(this, 'ai')">⚡ AI &amp; Cloud</button>
+                            </div>
+
+                            <!-- BILAH INPUT CHAT (MOCKUP INTERAKTIF) -->
+                            <div class="chat-input-bar">
+                                <div class="chat-input-field">
+                                    <span class="chat-input-placeholder">Tanyakan keunggulan ZANTOVA lainnya...</span>
+                                    <span style="color: var(--neutral-muted); font-size: 13px;">📎</span>
+                                </div>
+                                <button type="button" class="chat-send-btn" onclick="playSound(680, 0.1); showToast('ZANTOVA: Selalu siap memberdayakan potensi kreatif Anda!');">➔</button>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </section>
+</body>
+</html>

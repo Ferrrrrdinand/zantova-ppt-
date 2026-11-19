@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600&display=swap');
+
+:root {
+    --bg-color: #0c0d14;
+    --navbar-bg: rgba(20, 25, 40, 0.7);
+    --glow-color: #00c2ff;
+    --glow-color-pink: #ff79c6;
+    --text-color: #e6f1ff;
+    --fab-color: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Titillium Web', sans-serif;
+    background-color: var(--bg-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    overflow: hidden;
+    color: var(--text-color);
+}
+
+/* --- Navbar Utama --- */
+.navbar {
+    position: fixed;
+    bottom: 20px;
+    width: 90%;
+    max-width: 400px;
+    height: 65px;
+    background: var(--navbar-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 32.5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    box-shadow: 0 0 15px -5px var(--glow-color), inset 0 0 2px 1px rgba(0, 194, 255, 0.5);
+    z-index: 100;
+    position: relative; /* Konteks untuk pseudo-element */
+}
+
+/* Efek lengkungan di tengah */
+.navbar::before {
+    content: '';
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 40px;
+    border-radius: 0 0 40px 40px;
+    box-shadow: 0 15px 0 0 var(--bg-color);
+    z-index: -1;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+.nav-item i {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 2px;
+}
+
+.nav-item span {
+    font-size: 0.75rem;
+}
+
+.nav-item:hover {
+    color: var(--glow-color);
+    text-shadow: 0 0 8px var(--glow-color);
+}
+
+/* --- Tombol Aksi Melayang (FAB) --- */
+.fab-container {
+    position: fixed;
+    bottom: 35px;
+    z-index: 101;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.fab {
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle at 30% 30%, #fff, #d4e7f5);
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 0 10px var(--fab-color), 0 0 20px var(--fab-color), 0 0 30px var(--glow-color);
+    transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    position: relative;
+    z-index: 2;
+}
+
+.fab i {
+    color: #1a2a45;
+    transition: transform 0.3s ease;
+}
+
+.fab-container.active .fab {
+    transform: rotate(405deg);
+}
+
+/* --- Opsi Menu Planet --- */
+.fab-options {
+    position: absolute;
+    bottom: 30px;
+    width: 200px;
+    height: 100px;
+    pointer-events: none;
+}
+
+.mini-planet {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform-origin: center bottom;
+    width: 48px;
+    height: 48px;
+    background: radial-gradient(circle at 30% 30%, #f7d7ff, var(--glow-color-pink));
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 8px var(--glow-color-pink), 0 0 15px var(--glow-color-pink);
+    color: #fff;
+    text-decoration: none;
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0);
+    transition: transform 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28), opacity 0.3s;
+}
+
+/* Cincin Planet */
+.mini-planet::before {
+    content: '';
+    position: absolute;
+    width: 140%;
+    height: 140%;
+    border: 2px solid rgba(255, 121, 198, 0.7);
+    border-radius: 50%;
+    transform: rotateX(70deg) scale(1, 0.5);
+    box-shadow: 0 0 10px var(--glow-color-pink);
+}
+
+/* Animasi cincin berputar saat di-hover tanpa merusak posisi */
+@keyframes spin-ring {
+    from {
+        transform: rotateX(70deg) scale(1, 0.5) rotate(0deg);
+    }
+    to {
+        transform: rotateX(70deg) scale(1, 0.5) rotate(360deg);
+    }
+}
+
+.mini-planet:hover::before {
+    animation: spin-ring 5s linear infinite;
+}
+
+
+/* Posisi & Animasi saat aktif */
+.fab-container.active .fab-options {
+    pointer-events: auto;
+}
+
+.fab-container.active .mini-planet {
+    opacity: 1;
+}
+
+.fab-container.active #option-phone {
+    transform: translateX(-50%) rotate(-45deg) translateY(-110px) scale(1);
+    transition-delay: 0.1s;
+}
+.fab-container.active #option-calendar {
+    transform: translateX(-50%) rotate(0deg) translateY(-120px) scale(1);
+    transition-delay: 0.2s;
+}
+.fab-container.active #option-clock {
+    transform: translateX(-50%) rotate(45deg) translateY(-110px) scale(1);
+    transition-delay: 0.3s;
+}

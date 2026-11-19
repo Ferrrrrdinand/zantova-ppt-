@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Zantova Functional Test Suite</title>
+</head>
+<body>
+    <pre id="test-results">INITIALIZING...</pre>
+    <iframe id="appFrame" src="../index.html" style="width: 1280px; height: 720px;"></iframe>
+    <script>
+        const logs = [];
+        function log(msg) {
+            logs.push(msg);
+            document.getElementById('test-results').innerText = logs.join('\n');
+        }
+
+        const iframe = document.getElementById('appFrame');
+
+        iframe.onload = () => {
+            log('[HARNESS] Iframe loaded.');
+            const win = iframe.contentWindow;
+            const doc = iframe.contentDocument;
+
+            win.onerror = (msg, url, line, col, err) => {
+                log(`[RUNTIME ERROR] ${msg} at ${url}:${line}:${col}`);
+            };
+
+            win.addEventListener('unhandledrejection', (e) => {
+                log(`[PROMISE REJECTION] ${e.reason ? (e.reason.stack || e.reason) : e}`);
+            });
+
+            setTimeout(() => {
+                try {
+                    log('[TEST] Checking DOM and Slides...');
+                    const slides = doc.querySelectorAll('.presentation-slide');
+                    log(`[TEST] Found ${slides.length} slides.`);
+                    const activeSlide = doc.querySelector('.presentation-slide.active');
+                    log(`[TEST] Initial Active Slide: ${activeSlide ? activeSlide.getAttribute('data-title') : 'NONE'}`);
+
+                    // Test Navigation
+                    log('[TEST] Testing Next Slide click...');
+                    const nextBtn = doc.getElementById('nextSlide');
+                    if (nextBtn) {
+                        nextBtn.click();
+                        const newActive = doc.querySelector('.presentation-slide.active');
+                        log(`[TEST] After nextSlide click: ${newActive ? newActive.getAttribute('data-title') : 'NONE'}`);
+                    } else {
+                        log('[FAIL] #nextSlide button not found');
+                    }
+
+                    // Test Prev Slide
+                    log('[TEST] Testing Previous Slide click...');
+                    const prevBtn = doc.getElementById('previousSlide');
+                    if (prevBtn) {
+                        prevBtn.click();
+                        const restored = doc.querySelector('.presentation-slide.active');
+                        log(`[TEST] After prevSlide click: ${restored ? restored.getAttribute('data-title') : 'NONE'}`);
+                    }
+
+                    // Test Grid Overview Modal
+                    log('[TEST] Testing Overview Grid Open/Close...');
+                    const openGridBtn = doc.getElementById('openGrid');
+                    const gridModal = doc.getElementById('overviewGridModal');
+                    if (openGridBtn && gridModal) {
+                        openGridBtn.click();
+                        log(`[TEST] Grid modal active? ${gridModal.classList.contains('active')}`);
+                        const closeGridBtn = doc.getElementById('closeGridBtn');
+                        if (closeGridBtn) {
+                            closeGridBtn.click();
+                            log(`[TEST] Grid modal after close active? ${gridModal.classList.contains('active')}`);
+                        }
+                    }
+
+                    // Test Laser Toggle
+                    log('[TEST] Testing Laser Pointer toggle...');
+                    const laserBtn = doc.getElementById('toggleLaser');
+                    const laserEl = doc.getElementById('laserPointer');
+                    if (laserBtn && laserEl) {
+                        laserBtn.click();
+                        log(`[TEST] Laser active? ${laserEl.classList.contains('active')}`);
+                        laserBtn.click();
+                        log(`[TEST] Laser after second click? ${laserEl.classList.contains('active')}`);
+                    }
+
+                    // Test Sound Toggle
+                    log('[TEST] Testing Sound Toggle...');
+                    const soundBtn = doc.getElementById('toggleSound');
+                    if (soundBtn) {
+                        soundBtn.click();
+                        log(`[TEST] Sound toggled successfully`);
+                    }
+
+                    // Test Global functions (jumpToSlide, copyHex, playSound, showToast)...
+                    log(`[TEST] window.playSound exists: ${typeof win.playSound === 'function'}`);
+                    log(`[TEST] window.showToast exists: ${typeof win.showToast === 'function'}`);
+                    if (typeof win.playSound === 'function') {
+                        win.playSound(600, 0.05);
+                        log('[TEST] window.playSound executed successfully');
+                    }
+                    if (typeof win.showToast === 'function') {
+                        win.showToast('Test Toast Notification');
+                        log(`[TEST] Toast element text: ${doc.getElementById('toast')?.textContent}`);
+                    }
+
+                    // Test module buttons with inline onclick
+                    const modBtn = doc.querySelector('.btn-module-action');
+                    if (modBtn) {
+                        modBtn.click();
+                        log('[TEST] Module action button with inline onclick clicked without error');
+                    }
+
+                    // Test typing inside input while PPT is active
+                    const testInput = doc.createElement('input');
+                    testInput.type = 'text';
+                    doc.body.appendChild(testInput);
+                    testInput.focus();
+                    const keyEvent = new win.KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true });
+                    testInput.dispatchEvent(keyEvent);
+                    log(`[TEST] Space key in input wasDefaultPrevented? ${keyEvent.defaultPrevented} (Should be false)`);
+                    testInput.remove();
+
+                    if (typeof win.jumpToSlide === 'function') {
+                        win.jumpToSlide(2);
+                        const slide3 = doc.querySelector('.presentation-slide.active');
+                        log(`[TEST] jumpToSlide(2) active: ${slide3 ? slide3.getAttribute('data-title') : 'NONE'}`);
+                    } else {
+                        log('[FAIL] window.jumpToSlide is not a function');
+                    }
+
+                    // Check ZantovaSync
+                    log(`[TEST] ZantovaSync ready? ${typeof win.ZantovaSync !== 'undefined'}`);
+
+                    // Test Fullscreen button
+                    const fsBtn = doc.getElementById('toggleFullscreen');
+                    log(`[TEST] toggleFullscreen button exists: ${!!fsBtn}`);
+
+                    // Test Remote Control Modal
+                    const remoteBtn = doc.getElementById('btnOpenRemoteTop') || doc.getElementById('fxBtnRemote');
+                    const remoteModal = doc.getElementById('presenterRemoteModal');
+                    log(`[TEST] Presenter Remote Trigger exists: ${!!remoteBtn}`);
+                    if (remoteBtn && remoteModal) {
+                        remoteBtn.click();
+                        log(`[TEST] Presenter Remote modal opened? display=${remoteModal.style.display}`);
+                        const closeRemote = doc.getElementById('closeRemoteModalBtn');
+                        if (closeRemote) {
+                            closeRemote.click();
+                            log(`[TEST] Presenter Remote modal closed? display=${remoteModal.style.display}`);
+                        }
+                    }
+
+                    // Test Question Simulation
+                    const simQBtn = doc.getElementById('btnSimulateQuestion');
+                    if (simQBtn) {
+                        simQBtn.click();
+                        const questions = doc.querySelectorAll('.qa-card');
+                        log(`[TEST] Simulated question created? Questions count: ${questions.length}`);
+                    }
+
+                    log('[TEST] ALL AUTOMATED CHECKS COMPLETED!');
+                } catch (err) {
+                    log(`[FATAL HARNESS EXCEPTION] ${err.stack || err.message}`);
+                }
+            }, 2500);
+        };
+    </script>
+</body>
+</html>

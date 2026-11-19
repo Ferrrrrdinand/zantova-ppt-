@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimalist Glassmorphism - Loading Template</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== MINIMALIST GLASS LOADER ===== -->
+    <div id="glass-loader">
+        <!-- Fluid Aurora Orbs Background -->
+        <div class="aurora-bg">
+            <div class="aurora-orb orb-1"></div>
+            <div class="aurora-orb orb-2"></div>
+            <div class="aurora-orb orb-3"></div>
+        </div>
+
+        <!-- Frosted Glass Card -->
+        <div class="glass-card">
+            <!-- Circular Liquid Spinner with SVG Progress -->
+            <div class="glass-spinner-wrap">
+                <svg class="progress-ring" width="120" height="120">
+                    <circle class="progress-ring-bg" stroke="rgba(255,255,255,0.1)" stroke-width="4" fill="transparent" r="52" cx="60" cy="60" />
+                    <circle class="progress-ring-circle" id="progressRing" stroke="url(#gradientStroke)" stroke-width="4" stroke-dasharray="326.72" stroke-dashoffset="326.72" stroke-linecap="round" fill="transparent" r="52" cx="60" cy="60" />
+                    <defs>
+                        <linearGradient id="gradientStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#38bdf8" />
+                            <stop offset="50%" stop-color="#818cf8" />
+                            <stop offset="100%" stop-color="#c084fc" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+
+                <div class="glass-center-icon">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+            </div>
+
+            <!-- Loader Content -->
+            <div class="glass-content">
+                <div class="glass-badge">
+                    <span class="badge-dot"></span>
+                    <span>CREATIVE STUDIO // V3.2</span>
+                </div>
+                <h2 class="glass-title">Memuat Pengalaman Visual</h2>
+                <p class="glass-subtitle" id="glassStatus">Menyiapkan aset dan elemen desain...</p>
+            </div>
+
+            <!-- Sleek Percentage Counter -->
+            <div class="glass-metric">
+                <div class="glass-percent" id="glassPercent">0%</div>
+                <div class="glass-bar-container">
+                    <div class="glass-bar-fill" id="glassBarFill"></div>
+                </div>
+            </div>
+
+            <!-- Mode Toggle for Preview -->
+            <div class="glass-controls">
+                <button id="toggleLoopBtn" class="glass-btn-toggle">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span id="loopStatusText">Mode: Auto Dismiss (2.5s)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== REVEALED CONTENT ===== -->
+    <main class="page-content">
+        <div class="glass-showcase-card">
+            <div class="pill-tag">PORTFOLIO READY</div>
+            <h1>Studio Desain & Eksplorasi Digital</h1>
+            <p>Halaman utama berhasil dimuat dengan efek transisi glassmorphism yang halus, responsif, dan elegan.</p>
+            <div class="btn-group">
+                <button class="btn-primary" onclick="location.reload()">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <span>Muat Ulang Demo</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

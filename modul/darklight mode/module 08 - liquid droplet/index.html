@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 08: Liquid Droplet - Dark/Light Toggle</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="demo-wrapper">
+        <header class="demo-header">
+            <span class="badge">MODULE 08 // FLUID LIQUID</span>
+            <h1>Liquid Droplet Morph</h1>
+            <p>Morfisme cairan organik: tetesan cahaya elastis dengan efek riak gelombang dan fluiditas alami.</p>
+        </header>
+
+        <!-- ===== LIQUID DROPLET TOGGLE ===== -->
+        <div class="liquid-stage">
+            <button class="liquid-toggle" id="themeToggle" aria-label="Toggle Liquid Theme">
+                <div class="liquid-backdrop"></div>
+                <div class="liquid-blob blob-main">
+                    <i class="fa-solid fa-sun blob-icon-sun"></i>
+                    <i class="fa-solid fa-moon blob-icon-moon"></i>
+                </div>
+                <div class="liquid-ripple"></div>
+            </button>
+            <span class="liquid-status" id="modeLabel">Cairan: Nektar Terang (Honey Sun)</span>
+        </div>
+
+        <!-- Demo Card -->
+        <div class="demo-card">
+            <div class="card-icon"><i class="fa-solid fa-droplet"></i></div>
+            <h3>Fluiditas Organik Elastis</h3>
+            <p>Memberikan kesan antarmuka yang ramah, dinamis, dan sangat hidup dengan animasi gelombang cairan 60FPS yang memanjakan mata.</p>
+            <div class="card-meta">
+                <span><i class="fa-solid fa-water"></i> Organic Blob Morphing</span>
+                <span><i class="fa-solid fa-sparkles"></i> Elastic Transitions</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        body { margin: 0; background: #040711; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .presentation-slide { display: block !important; opacity: 1 !important; position: relative !important; width: 1100px; max-width: 100%; background: transparent !important; }
+    </style>
+</head>
+<body>
+    <section class="presentation-slide" data-title="03 / Interaktif: Live Selfie Mahasiswa">
+                <div class="slide-inner">
+                    <div class="slide-header">
+                        <div class="section-number-pill">03 / INTERAKSI LIVE AUDIENS</div>
+                        <h2 class="slide-heading">Partisipasi Mahasiswa: Live Selfie Cam</h2>
+                        <p class="slide-subheading">Dibutuhkan 2 rekan mahasiswa di kelas untuk scan QR code ini dengan HP, ambil foto selfie terbaikmu, dan foto kalian akan diabadikan di slide penutup presentasi!</p>
+                    </div>
+
+                    <div class="audience-cam-stage">
+                        <!-- QR CODE PANEL -->
+                        <div class="audience-qr-panel">
+                            <div class="audience-qr-box">
+                                <img id="audienceQrImage" src="https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=audience-cam.html" alt="QR Live Audience Cam" class="audience-qr-code">
+                                <div class="qr-scan-line"></div>
+                            </div>
+                            <div class="qr-instruction-meta">
+                                <span class="scan-pill">📱 SCAN MENGGUNAKAN KAMERA HP</span>
+                                <p class="qr-note">Buka tautan kamera, pilih <strong>Slot 1</strong> atau <strong>Slot 2</strong>, masukkan nama, lalu jepret selfie!</p>
+                                <a id="audienceCamDirectLink" href="audience-cam.html" target="_blank" class="direct-cam-link">Buka Portal di Tab Baru (Manual) ↗</a>
+                                <button type="button" class="btn-configure-qr-host" id="btnConfigureQrHostSlide03">⚙️ Atur IP Wi-Fi Laptop (<span class="current-qr-host-label">10.163.6.64:5501</span>)</button>
+                            </div>
+                        </div>
+
+                        <!-- PROMOSI EKSEKUTIF KEPEMIMPINAN (FOUNDER & CO-FOUNDER) -->
+                        <div class="audience-leadership-promo-panel">
+                            <div class="exec-promo-header">
+                                <div class="exec-promo-badge">
+                                    <span class="exec-star">✨</span>
+                                    <span>PROFIL PROMOSI EKSEKUTIF &amp; TIM FOUNDER ZANTOVA</span>
+                                </div>
+                                <p class="exec-promo-sub">
+                                    Foto di bawah adalah <strong>Founder &amp; Co-Founder ZANTOVA</strong>. Selfie audiens yang di-scan dari QR akan disimpan aman dan dibuka secara spesial di <strong>Slide 20 (Panggung Hadiah Penutup)</strong>!
+                                </p>
+                            </div>
+
+                            <div class="exec-promo-grid">
+                                <!-- FOUNDER & CEO: FERDINAND -->
+                                <div class="exec-promo-card card-founder">
+                                    <div class="exec-avatar-wrapper">
+                                        <img src="../assets/avatar-founder-ceo.jpg" alt="Ferdinand — Founder &amp; CEO" class="exec-avatar-img">
+                                        <span class="exec-role-pill pill-violet">👑 FOUNDER &amp; CEO</span>
+                                    </div>
+                                    <div class="exec-card-body">
+                                        <h3 class="exec-name">Ferdinand</h3>
+                                        <span class="exec-npm">NPM: 25081010104</span>
+                                        <p class="exec-bio">
+                                            Inisiator dan konseptor ekosistem ZANTOVA. Mengembangkan visi integrasi monetisasi digital mandiri bagi kreator muda Indonesia.
+                                        </p>
+                                        <div class="exec-card-footer">
+                                            <span class="exec-tag">Lead Digital Architect</span>
+                                            <a href="https://ferdinand-leandro.netlify.app/" target="_blank" rel="noopener noreferrer" class="exec-link-btn link-violet" title="Website Portofolio Ferdinand Leandro">
+                                                <span>🌐 ferdinand-leandro.netlify.app ↗</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- CO-FOUNDER & CTO: TAUFIIQUL HAKIM (FIQTOR) -->
+                                <div class="exec-promo-card card-cofounder">
+                                    <div class="exec-avatar-wrapper">
+                                        <img src="../assets/avatar-cofounder-fiqtor.png" alt="Taufiiqul Hakim — Co-Founder &amp; CTO" class="exec-avatar-img">
+                                        <span class="exec-role-pill pill-cyan">💻 CO-FOUNDER &amp; CTO</span>
+                                    </div>
+                                    <div class="exec-card-body">
+                                        <h3 class="exec-name">Taufiiqul Hakim</h3>
+                                        <span class="exec-npm">FIQTOR • Tech Lead</span>
+                                        <p class="exec-bio">
+                                            Perancang arsitektur sistem cerdas, perlindungan hak cipta Smart IP Shield, dan skalabilitas infrastruktur platform global.
+                                        </p>
+                                        <div class="exec-card-footer">
+                                            <span class="exec-tag">Technology &amp; Infrastructure</span>
+                                            <a href="https://fiqtor.com" target="_blank" rel="noopener noreferrer" class="exec-link-btn link-cyan">
+                                                <span>🌐 fiqtor.com ↗</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- LIVE RESERVATION STATUS TICKER & PRESENTER BACKUP CONTROLS -->
+                            <div class="exec-live-reservation-bar">
+                                <div class="res-bar-left">
+                                    <span class="res-dot-pulse"></span>
+                                    <span class="res-title">RESERVASI LIVE SELFIE:</span>
+                                    <span id="liveAudienceStatusBadge" class="res-status-pill">2 Slot Terbuka • Menunggu Scan HP...</span>
+                                </div>
+                                <span class="res-hint">💡 Foto mahasiswa akan dibuka secara spektakuler di Slide 20</span>
+                            </div>
+
+                            <!-- PRESENTER BACKUP CONTROLS (ANTI-GAGAL) -->
+                            <div class="presenter-backup-controls" style="margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 8px;">
+                                <div class="backup-btn-group">
+                                    <button type="button" id="btnWebcamLaptop" class="backup-btn" style="padding: 4px 10px; font-size: 10.5px;">
+                                        <span>📹 Kamera Laptop</span>
+                                    </button>
+                                    <label class="backup-btn backup-btn-file" style="padding: 4px 10px; font-size: 10.5px;">
+                                        <span>📁 Upload File</span>
+                                        <input type="file" id="laptopFileInput" accept="image/*" style="display: none;">
+                                    </label>
+                                    <button type="button" id="btnDemoSimulate" class="backup-btn backup-btn-accent" style="padding: 4px 10px; font-size: 10.5px;">
+                                        <span>⚡ Demo Instan (2 Mahasiswa)</span>
+                                    </button>
+                                    <button type="button" id="btnDeletePhotosSlide03" class="backup-btn backup-btn-danger" style="padding: 4px 10px; font-size: 10.5px;" title="Hapus Foto Mahasiswa Slot 1 &amp; 2">
+                                        <span>🗑️ Hapus Foto</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        <script src="../script.js"></script>
+</body>
+</html>

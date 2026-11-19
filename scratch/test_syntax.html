@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Syntax and Init Test</title>
+</head>
+<body>
+    <div id="test-output">WAITING</div>
+    <script>
+        window.errors = [];
+        window.onerror = function(msg, url, line, col, error) {
+            var errStr = 'ERROR: ' + msg + ' at ' + url + ':' + line + ':' + col;
+            window.errors.push(errStr);
+            console.error(errStr);
+            document.getElementById('test-output').innerText += '\n' + errStr;
+        };
+        window.addEventListener('unhandledrejection', function(event) {
+            var errStr = 'REJECTION: ' + (event.reason ? (event.reason.stack || event.reason) : 'Unknown rejection');
+            window.errors.push(errStr);
+            console.error(errStr);
+            document.getElementById('test-output').innerText += '\n' + errStr;
+        });
+    </script>
+    <script src="../assets/paho-mqtt.min.js"></script>
+    <script src="../zantova-sync.js"></script>
+    <script src="../script.js"></script>
+    <script>
+        setTimeout(function() {
+            var out = document.getElementById('test-output');
+            if (window.errors.length === 0) {
+                out.innerText = 'SUCCESS_NO_SYNTAX_ERRORS';
+            } else {
+                out.innerText = 'ERRORS_DETECTED:\n' + window.errors.join('\n');
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+/* ==========================================================================
+   MODULE 08: LIQUID DROPLET - STYLESHEET
+   Plug & Play Dark/Light Mode Switch
+   ========================================================================== */
+
+/* Light Theme (Honey Sun Liquid) */
+:root, [data-theme="light"] {
+    --bg-page: #fffbeb;
+    --bg-card: #ffffff;
+    --border-card: #fef3c7;
+    --text-heading: #78350f;
+    --text-body: #92400e;
+    --liquid-base: #f59e0b;
+    --liquid-glow: rgba(245, 158, 11, 0.45);
+    --liquid-track: #fef3c7;
+    --badge-bg: #fef3c7;
+    --badge-color: #b45309;
+}
+
+/* Dark Theme (Bioluminescent Indigo Liquid) */
+[data-theme="dark"] {
+    --bg-page: #0b0914;
+    --bg-card: #15102a;
+    --border-card: #281e4f;
+    --text-heading: #f8fafc;
+    --text-body: #cbd5e1;
+    --liquid-base: #8b5cf6;
+    --liquid-glow: rgba(139, 92, 246, 0.55);
+    --liquid-track: #1f173f;
+    --badge-bg: #2e1065;
+    --badge-color: #c4b5fd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--text-heading);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.demo-wrapper {
+    max-width: 520px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 32px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 14px;
+    background: var(--badge-bg);
+    color: var(--badge-color);
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 999px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.demo-header h1 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.demo-header p {
+    font-size: 0.9rem;
+    color: var(--text-body);
+    line-height: 1.55;
+}
+
+/* ==========================================================================
+   LIQUID TOGGLE COMPONENT
+   ========================================================================== */
+.liquid-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+}
+
+.liquid-toggle {
+    width: 88px;
+    height: 88px;
+    background: var(--liquid-track);
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+    box-shadow: 0 10px 25px -5px var(--liquid-glow);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.liquid-toggle:hover {
+    transform: scale(1.08);
+}
+
+.liquid-toggle:active {
+    transform: scale(0.94);
+}
+
+/* Fluid Blob */
+.liquid-blob {
+    width: 58px;
+    height: 58px;
+    background: var(--liquid-base);
+    box-shadow: 0 0 20px var(--liquid-glow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 1.4rem;
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    animation: blobMorph 5s ease-in-out infinite alternate;
+    position: relative;
+    z-index: 2;
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+@keyframes blobMorph {
+    0% {
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        transform: rotate(0deg);
+    }
+    50% {
+        border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+        transform: rotate(180deg) scale(1.04);
+    }
+    100% {
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        transform: rotate(360deg);
+    }
+}
+
+.blob-icon-sun, .blob-icon-moon {
+    position: absolute;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme="light"] .blob-icon-sun {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+[data-theme="light"] .blob-icon-moon {
+    opacity: 0;
+    transform: scale(0.3) rotate(-90deg);
+}
+
+[data-theme="dark"] .blob-icon-sun {
+    opacity: 0;
+    transform: scale(0.3) rotate(90deg);
+}
+[data-theme="dark"] .blob-icon-moon {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+
+/* Liquid Ripple Wave */
+.liquid-ripple {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid var(--liquid-base);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.liquid-toggle.rippling .liquid-ripple {
+    animation: rippleExpand 0.6s ease-out forwards;
+}
+
+@keyframes rippleExpand {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+.liquid-status {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-body);
+}
+
+/* Demo Card */
+.demo-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 20px;
+    padding: 26px 24px;
+    width: 100%;
+    text-align: left;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease;
+}
+
+.card-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--badge-bg);
+    color: var(--liquid-base);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 14px;
+}
+
+.demo-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+}
+
+.demo-card p {
+    font-size: 0.88rem;
+    color: var(--text-body);
+    line-height: 1.55;
+    margin-bottom: 18px;
+}
+
+.card-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 0.78rem;
+    color: var(--text-body);
+    border-top: 1px solid var(--border-card);
+    padding-top: 14px;
+}

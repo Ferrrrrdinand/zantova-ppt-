@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 06: Eclipse Corona - Dark/Light Toggle</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="demo-wrapper">
+        <header class="demo-header">
+            <span class="badge">MODULE 06 // COSMIC ECLIPSE</span>
+            <h1>Eclipse Corona Toggle</h1>
+            <p>Gerhana kosmis mewah: transisi dari matahari emas bersinar penuh menjadi gerhana total dengan cincin korona berlian.</p>
+        </header>
+
+        <!-- ===== ECLIPSE CORONA TOGGLE ===== -->
+        <div class="eclipse-stage">
+            <button class="eclipse-toggle" id="themeToggle" aria-label="Toggle Eclipse Mode">
+                <div class="corona-glow"></div>
+                <div class="corona-rays"></div>
+
+                <!-- Sun Core -->
+                <div class="sun-orb"></div>
+
+                <!-- Shadow Moon Disc that slides into eclipse -->
+                <div class="eclipse-shadow-disc"></div>
+
+                <!-- Diamond Ring Sparkle during eclipse -->
+                <div class="diamond-sparkle"></div>
+            </button>
+            <span class="eclipse-status" id="modeLabel">Fase: Solar Radiance (Terang)</span>
+        </div>
+
+        <!-- Demo Card -->
+        <div class="demo-card">
+            <div class="card-icon"><i class="fa-solid fa-ring"></i></div>
+            <h3>Kemewahan Artistik Berkelas</h3>
+            <p>Sangat ideal untuk website brand perhiasan mewah, fotografi profesional, arsitektur premium, dan karya seni yang membutuhkan estetika magis.</p>
+            <div class="card-meta">
+                <span><i class="fa-solid fa-star"></i> Cosmic Glow Effects</span>
+                <span><i class="fa-solid fa-feather"></i> Elegant Typography</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

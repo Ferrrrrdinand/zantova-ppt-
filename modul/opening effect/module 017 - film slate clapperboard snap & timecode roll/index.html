@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 017 - Film Slate Clapperboard Snap & Timecode Roll</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:wght@600;700&family=Fira+Code:wght@400;600;700&family=Great+Vibes&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Marcellus&family=MedievalSharp&family=Orbitron:wght@600;800;900&family=Outfit:wght@400;600;700;800&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Plus+Jakarta+Sans:wght@500;700;800&family=Press+Start+2P&family=Rajdhani:wght@600;700&family=Roboto+Mono:wght@500;700&family=Rubik:wght@500;700;800&family=Share+Tech+Mono&family=Shojumaru&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&family=Special+Elite&family=Syne:wght@700;800&family=Teko:wght@600;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- OPENING EFFECT OVERLAY -->
+  <div class="opening-effect-wrapper" id="opening-root" role="region" aria-label="Opening Effect">
+    <button class="opening-skip-btn" id="opening-skip-btn" aria-label="Skip Opening">
+      Lewati Intro (Skip) ➔
+    </button>
+    <div class="opening-container">
+      <div class="clapper-stage">
+        <div class="clapper-board">
+          <div class="clapper-top">
+            <span class="stripe"></span><span class="stripe"></span>
+            <span class="stripe"></span><span class="stripe"></span>
+          </div>
+          <div class="clapper-body">
+            <div class="clapper-info">PROD: CINEMA LAB // TAKE 01</div>
+            <div class="timecode-display">00:04:22:18</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN REVEALED WEBSITE CONTENT -->
+  <main class="main-content" id="main-content">
+    <div class="hero-card">
+      <div class="card-badge">Bagan Portofolio & Creative • Film Production</div>
+      <h1 class="card-title">Film Slate Clapperboard Snap & Timecode Roll</h1>
+      <p class="card-tagline">Clapperboard sutradara menutup dengan bunyi tegas dan timecode 24 FPS bergulir</p>
+      <p class="card-desc">Papan clapperboard sutradara bergaris hitam-putih menghantam papan bawahnya, memicu counter timecode 24 FPS bergulir cepat sebelum tirai masking rasio 2.39:1 sinematik terbuka.</p>
+      
+      <div class="card-features">
+        <div class="feature-item">
+          <span class="feat-icon">⚡</span>
+          <div class="feat-text">
+            <strong>High-Power Animation</strong>
+            <small>Efek kinetik berdaya tinggi dan teroptimasi GPU</small>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feat-icon">🧩</span>
+          <div class="feat-text">
+            <strong>Plug & Play Ready</strong>
+            <small>Tinggal salin blok kontainer dan panggil trigger API</small>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feat-icon">🎯</span>
+          <div class="feat-text">
+            <strong>Bisnis Terverifikasi</strong>
+            <small>Didesain selaras untuk konversi dan daya pikat audiens</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button class="replay-btn" id="replay-btn">
+          <span class="replay-icon">↺</span> Putar Ulang Opening
+        </button>
+        <div class="module-code-pill">
+          <code>MOD-017</code>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

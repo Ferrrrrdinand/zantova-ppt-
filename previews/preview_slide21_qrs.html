@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview Slide 21: Box Hati & Seluruh Code QR</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #070913;
+            color: #fff;
+            font-family: 'Inter', -apple-system, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .slide-preview-frame {
+            width: 100%;
+            max-width: 1200px;
+            background: radial-gradient(circle at top center, rgba(236, 72, 153, 0.08), transparent 50%),
+                        radial-gradient(circle at bottom right, rgba(0, 240, 255, 0.08), transparent 50%),
+                        #0B1021;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: clamp(24px, 2.8vw, 40px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        /* HEADER */
+        .slide-header {
+            text-align: left;
+        }
+        .section-number-pill {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #F472B6;
+            background: rgba(236, 72, 153, 0.12);
+            border: 1px solid rgba(236, 72, 153, 0.35);
+            padding: 4px 14px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .slide-heading {
+            font-size: clamp(24px, 2.4vw, 32px);
+            font-weight: 800;
+            color: #fff;
+            margin: 0 0 6px 0;
+            letter-spacing: -0.5px;
+        }
+        .slide-subheading {
+            font-size: clamp(12.5px, 1.1vw, 14px);
+            color: #94A3B8;
+            margin: 0;
+        }
+
+        /* HERO BOX HATI CARD */
+        .gift-hero-box-card {
+            background: linear-gradient(135deg, rgba(38, 18, 64, 0.95) 0%, rgba(14, 20, 48, 0.95) 100%);
+            border: 2px solid rgba(236, 72, 153, 0.65);
+            border-radius: 22px;
+            padding: clamp(20px, 2vw, 26px);
+            display: flex;
+            align-items: center;
+            gap: clamp(18px, 2.5vw, 32px);
+            box-shadow: 0 16px 45px rgba(0, 0, 0, 0.6), 
+                        0 0 35px rgba(236, 72, 153, 0.35), 
+                        inset 0 0 30px rgba(236, 72, 153, 0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 4 QR CARDS ROW */
+        .all-qr-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: clamp(12px, 1.5vw, 18px);
+        }
+
+        .qr-card-item {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            padding: 16px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .qr-card-item:hover {
+            transform: translateY(-4px);
+        }
+
+        /* QR 1: HEARTS (HERO) */
+        .qr-card-item.qr-hearts {
+            border-color: rgba(236, 72, 153, 0.55);
+            background: linear-gradient(180deg, rgba(236, 72, 153, 0.1) 0%, rgba(15, 23, 42, 0.85) 100%);
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.15);
+        }
+        .qr-card-item.qr-hearts:hover {
+            border-color: #F472B6;
+            box-shadow: 0 16px 35px rgba(236, 72, 153, 0.3);
+        }
+
+        /* QR 2: WEBSITE */
+        .qr-card-item.qr-website {
+            border-color: rgba(167, 139, 250, 0.45);
+            background: linear-gradient(180deg, rgba(167, 139, 250, 0.08) 0%, rgba(15, 23, 42, 0.85) 100%);
+        }
+        .qr-card-item.qr-website:hover {
+            border-color: #C4B5FD;
+            box-shadow: 0 16px 35px rgba(167, 139, 250, 0.25);
+        }
+
+        /* QR 3: INSTAGRAM */
+        .qr-card-item.qr-instagram {
+            border-color: rgba(244, 114, 182, 0.45);
+            background: linear-gradient(180deg, rgba(244, 114, 182, 0.08) 0%, rgba(15, 23, 42, 0.85) 100%);
+        }
+        .qr-card-item.qr-instagram:hover {
+            border-color: #F472B6;
+            box-shadow: 0 16px 35px rgba(244, 114, 182, 0.25);
+        }
+
+        /* QR 4: TIKTOK */
+        .qr-card-item.qr-tiktok {
+            border-color: rgba(6, 182, 212, 0.45);
+            background: linear-gradient(180deg, rgba(6, 182, 212, 0.08) 0%, rgba(15, 23, 42, 0.85) 100%);
+        }
+        .qr-card-item.qr-tiktok:hover {
+            border-color: #00F0FF;
+            box-shadow: 0 16px 35px rgba(6, 182, 212, 0.25);
+        }
+
+        .qr-badge-pill {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            padding: 3px 9px;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
+        .qr-hearts .qr-badge-pill { background: rgba(236, 72, 153, 0.25); color: #F472B6; border: 1px solid rgba(236, 72, 153, 0.4); }
+        .qr-website .qr-badge-pill { background: rgba(167, 139, 250, 0.2); color: #C4B5FD; }
+        .qr-instagram .qr-badge-pill { background: rgba(244, 114, 182, 0.2); color: #F472B6; }
+        .qr-tiktok .qr-badge-pill { background: rgba(6, 182, 212, 0.2); color: #67E8F9; }
+
+        .qr-img-frame {
+            width: 105px;
+            height: 105px;
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 6px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .qr-img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .qr-title-text {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin: 0;
+            line-height: 1.2;
+        }
+        .qr-desc-text {
+            font-size: 10.5px;
+            color: #94A3B8;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        /* BOTTOM CONTROLS BAR */
+        .bottom-action-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .brand-tagline-text {
+            font-size: 11px;
+            color: #94A3B8;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+        }
+        .nav-buttons-compact {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-compact {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #CBD5E1;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-compact:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: #FFF;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-preview-frame">
+        <!-- HEADER -->
+        <div class="slide-header">
+            <div class="section-number-pill">20 / KEMITRAAN &amp; APRESIASI</div>
+            <h2 class="slide-heading">Buka Hadiah Kejutan &amp; Akses Seluruh Platform ZANTOVA</h2>
+            <p class="slide-subheading">
+                Kumpulkan 5.000 hati bersama rekan mahasiswa untuk membuka kotak hadiah, dan scan seluruh QR code resmi ZANTOVA di bawah ini.
+            </p>
+        </div>
+
+        <!-- BAGIAN BOX HATI (HERO) -->
+        <div class="gift-hero-box-card">
+            <div class="gift-box-visual">
+                <div class="gift-box-glow"></div>
+                <div class="gift-emoji-wrap">
+                    <span class="gift-emoji">🎁</span>
+                </div>
+                <div class="gift-lock-badge">🔒</div>
+            </div>
+
+            <div class="gift-meter-details">
+                <div class="gift-meter-title">PROGRESS PENGUMPULAN HATI AUDIENS</div>
+                <div class="gift-count-wrap">
+                    <span class="gift-count-val">0</span>
+                    <span class="gift-count-target">/ 5.000</span>
+                    <span class="gift-heart-pulse">❤️</span>
+                </div>
+                <div class="gift-progress-track">
+                    <div class="gift-progress-bar" style="width: 0%;"></div>
+                </div>
+                <div class="gift-status-label">
+                    Menunggu kiriman hati dari para mahasiswa di ruangan...
+                </div>
+
+                <!-- PRESENTER CONTROLS -->
+                <div class="gift-presenter-actions">
+                    <button type="button" class="gift-ctrl-btn">+100 Hati</button>
+                    <button type="button" class="gift-ctrl-btn">+500 Hati</button>
+                    <button type="button" class="gift-ctrl-btn">+1.000 Hati</button>
+                    <button type="button" class="gift-ctrl-btn gift-btn-unlock">⚡ Buka Hadiah</button>
+                    <button type="button" class="gift-ctrl-btn gift-btn-danger">🗑️ Reset (PIN)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SELURUH CODE QR (4 QR CARDS) -->
+        <div class="all-qr-grid">
+            <!-- QR 1: MISI HATI -->
+            <div class="qr-card-item qr-hearts">
+                <span class="qr-badge-pill">💖 MISI HATI</span>
+                <div class="qr-img-frame">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;data=audience-hearts.html" alt="Scan QR Hati">
+                    <div class="gift-qr-scanner-line"></div>
+                </div>
+                <h4 class="qr-title-text">Tap 5.000 Hati</h4>
+                <p class="qr-desc-text">Scan di HP untuk tap hati bersama &amp; buka hadiah</p>
+                <a href="../audience-hearts.html" target="_blank" style="color:#F472B6;font-size:10px;font-weight:700;text-decoration:underline;">Buka Manual ↗</a>
+            </div>
+
+            <!-- QR 2: WEBSITE -->
+            <a href="https://zantova.my.id/" target="_blank" rel="noopener noreferrer" class="qr-card-item qr-website">
+                <span class="qr-badge-pill">🌐 WEBSITE</span>
+                <div class="qr-img-frame">
+                    <img src="../assets/qr-website-zantova.png" alt="QR Website ZANTOVA">
+                </div>
+                <h4 class="qr-title-text">zantova.my.id</h4>
+                <p class="qr-desc-text">Website resmi marketplace karya kreator digital</p>
+                <span style="color:#C4B5FD;font-size:10px;font-weight:700;">Kunjungi Web ↗</span>
+            </a>
+
+            <!-- QR 3: INSTAGRAM -->
+            <a href="https://www.instagram.com/zantova.officiall?stkn=cm5naGQ1cHc2cGd6" target="_blank" rel="noopener noreferrer" class="qr-card-item qr-instagram">
+                <span class="qr-badge-pill">📸 INSTAGRAM</span>
+                <div class="qr-img-frame">
+                    <img src="../assets/qr-instagram-zantova.jpg" alt="QR Instagram ZANTOVA">
+                </div>
+                <h4 class="qr-title-text">@zantova.officiall</h4>
+                <p class="qr-desc-text">Galeri karya kreator, tips desain, dan pengumuman</p>
+                <span style="color:#F472B6;font-size:10px;font-weight:700;">Follow IG ↗</span>
+            </a>
+
+            <!-- QR 4: TIKTOK -->
+            <a href="https://www.tiktok.com/@zantova.id?_r=1&amp;_t=ZS-99cXsbwW97h" target="_blank" rel="noopener noreferrer" class="qr-card-item qr-tiktok">
+                <span class="qr-badge-pill">🎵 TIKTOK</span>
+                <div class="qr-img-frame">
+                    <img src="../assets/qr-tiktok-zantova.jpg" alt="QR TikTok ZANTOVA">
+                </div>
+                <h4 class="qr-title-text">@zantova.id</h4>
+                <p class="qr-desc-text">Video proses kreatif, tutorial, dan behind the scenes</p>
+                <span style="color:#67E8F9;font-size:10px;font-weight:700;">Follow TikTok ↗</span>
+            </a>
+        </div>
+
+        <!-- FOOTER NAV -->
+        <div class="bottom-action-bar">
+            <span class="brand-tagline-text">ZANTOVA • CIPTAKAN • BANGUN • BERDAYAKAN</span>
+            <div class="nav-buttons-compact">
+                <button class="btn-compact">↺ Mulai Ulang (Slide 1)</button>
+                <button class="btn-compact">⊞ Kisi Slide (O)</button>
+                <button class="btn-compact">📄 Tampilan Web</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koleksi Premium Loading Page Templates (5-in-1)</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== TOP NAVIGATION BAR ===== -->
+    <header class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-badge"><i class="fa-solid fa-gem"></i> PRO MODULE</span>
+            <h1 class="brand-title">Loading Page Showcase</h1>
+        </div>
+        <div class="nav-actions">
+            <a href="PANDUAN_TEMPLATE_LOADING.md" target="_blank" class="nav-btn nav-btn-outline">
+                <i class="fa-solid fa-book"></i>
+                <span>Panduan Integrasi</span>
+            </a>
+            <a href="https://discord.gg/zantofa" target="_blank" rel="noopener noreferrer" class="nav-btn nav-btn-discord">
+                <i class="fa-brands fa-discord"></i>
+                <span>Discord Komunitas</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ===== MAIN CONTAINER ===== -->
+    <div class="showcase-layout">
+        <!-- Sidebar Selector -->
+        <aside class="sidebar-selector">
+            <div class="sidebar-header">
+                <h3>Pilih Template</h3>
+                <p>5 Tema siap pakai & komersial</p>
+            </div>
+
+            <nav class="template-nav">
+                <button class="tpl-btn active" data-src="Template 1 - Luxury Gold/index.html" data-badge="Royal & Wedding">
+                    <div class="tpl-btn-icon gold"><i class="fa-solid fa-crown"></i></div>
+                    <div class="tpl-btn-info">
+                        <span class="tpl-name">01. Luxury Gold</span>
+                        <span class="tpl-sub">Wedding, Jewelry, VIP</span>
+                    </div>
+                </button>
+
+                <button class="tpl-btn" data-src="Template 2 - Cyberpunk Tech/index.html" data-badge="Sci-Fi / Matrix">
+                    <div class="tpl-btn-icon cyan"><i class="fa-solid fa-microchip"></i></div>
+                    <div class="tpl-btn-info">
+                        <span class="tpl-name">02. Cyberpunk Tech</span>
+                        <span class="tpl-sub">Gaming, SaaS, Web3</span>
+                    </div>
+                </button>
+
+                <button class="tpl-btn" data-src="Template 3 - Minimalist Glass/index.html" data-badge="Glassmorphism">
+                    <div class="tpl-btn-icon purple"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <div class="tpl-btn-info">
+                        <span class="tpl-name">03. Minimalist Glass</span>
+                        <span class="tpl-sub">Creative Agency, Portfolio</span>
+                    </div>
+                </button>
+
+                <button class="tpl-btn" data-src="Template 4 - Playful Store/index.html" data-badge="Cheerful & Fun">
+                    <div class="tpl-btn-icon rose"><i class="fa-solid fa-bag-shopping"></i></div>
+                    <div class="tpl-btn-info">
+                        <span class="tpl-name">04. Playful Store</span>
+                        <span class="tpl-sub">E-Commerce, Bakery, Boutique</span>
+                    </div>
+                </button>
+
+                <button class="tpl-btn" data-src="Template 5 - Business Pro/index.html" data-badge="Enterprise">
+                    <div class="tpl-btn-icon blue"><i class="fa-solid fa-chart-line"></i></div>
+                    <div class="tpl-btn-info">
+                        <span class="tpl-name">05. Business Pro</span>
+                        <span class="tpl-sub">Corporate, Dashboard, Fintech</span>
+                    </div>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="badge-status">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>100% Pure HTML / CSS / JS</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Preview Area -->
+        <main class="preview-area">
+            <div class="preview-toolbar">
+                <div class="toolbar-left">
+                    <span class="preview-tag" id="currentBadge">Royal & Wedding</span>
+                    <span class="preview-title" id="currentTitle">Template 1 - Luxury Gold</span>
+                </div>
+                <div class="toolbar-right">
+                    <button id="reloadPreviewBtn" class="tool-btn" title="Muat Ulang Preview">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>Reload</span>
+                    </button>
+                    <a id="openTabBtn" href="Template 1 - Luxury Gold/index.html" target="_blank" class="tool-btn" title="Buka di Tab Baru">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        <span>Buka Fullscreen</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Iframe Sandbox -->
+            <div class="iframe-container">
+                <iframe id="previewIframe" src="Template 1 - Luxury Gold/index.html" frameborder="0"></iframe>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

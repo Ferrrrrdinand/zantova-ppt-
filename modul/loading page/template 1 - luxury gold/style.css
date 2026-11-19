@@ -1,0 +1,350 @@
+/* ==================================================
+   TEMPLATE 1: LUXURY ROYAL GOLD
+   Theme: Champagne Gold, Shimmering Aura & Silk Ivory
+================================================== */
+
+:root {
+    --gold-100: #faf3e0;
+    --gold-300: #dfba73;
+    --gold-400: #d4a754;
+    --gold-500: #c5a059;
+    --gold-600: #ab8641;
+    --gold-glow: rgba(197, 160, 89, 0.45);
+
+    --bg-dark: #120f0d;
+    --bg-surface: #1a1614;
+    --text-light: #ffffff;
+    --text-muted: #b8aba0;
+
+    --font-serif: "Cormorant Garamond", Georgia, serif;
+    --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+    --transition-smooth: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: #0d0a09;
+    color: var(--text-light);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ===== LOADER WRAPPER ===== */
+#luxury-loader {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-dark);
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.8s cubic-bezier(0.25, 0.8, 0.25, 1), visibility 0.8s ease;
+}
+
+/* Background gradient & ambient glow */
+.loader-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 45%, rgba(197, 160, 89, 0.15) 0%, transparent 65%),
+                linear-gradient(180deg, rgba(18, 15, 13, 0.95) 0%, rgba(10, 8, 7, 0.98) 100%);
+    pointer-events: none;
+}
+
+.loader-glow {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
+    filter: blur(45px);
+    animation: pulseGlow 4s infinite ease-in-out;
+    pointer-events: none;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { transform: scale(0.9); opacity: 0.35; }
+    50% { transform: scale(1.15); opacity: 0.7; }
+}
+
+.loader-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 480px;
+    width: 90%;
+    padding: 20px;
+}
+
+/* Concentric Shimmering Rings */
+.rings-wrapper {
+    position: relative;
+    width: 130px;
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 34px;
+}
+
+.gold-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+}
+
+.ring-outer {
+    width: 100%;
+    height: 100%;
+    border-top-color: var(--gold-400);
+    border-right-color: var(--gold-600);
+    animation: spinClockwise 2.8s linear infinite;
+    box-shadow: 0 0 20px rgba(197, 160, 89, 0.2);
+}
+
+.ring-middle {
+    width: 78%;
+    height: 78%;
+    border-bottom-color: var(--gold-300);
+    border-left-color: var(--gold-500);
+    animation: spinCounter 2s linear infinite;
+}
+
+.ring-inner {
+    width: 56%;
+    height: 56%;
+    border-top-color: var(--gold-100);
+    border-left-color: var(--gold-400);
+    animation: spinClockwise 1.4s linear infinite;
+}
+
+.gem-center {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(223, 186, 115, 0.35) 0%, rgba(26, 22, 20, 0.9) 100%);
+    border: 1px solid var(--gold-400);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-300);
+    font-size: 15px;
+    box-shadow: 0 0 15px var(--gold-glow);
+    animation: gemPulse 2s ease-in-out infinite;
+}
+
+@keyframes spinClockwise {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes spinCounter {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(-360deg); }
+}
+
+@keyframes gemPulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px var(--gold-400)); }
+    50% { transform: scale(1.1); filter: drop-shadow(0 0 12px var(--gold-300)); }
+}
+
+/* Typography */
+.loader-typography {
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--gold-400);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.loader-title {
+    font-family: var(--font-serif);
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    color: var(--text-light);
+}
+
+.loader-title span {
+    color: var(--gold-300);
+    font-style: italic;
+}
+
+.loader-status {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    min-height: 20px;
+    transition: var(--transition-smooth);
+}
+
+/* Progress Container */
+.progress-container {
+    width: 100%;
+    max-width: 320px;
+}
+
+.progress-bar-track {
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #c5a059 0%, #dfba73 50%, #ffffff 100%);
+    box-shadow: 0 0 10px var(--gold-400);
+    transition: width 0.15s ease-out;
+}
+
+.progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 11px;
+}
+
+.meta-label {
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    font-size: 9.5px;
+}
+
+.percentage {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold-300);
+    letter-spacing: 1px;
+}
+
+/* Demo Controls Button */
+.demo-controls {
+    position: absolute;
+    bottom: 25px;
+    z-index: 10;
+}
+
+.demo-controls button {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(197, 160, 89, 0.3);
+    color: var(--gold-300);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 11.5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.demo-controls button:hover {
+    background: rgba(197, 160, 89, 0.15);
+    border-color: var(--gold-400);
+    transform: translateY(-2px);
+}
+
+/* ===== LOADED STATE (FADE OUT) ===== */
+body.loaded #luxury-loader {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Sample Page Content */
+.page-content {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: radial-gradient(circle at center, #1e1916 0%, #0d0a09 100%);
+}
+
+.content-card {
+    text-align: center;
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(197, 160, 89, 0.3);
+    padding: 50px 30px;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.content-card .badge {
+    display: inline-block;
+    background: rgba(197, 160, 89, 0.15);
+    color: var(--gold-300);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    border: 1px solid rgba(197, 160, 89, 0.3);
+}
+
+.content-card h1 {
+    font-family: var(--font-serif);
+    font-size: 38px;
+    margin-bottom: 16px;
+    color: #ffffff;
+}
+
+.content-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.btn-reload {
+    background: linear-gradient(135deg, #c5a059 0%, #987333 100%);
+    color: #ffffff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 20px rgba(197, 160, 89, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-reload:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(197, 160, 89, 0.45);
+}

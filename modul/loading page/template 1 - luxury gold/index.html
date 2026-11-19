@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Royal Gold - Loading Template</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== LUXURY LOADER WRAPPER ===== -->
+    <div id="luxury-loader">
+        <div class="loader-bg-overlay"></div>
+        <div class="loader-glow"></div>
+
+        <div class="loader-container">
+            <!-- Concentric Shimmering Rings -->
+            <div class="rings-wrapper">
+                <div class="gold-ring ring-outer"></div>
+                <div class="gold-ring ring-middle"></div>
+                <div class="gold-ring ring-inner"></div>
+                <div class="gem-center">
+                    <i class="fa-solid fa-gem"></i>
+                </div>
+            </div>
+
+            <!-- Brand & Status -->
+            <div class="loader-typography">
+                <span class="eyebrow">ROYAL WEDDING & LUXURY SUITE</span>
+                <h2 class="loader-title">Everlasting <span>Moments</span></h2>
+                <p class="loader-status" id="loaderStatus">Menyiapkan pengalaman istimewa Anda...</p>
+            </div>
+
+            <!-- Progress Bar & Percentage -->
+            <div class="progress-container">
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="progressBar"></div>
+                </div>
+                <div class="progress-meta">
+                    <span class="meta-label">MEMUAT ASET</span>
+                    <span class="percentage" id="percentageText">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls: Toggle Loop for Demo -->
+        <div class="demo-controls">
+            <button id="toggleLoopBtn" title="Ubah mode simulasi / looping">
+                <i class="fa-solid fa-rotate"></i>
+                <span id="loopStatusText">Mode: Simulasi Load (2.5s)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== SAMPLE PAGE CONTENT (REVEALED AFTER LOAD) ===== -->
+    <main class="page-content">
+        <div class="content-card">
+            <span class="badge"><i class="fa-solid fa-crown"></i> Everlasting Luxury</span>
+            <h1>Selamat Datang di Halaman Utama</h1>
+            <p>Halaman ini berhasil dimuat dengan transisi fade-out yang mulus dari loader mewah.</p>
+            <button class="btn-reload" onclick="location.reload()">
+                <i class="fa-solid fa-arrow-rotate-right"></i>
+                <span>Uji Ulang Loading</span>
+            </button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

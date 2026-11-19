@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        body {
+            background: #040711;
+            padding: 30px 20px;
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        .section-pad {
+            padding: 20px 0 !important;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="ambient-background" aria-hidden="true">
+        <div class="ambient-glow-orb orb-primary"></div>
+        <div class="ambient-glow-orb orb-secondary"></div>
+        <div class="ambient-grid-mesh"></div>
+    </div>
+    <section id="bmc" class="section-pad">
+            <div class="container reveal">
+                    
+                    <div class="section-header-top">
+                        <div class="section-number">13 / KANVAS MODEL BISNIS (BMC)</div>
+                        <button class="section-ppt-jump" onclick="jumpToSlide(12)">Buka Slide Ini ▶</button>
+                    </div>
+                    <h2 class="section-title">
+                        Grafik Business Model
+                        <br>
+                        <span class="gradient-text">Canvas (BMC) ZANTOVA.</span>
+                    </h2>
+                    <p class="section-description">
+                        Arsitektur grafis alur nilai terpadu: dari pasokan mitra &amp; infrastruktur, proporsi nilai unggul, hingga distribusi pasar dan neraca finansial.
+                    </p>
+
+                    <!-- TAB KONTROL TAMPILAN GRAFIK BMC -->
+                    <div class="bmc-view-tabs">
+                        <button type="button" class="bmc-tab-btn active" data-view="flowchart" onclick="switchBmcView(this, 'flowchart')">
+                            <span>📊</span> Diagram Alur Nilai (Flowchart)
+                        </button>
+                        <button type="button" class="bmc-tab-btn" data-view="canvas" onclick="switchBmcView(this, 'canvas')">
+                            <span>📋</span> Matriks 9-Blok Kanvas (Osterwalder)
+                        </button>
+                        <button type="button" class="bmc-tab-btn" data-view="pricing" onclick="switchBmcView(this, 'pricing')">
+                            <span>📦</span> Modul &amp; Paket Harga (Start 10 Rb)
+                        </button>
+                    </div>
+
+                    <div class="bmc-deck-stage">
+                        <!-- TAMPILAN 1: DIAGRAM GRAFIK ALUR NILAI & FINANSIAL -->
+                        <div class="bmc-view-panel active" data-view="flowchart">
+                            <div class="bmc-flow-diagram">
+                                <!-- Banner Alur Makro -->
+                                <div class="bmc-macro-banner">
+                                    <div class="bmc-macro-pillar">
+                                        <span class="bmc-macro-tag">01 / INFRASTRUKTUR &amp; PASOKAN</span>
+                                        <span class="bmc-macro-title">Fondasi Kemitraan &amp; Sistem</span>
+                                    </div>
+                                    <div class="bmc-macro-arrow">➔</div>
+                                    <div class="bmc-macro-pillar pillar-center">
+                                        <span class="bmc-macro-tag">02 / MESIN PROPORSI NILAI</span>
+                                        <span class="bmc-macro-title">Ekosistem Kreator All-in-One</span>
+                                    </div>
+                                    <div class="bmc-macro-arrow">➔</div>
+                                    <div class="bmc-macro-pillar">
+                                        <span class="bmc-macro-tag">03 / DISTRIBUSI &amp; PASAR</span>
+                                        <span class="bmc-macro-title">Segmen Pelanggan &amp; Monetisasi</span>
+                                    </div>
+                                </div>
+
+                                <!-- Kisi 3 Kolom Diagram Alur -->
+                                <div class="bmc-flow-grid">
+                                    <!-- KOLOM 1: PASOKAN & FONDASI -->
+                                    <div class="bmc-flow-col">
+                                        <div class="bmc-flow-node">
+                                            <div class="bmc-node-header">
+                                                <div class="bmc-node-title-group">
+                                                    <span class="bmc-node-icon">🤝</span>
+                                                    <span class="bmc-node-title">Kemitraan Kunci</span>
+                                                </div>
+                                                <span class="bmc-node-badge">PASOKAN</span>
+                                            </div>
+                                            <ul class="bmc-node-list">
+                                                <li>Komunitas kreator digital &amp; kampus seni</li>
+                                                <li>Perusahaan agensi &amp; brand komersial</li>
+                                                <li>Penyedia cloud, hosting &amp; payment gateway</li>
+                                            </ul>
+                                        </div>
+
+                                        <div class="bmc-flow-connector">
+                                            <span>▼ Didukung Aktivitas &amp; Aset</span>
+                                        </div>
+
+                                        <div class="bmc-flow-node">
+                                            <div class="bmc-node-header">
+                                                <div class="bmc-node-title-group">
+                                                    <span class="bmc-node-icon">⚡</span>
+                                                    <span class="bmc-node-title">Aktivitas &amp; Sumber Daya</span>
+                                                </div>
+                                                <span class="bmc-node-badge">OPERASIONAL</span>
+                                            </div>
+                                            <ul class="bmc-node-list">
+                                                <li>Pengembangan platform &amp; keamanan data</li>
+                                                <li>Kurasi marketplace &amp; verifikasi portofolio</li>
+                                                <li>Arsitektur cloud &amp; tim engineering handal</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <!-- KOLOM 2: JANTUNG PROPORSI NILAI (CENTERPIECE) -->
+                                    <div class="bmc-flow-col">
+                                        <div class="bmc-flow-node centerpiece">
+                                            <div class="bmc-node-header">
+                                                <div class="bmc-node-title-group">
+                                                    <span class="bmc-node-icon">💎</span>
+                                                    <span class="bmc-node-title">Jantung Proporsi Nilai</span>
+                                                </div>
+                                                <span class="bmc-node-badge">INTI EKOSISTEM</span>
+                                            </div>
+                                            <ul class="bmc-node-list">
+                                                <li><strong>Satu Atap:</strong> Membuat, memasarkan, &amp; monetisasi karya tanpa fragmentasi tool.</li>
+                                                <li><strong>Proteksi Penuh:</strong> Hak Cipta, watermark cerdas, &amp; lisensi komersial terverifikasi.</li>
+                                                <li><strong>Komisi Bersahabat:</strong> Skema bagi hasil adil untuk stabilitas pendapatan kreator.</li>
+                                                <li><strong>Akses Korporasi:</strong> Jembatan langsung ke pasar B2B &amp; pembeli global.</li>
+                                            </ul>
+                                            <div class="bmc-flow-badge-row">
+                                                <span class="bmc-pill-tag">CREATE</span>
+                                                <span class="bmc-pill-tag">BUILD</span>
+                                                <span class="bmc-pill-tag">EMPOWER</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- KOLOM 3: DISTRIBUSI & PASAR -->
+                                    <div class="bmc-flow-col">
+                                        <div class="bmc-flow-node">
+                                            <div class="bmc-node-header">
+                                                <div class="bmc-node-title-group">
+                                                    <span class="bmc-node-icon">📢</span>
+                                                    <span class="bmc-node-title">Saluran &amp; Hubungan</span>
+                                                </div>
+                                                <span class="bmc-node-badge">DISTRIBUSI</span>
+                                            </div>
+                                            <ul class="bmc-node-list">
+                                                <li>Web platform marketplace terkurasi ZANTOVA</li>
+                                                <li>Media sosial, content marketing, &amp; forum kreator</li>
+                                                <li>Layanan bantuan 24/7 &amp; program Creator Pro</li>
+                                            </ul>
+                                        </div>
+
+                                        <div class="bmc-flow-connector">
+                                            <span>▼ Menjangkau Target Pasar</span>
+                                        </div>
+
+                                        <div class="bmc-flow-node">
+                                            <div class="bmc-node-header">
+                                                <div class="bmc-node-title-group">
+                                                    <span class="bmc-node-icon">🎯</span>
+                                                    <span class="bmc-node-title">Segmen Pelanggan</span>
+                                                </div>
+                                                <span class="bmc-node-badge">PASAR</span>
+                                            </div>
+                                            <ul class="bmc-node-list">
+                                                <li>Kreator digital, desainer, 3D artist &amp; musisi</li>
+                                                <li>UMKM, agensi kreatif &amp; startup digital</li>
+                                                <li>Perusahaan enterprise &amp; pembeli global</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- GRAFIK FINANSIAL & NERACA MODEL BISNIS (BOTTOM ROW) -->
+                                <div class="bmc-finance-grid">
+                                    <!-- STRUKTUR BIAYA -->
+                                    <div class="bmc-finance-card cost-card">
+                                        <div class="bmc-node-header">
+                                            <div class="bmc-node-title-group">
+                                                <span class="bmc-node-icon">💸</span>
+                                                <span class="bmc-node-title">Grafik Alokasi Biaya (Cost Allocation)</span>
+                                            </div>
+                                            <span class="bmc-node-badge" style="color: #EF4444; border: 1px solid rgba(239, 68, 68, 0.4);">BIAYA KELUAR</span>
+                                        </div>
+                                        <div class="bmc-chart-bars">
+                                            <div class="bmc-chart-item">
+                                                <div class="bmc-chart-label-row">
+                                                    <span>Infrastruktur Cloud &amp; Server Database</span>
+                                                    <span class="bmc-chart-pct">35%</span>
+                                                </div>
+                                                <div class="bmc-chart-track">
+                                                    <div class="bmc-chart-fill cost-fill" style="width: 35%;"></div>
+                                                </div>
+                                            </div>
+                                            <div class="bmc-chart-item">
+                                                <div class="bmc-chart-label-row">
+                                                    <span>R&amp;D &amp; Rekayasa Perangkat Lunak</span>
+                                                    <span class="bmc-chart-pct">30%</span>
+                                                </div>
+                                                <div class="bmc-chart-track">
+                                                    <div class="bmc-chart-fill cost-fill" style="width: 30%;"></div>
+                                                </div>
+                                            </div>
+                                            <div class="bmc-chart-item">
+                                                <div class="bmc-chart-label-row">
+                                                    <span>Pemasaran &amp; Akuisisi Komunitas Kreator</span>
+                                                    <span class="bmc-chart-pct">20%</span>
+                                                </div>
+                                                <div class="bmc-chart-track">
+                                                    <div class="bmc-chart-fill cost-fill" style="width: 20%;"></div>
+                                                </div>
+                                            </div>
+                                            <div class="bmc-chart-item">
+                                                <div class="bmc-chart-label-row">
+                                                    <span>Operasional, Legalitas &amp; Lisensi HKI</span>
+                                                    <span class="bmc-chart-pct">15%</span>
+                                                </div>
+                                                <div class="bmc-chart-track">
+                                                    <div class="bmc-chart-fill cost-fill" style="width: 15%;"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- ARUS PENDAPATAN -->
+                                    <div class="bmc-finance-card revenue-card">
+                                        <div class="bmc-node-header">
+                                            <div class="bmc-node-title-group">
+                                                <span class="bmc-node-icon">💰</span>
+                                                <span class="bmc-node-title">Grafik Arus Pendapatan (Revenue Engine)</span>
+                                            </div>
+                                            <span class="bmc-node-badge" style="color: #10B981; border: 1px solid rgba(16, 185, 129, 0.4);">PEMASUKAN</span>
+                                        </div>
+                                        <div class="bmc-chart-bars">
+                                            <div class="bmc-chart-item">
+                                                <div class="bmc-chart-label-row">
+                                                    <span>Komisi Transaksi Marketplace (Take Rate)</span>
+                                                    <span class="bmc-chart-pct">40%</span>
+                                                </div>
+                                                <div class="bmc-chart-track">
+                                                    <div class="bmc-chart-fill revenue-fill" style="width: 40%;"></div>
+                                                </div>
+                                            </div>
+                                            <div class="bmc-chart-item">
+                                                <div class="bmc-chart-label-row">
+                                                    <span>Langganan Creator Pro &amp; Studio SaaS</span>
+                                                    <span class="bmc-chart-pct">30%</span>
+                                                </div>
+                                                <div class="bmc-chart-track">
+                                                    <div class="bmc-chart-fill revenue-fill" style="width: 30%;"></div>
+                                                </div>
+                                            </div>
+                                            <div class="bmc-chart-item">
+                                                <div class="bmc-chart-label-row">
+                                                    <span>Lisensi Solusi Enterprise B2B</span>
+                                                    <span class="bmc-chart-pct">20%</span>
+                                                </div>
+                                                <div class="bmc-chart-track">
+                                                    <div class="bmc-chart-fill revenue-fill" style="width: 20%;"></div>
+                                                </div>
+                                            </div>
+                                            <div class="bmc-chart-item">
+                                                <div class="bmc-chart-label-row">
+                                                    <span>Kemitraan Strategis &amp; Integrasi Partner</span>
+                                                    <span class="bmc-chart-pct">10%</span>
+                                                </div>
+                                                <div class="bmc-chart-track">
+                                                    <div class="bmc-chart-fill revenue-fill" style="width: 10%;"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAMPILAN 2: MATRIKS KANVAS 9-BLOK STANDAR OSTERWALDER -->
+                        <div class="bmc-view-panel" data-view="canvas">
+                            <div class="bmc-canvas-grid">
+                                <!-- 1. KEY PARTNERSHIPS -->
+                                <div class="bmc-block bmc-partnerships">
+                                    <div class="bmc-block-header">
+                                        <span class="bmc-block-icon">🤝</span>
+                                        <span class="bmc-block-title">Kemitraan Kunci</span>
+                                    </div>
+                                    <ul class="bmc-block-list">
+                                        <li>Kreator &amp; komunitas kreatif digital</li>
+                                        <li>Perusahaan &amp; brand komersial</li>
+                                        <li>Universitas &amp; organisasi mahasiswa</li>
+                                        <li>Payment gateway &amp; penyedia cloud</li>
+                                        <li>Mitra teknologi &amp; media promosi</li>
+                                    </ul>
+                                </div>
+
+                                <!-- 2. KEY ACTIVITIES -->
+                                <div class="bmc-block bmc-activities">
+                                    <div class="bmc-block-header">
+                                        <span class="bmc-block-icon">⚡</span>
+                                        <span class="bmc-block-title">Aktivitas Utama</span>
+                                    </div>
+                                    <ul class="bmc-block-list">
+                                        <li>Pengembangan &amp; pemeliharaan platform</li>
+                                        <li>Pengelolaan marketplace &amp; moderasi karya</li>
+                                        <li>Keamanan data &amp; transaksi digital</li>
+                                        <li>Kemitraan korporasi &amp; komunitas</li>
+                                    </ul>
+                                </div>
+
+                                <!-- 3. KEY RESOURCES -->
+                                <div class="bmc-block bmc-resources">
+                                    <div class="bmc-block-header">
+                                        <span class="bmc-block-icon">🧱</span>
+                                        <span class="bmc-block-title">Sumber Daya Kunci</span>
+                                    </div>
+                                    <ul class="bmc-block-list">
+                                        <li>Teknologi platform &amp; arsitektur cloud</li>
+                                        <li>Tim developer software &amp; desainer</li>
+                                        <li>Komunitas kreator &amp; database pengguna</li>
+                                        <li>Sistem pembayaran &amp; brand ZANTOVA</li>
+                                    </ul>
+                                </div>
+
+                                <!-- 4. VALUE PROPOSITIONS (CENTERPIECE) -->
+                                <div class="bmc-block bmc-value-props">
+                                    <div class="bmc-block-header">
+                                        <span class="bmc-block-icon">💎</span>
+                                        <span class="bmc-block-title">Proporsi Nilai</span>
+                                    </div>
+                                    <ul class="bmc-block-list">
+                                        <li><strong>Ekosistem Terpadu:</strong> Membuat, memasarkan, &amp; mengembangkan karya dalam satu atap</li>
+                                        <li><strong>Kemandirian Finansial:</strong> Membantu kreator meraih pasar &amp; pendapatan berkelanjutan</li>
+                                        <li><strong>Kemudahan Konsumen:</strong> Akses instan ke berbagai aset &amp; jasa terkurasi tinggi</li>
+                                        <li><strong>Kolaborasi Legal:</strong> Proteksi lisensi &amp; peluang kerja sama bisnis terpercaya</li>
+                                    </ul>
+                                </div>
+
+                                <!-- 5. CUSTOMER RELATIONSHIPS -->
+                                <div class="bmc-block bmc-relationships">
+                                    <div class="bmc-block-header">
+                                        <span class="bmc-block-icon">❤️</span>
+                                        <span class="bmc-block-title">Hubungan Pelanggan</span>
+                                    </div>
+                                    <ul class="bmc-block-list">
+                                        <li>Komunitas kreator aktif &amp; ruang diskusi</li>
+                                        <li>Sistem ulasan &amp; rating terverifikasi</li>
+                                        <li>Layanan dukungan pelanggan terpadu</li>
+                                        <li>Program keanggotaan Creator Pro</li>
+                                    </ul>
+                                </div>
+
+                                <!-- 6. CHANNELS -->
+                                <div class="bmc-block bmc-channels">
+                                    <div class="bmc-block-header">
+                                        <span class="bmc-block-icon">📢</span>
+                                        <span class="bmc-block-title">Saluran Distribusi</span>
+                                    </div>
+                                    <ul class="bmc-block-list">
+                                        <li>Platform web &amp; marketplace ZANTOVA</li>
+                                        <li>Media sosial &amp; digital marketing</li>
+                                        <li>Komunitas desain &amp; jejaring kampus</li>
+                                        <li>Kemitraan agensi &amp; perusahaan</li>
+                                    </ul>
+                                </div>
+
+                                <!-- 7. CUSTOMER SEGMENTS -->
+                                <div class="bmc-block bmc-customer-segments">
+                                    <div class="bmc-block-header">
+                                        <span class="bmc-block-icon">🎯</span>
+                                        <span class="bmc-block-title">Segmen Pelanggan</span>
+                                    </div>
+                                    <ul class="bmc-block-list">
+                                        <li><strong>Kreator:</strong> Desainer, 3D artist, animator, musisi, developer</li>
+                                        <li><strong>Konsumen:</strong> Individu, mahasiswa, UMKM, &amp; agensi kreatif</li>
+                                        <li><strong>Mitra Bisnis:</strong> Brand, korporasi enterprise, &amp; institusi</li>
+                                    </ul>
+                                </div>
+
+                                <!-- 8. COST STRUCTURE -->
+                                <div class="bmc-block bmc-cost-structure">
+                                    <div class="bmc-block-header">
+                                        <span class="bmc-block-icon">💸</span>
+                                        <span class="bmc-block-title">Struktur Biaya (Cost Structure)</span>
+                                    </div>
+                                    <ul class="bmc-block-list" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px;">
+                                        <li>Pengembangan &amp; maintenance platform</li>
+                                        <li>Server, cloud, &amp; keamanan sistem</li>
+                                        <li>Gaji tim engineering &amp; operasional</li>
+                                        <li>Biaya pemasaran, promosi, &amp; payment gateway</li>
+                                    </ul>
+                                </div>
+
+                                <!-- 9. REVENUE STREAMS -->
+                                <div class="bmc-block bmc-revenue-streams">
+                                    <div class="bmc-block-header">
+                                        <span class="bmc-block-icon">💰</span>
+                                        <span class="bmc-block-title">Arus Pendapatan (Revenue Streams)</span>
+                                    </div>
+                                    <ul class="bmc-block-list" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px;">
+                                        <li>Komisi transaksi marketplace (take rate)</li>
+                                        <li>Biaya langganan Creator Pro &amp; Studio SaaS</li>
+                                        <li>Layanan enterprise B2B &amp; lisensi komersial</li>
+                                        <li>Kemitraan sponsorship &amp; integrasi partner</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- TAMPILAN 3: KATALOG FOLDER MODUL & PAKET CUSTOM (ADDS-ON) -->
+                        <div class="bmc-view-panel" data-view="pricing">
+                            <div class="module-folder-hub">
+                                <!-- Hub Header & Pricing Rules -->
+                                <div class="module-folder-header">
+                                    <div class="module-folder-title-box">
+                                        <div class="folder-badge">📁 KATALOG MODUL RESMI ZANTOVA</div>
+                                        <h3 class="folder-heading">Folder Modul Kreator &amp; Simulator Paket</h3>
+                                        <p class="folder-subheading">Koleksi modul digital terstruktur per kelompok kompetensi. Pilihan modul satuan ekonomis atau kustomisasi paket skala besar dengan fleksibilitas adds-on.</p>
+                                    </div>
+                                    <div class="module-pricing-rules">
+                                        <div class="pricing-rule-card regular">
+                                            <div class="rule-badge">START FROM</div>
+                                            <div class="rule-price">Rp 10.000 <span class="rule-unit">/ modul</span></div>
+                                            <div class="rule-title">Modul Biasa (Satuan)</div>
+                                            <div class="rule-desc">Materi mandiri, aset siap pakai, lisensi personal, &amp; panduan teknis instan.</div>
+                                        </div>
+                                        <div class="pricing-rule-card package">
+                                            <div class="rule-badge bundle">CUSTOM &amp; ADDS-ON</div>
+                                            <div class="rule-price">Fleksibel <span class="rule-unit">sesuai kebutuhan</span></div>
+                                            <div class="rule-title">Modul Package &amp; Bundling</div>
+                                            <div class="rule-desc">Disesuaikan dengan skala proyek tim/bisnis, kebutuhan kurikulum, &amp; fitur tambahan.</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Filter Kelompok Modul -->
+                                <div class="module-filter-bar">
+                                    <span class="filter-label">Kategori / Kelompok:</span>
+                                    <button type="button" class="module-group-chip active" data-group="all" onclick="filterModuleGroup(this, 'all')">📂 Semua Kelompok (6)</button>
+                                    <button type="button" class="module-group-chip" data-group="desain" onclick="filterModuleGroup(this, 'desain')">🎨 Desain &amp; Branding</button>
+                                    <button type="button" class="module-group-chip" data-group="ai" onclick="filterModuleGroup(this, 'ai')">🤖 AI &amp; Otomasi</button>
+                                    <button type="button" class="module-group-chip" data-group="legal" onclick="filterModuleGroup(this, 'legal')">⚖️ Lisensi &amp; HKI</button>
+                                    <button type="button" class="module-group-chip" data-group="monetisasi" onclick="filterModuleGroup(this, 'monetisasi')">💰 Toko &amp; Monetisasi</button>
+                                </div>
+
+                                <!-- Modul Cards Grid (Berdasarkan Kelompok) -->
+                                <div class="module-cards-grid">
+                                    <!-- Modul 1: Desain -->
+                                    <div class="module-item-card" data-group="desain">
+                                        <div class="module-card-top">
+                                            <span class="module-category-pill pill-design">🎨 Desain &amp; Branding</span>
+                                            <span class="module-type-tag tag-regular">Modul Biasa</span>
+                                        </div>
+                                        <h4 class="module-item-title">Design System &amp; UI Kit Foundation</h4>
+                                        <p class="module-item-desc">Framework komponen UI, panduan token warna &amp; tipografi siap pakai di Figma untuk standarisasi proyek digital.</p>
+                                        <div class="module-item-specs">
+                                            <span>📄 24 Halaman PDF + Asset Kit</span>
+                                            <span>⏱️ Akses Selamanya</span>
+                                        </div>
+                                        <div class="module-card-bottom">
+                                            <div class="module-price-tag">
+                                                <span class="price-start">Mulai dari</span>
+                                                <span class="price-num">Rp 10.000</span>
+                                            </div>
+                                            <button type="button" class="module-action-btn" onclick="playSound(600, 0.08); showToast('Modul Design System: Mulai Rp 10.000');">Beli Modul</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Modul 2: AI -->
+                                    <div class="module-item-card" data-group="ai">
+                                        <div class="module-card-top">
+                                            <span class="module-category-pill pill-ai">🤖 AI &amp; Otomasi</span>
+                                            <span class="module-type-tag tag-regular">Modul Biasa</span>
+                                        </div>
+                                        <h4 class="module-item-title">Mastery Prompt Engineering AI Kreatif</h4>
+                                        <p class="module-item-desc">Kumpulan 250+ cheat-sheet prompt Midjourney, ChatGPT, &amp; Claude untuk produksi ilustrasi dan copywriter cepat.</p>
+                                        <div class="module-item-specs">
+                                            <span>⚡ 250+ Template Prompt</span>
+                                            <span>🔄 Free Update Bulanan</span>
+                                        </div>
+                                        <div class="module-card-bottom">
+                                            <div class="module-price-tag">
+                                                <span class="price-start">Mulai dari</span>
+                                                <span class="price-num">Rp 10.000</span>
+                                            </div>
+                                            <button type="button" class="module-action-btn" onclick="playSound(600, 0.08); showToast('Modul Prompt AI: Mulai Rp 10.000');">Beli Modul</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Modul 3: Legal & HKI -->
+                                    <div class="module-item-card" data-group="legal">
+                                        <div class="module-card-top">
+                                            <span class="module-category-pill pill-legal">⚖️ Lisensi &amp; HKI</span>
+                                            <span class="module-type-tag tag-regular">Modul Biasa</span>
+                                        </div>
+                                        <h4 class="module-item-title">Proteksi Royalti &amp; Kontrak Klien Desain</h4>
+                                        <p class="module-item-desc">Template surat perjanjian kerja desain grafis, klausul hak cipta, proteksi revisi tanpa batas, dan anti-plagiasi.</p>
+                                        <div class="module-item-specs">
+                                            <span>📝 8 Dokumen Kontrak Legal</span>
+                                            <span>🔒 Siap Pakai (.DOCX)</span>
+                                        </div>
+                                        <div class="module-card-bottom">
+                                            <div class="module-price-tag">
+                                                <span class="price-start">Mulai dari</span>
+                                                <span class="price-num">Rp 15.000</span>
+                                            </div>
+                                            <button type="button" class="module-action-btn" onclick="playSound(600, 0.08); showToast('Modul Kontrak Legal & Lisensi: Rp 15.000');">Beli Modul</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Modul 4: Monetisasi -->
+                                    <div class="module-item-card" data-group="monetisasi">
+                                        <div class="module-card-top">
+                                            <span class="module-category-pill pill-monetize">💰 Toko &amp; Monetisasi</span>
+                                            <span class="module-type-tag tag-regular">Modul Biasa</span>
+                                        </div>
+                                        <h4 class="module-item-title">Strategi Etalase Toko Digital Laris</h4>
+                                        <p class="module-item-desc">Panduan optimasi visual thumbnail, copywriting judul produk, penentuan harga psikologis, dan funnel konversi.</p>
+                                        <div class="module-item-specs">
+                                            <span>📊 Studi Kasus Penjualan</span>
+                                            <span>🎯 Checklist Konversi Toko</span>
+                                        </div>
+                                        <div class="module-card-bottom">
+                                            <div class="module-price-tag">
+                                                <span class="price-start">Mulai dari</span>
+                                                <span class="price-num">Rp 10.000</span>
+                                            </div>
+                                            <button type="button" class="module-action-btn" onclick="playSound(600, 0.08); showToast('Modul Monetisasi: Mulai Rp 10.000');">Beli Modul</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Modul 5: Desain & 3D -->
+                                    <div class="module-item-card" data-group="desain">
+                                        <div class="module-card-top">
+                                            <span class="module-category-pill pill-design">🎨 Desain &amp; Branding</span>
+                                            <span class="module-type-tag tag-regular">Modul Biasa</span>
+                                        </div>
+                                        <h4 class="module-item-title">Pipeline 3D Asset Ready-to-Sell</h4>
+                                        <p class="module-item-desc">Standarisasi topology, UV unwrapping, texturing PBR di Blender untuk pasar aset game dan web interaktif.</p>
+                                        <div class="module-item-specs">
+                                            <span>🧊 Termasuk 12 File .Blend</span>
+                                            <span>🚀 Siap Export GLTF/FBX</span>
+                                        </div>
+                                        <div class="module-card-bottom">
+                                            <div class="module-price-tag">
+                                                <span class="price-start">Mulai dari</span>
+                                                <span class="price-num">Rp 20.000</span>
+                                            </div>
+                                            <button type="button" class="module-action-btn" onclick="playSound(600, 0.08); showToast('Modul 3D Asset: Rp 20.000');">Beli Modul</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Modul 6: AI & Otomasi Web -->
+                                    <div class="module-item-card" data-group="ai">
+                                        <div class="module-card-top">
+                                            <span class="module-category-pill pill-ai">🤖 AI &amp; Otomasi</span>
+                                            <span class="module-type-tag tag-regular">Modul Biasa</span>
+                                        </div>
+                                        <h4 class="module-item-title">Automated Content Pipeline Creator</h4>
+                                        <p class="module-item-desc">Workflow menghubungkan webhook, webhook media sosial, dan generator konten otomatis tanpa coding rumit.</p>
+                                        <div class="module-item-specs">
+                                            <span>⚙️ 5 Skema Workflow Siap Impor</span>
+                                            <span>⏱️ Hemat 10 Jam Kerja/Minggu</span>
+                                        </div>
+                                        <div class="module-card-bottom">
+                                            <div class="module-price-tag">
+                                                <span class="price-start">Mulai dari</span>
+                                                <span class="price-num">Rp 10.000</span>
+                                            </div>
+                                            <button type="button" class="module-action-btn" onclick="playSound(600, 0.08); showToast('Modul Automated Pipeline: Rp 10.000');">Beli Modul</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Simulator Modul Package & Adds-On Kustom -->
+                                <div class="package-simulator-panel">
+                                    <div class="simulator-header">
+                                        <div class="sim-badge">🛠️ SIMULATOR PAKET KUSTOM &amp; ADDS-ON</div>
+                                        <h4 class="sim-title">Hitung Modul Package Sesuai Kebutuhan Anda</h4>
+                                        <p class="sim-desc">Harga paket modul ditentukan oleh skala kebutuhan kurikulum, kuota lisensi pengguna, dan fitur adds-on yang Anda centang di bawah ini.</p>
+                                    </div>
+                                    <div class="simulator-grid">
+                                        <div class="simulator-inputs">
+                                            <div class="sim-field-group">
+                                                <label for="packageBaseSelectPreview" class="sim-label">Pilih Fondasi Paket Modul:</label>
+                                                <select id="packageBaseSelectPreview" class="package-base-select" onchange="calculateCustomPackagePrice(this)">
+                                                    <option value="99000" data-name="Bundle Kreator Mandiri (Akses 5 Modul Pilihan)">📦 Bundle Kreator Mandiri (Akses 5 Modul Pilihan) - Rp 99.000</option>
+                                                    <option value="249000" data-name="Bundle Studio Pro (All-Access Semua Modul + Update 1 Thn)" selected>🚀 Bundle Studio Pro (All-Access Semua Modul + Update 1 Thn) - Rp 249.000</option>
+                                                    <option value="599000" data-name="Paket Institusi &amp; Kampus (Multi-User + Sertifikasi)">🏛️ Paket Institusi &amp; Kampus (Multi-User + Sertifikasi) - Rp 599.000</option>
+                                                </select>
+                                            </div>
+                                            
+                                            <div class="sim-field-group">
+                                                <label class="sim-label">Pilih Fitur Tambahan (Adds-On Sesuai Kebutuhan):</label>
+                                                <div class="addon-checkbox-list">
+                                                    <label class="addon-checkbox-item">
+                                                        <input type="checkbox" class="package-addon-check" value="25000" data-name="Lisensi Komersial Enterprise Tak Terbatas" onchange="calculateCustomPackagePrice(this)">
+                                                        <span class="addon-custom-box"></span>
+                                                        <span class="addon-info">
+                                                            <span class="addon-title">Lisensi Komersial Extended Enterprise</span>
+                                                            <span class="addon-sub">Komersialisasi aset di multi-klien tanpa batas royalti.</span>
+                                                        </span>
+                                                        <span class="addon-price">+ Rp 25.000</span>
+                                                    </label>
+
+                                                    <label class="addon-checkbox-item">
+                                                        <input type="checkbox" class="package-addon-check" value="45000" data-name="Mentoring 1-on-1 &amp; Bedah Portofolio" onchange="calculateCustomPackagePrice(this)">
+                                                        <span class="addon-custom-box"></span>
+                                                        <span class="addon-info">
+                                                            <span class="addon-title">Mentoring 1-on-1 &amp; Bedah Portofolio Langsung</span>
+                                                            <span class="addon-sub">Sesi privat daring bersama praktisi industri ZANTOVA.</span>
+                                                        </span>
+                                                        <span class="addon-price">+ Rp 45.000</span>
+                                                    </label>
+
+                                                    <label class="addon-checkbox-item">
+                                                        <input type="checkbox" class="package-addon-check" value="35000" data-name="Akses Source Code &amp; Master Raw Assets" onchange="calculateCustomPackagePrice(this)">
+                                                        <span class="addon-custom-box"></span>
+                                                        <span class="addon-info">
+                                                            <span class="addon-title">Akses Source Code Mentah &amp; Raw Assets</span>
+                                                            <span class="addon-sub">Termasuk file .AI, .PSD, .FIG, dan skrip otomasi open-source.</span>
+                                                        </span>
+                                                        <span class="addon-price">+ Rp 35.000</span>
+                                                    </label>
+
+                                                    <label class="addon-checkbox-item">
+                                                        <input type="checkbox" class="package-addon-check" value="15000" data-name="Sertifikat Resmi Terverifikasi QR &amp; Blockchain" onchange="calculateCustomPackagePrice(this)">
+                                                        <span class="addon-custom-box"></span>
+                                                        <span class="addon-info">
+                                                            <span class="addon-title">Sertifikat Kelulusan Terverifikasi QR</span>
+                                                            <span class="addon-sub">Bukti keahlian resmi untuk portofolio kerja profesional.</span>
+                                                        </span>
+                                                        <span class="addon-price">+ Rp 15.000</span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="simulator-summary">
+                                            <div class="sim-summary-card">
+                                                <div class="summary-label-top">ESTIMASI TOTAL PAKET ANDA</div>
+                                                <div class="summary-calculated-price total-package-price">Rp 249.000</div>
+                                                <div class="summary-notes selected-package-name">Bundle Studio Pro (All-Access Semua Modul + Update 1 Thn)</div>
+                                                
+                                                <div class="summary-addons-box">
+                                                    <div class="addons-label">Adds-on Terpilih:</div>
+                                                    <ul class="addons-list selected-addons-list">
+                                                        <li class="addon-empty">Belum ada adds-on dipilih</li>
+                                                    </ul>
+                                                </div>
+
+                                                <div class="summary-guarantee">
+                                                    <span>🛡️ Garansi Update Materi 100%</span>
+                                                    <span>⚡ Pembayaran Otomatis QRIS / VA</span>
+                                                </div>
+
+                                                <button type="button" class="summary-checkout-btn" onclick="playSound(700, 0.1); showToast('Paket kustom berhasil disimulasikan! Menuju proses pemesanan.');">Konsultasi / Pesan Paket Kustom</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </section>
+        <script src="../script.js"></script>
+</body>
+</html>

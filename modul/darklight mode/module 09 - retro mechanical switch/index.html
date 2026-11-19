@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 09: Retro Mechanical Switch - Dark/Light Toggle</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="demo-wrapper">
+        <header class="demo-header">
+            <span class="badge">MODULE 09 // RETRO MECHANICAL</span>
+            <h1>Mechanical Keycap Switch</h1>
+            <p>Saklar tombol keyboard mekanikal retro dengan animasi pegas taktil, indikator lampu LED, dan efek audio klik sintetis.</p>
+        </header>
+
+        <!-- ===== MECHANICAL KEYCAP SWITCH ===== -->
+        <div class="mech-stage">
+            <div class="switch-housing">
+                <button class="keycap-btn" id="themeToggle" aria-label="Press Mechanical Key">
+                    <div class="keycap-top">
+                        <div class="led-indicator" id="ledLight"></div>
+                        <div class="key-legend">
+                            <span class="key-sub">MODE</span>
+                            <span class="key-main" id="keyLabel">DAY</span>
+                        </div>
+                        <i class="fa-solid fa-sun key-icon" id="keyIcon"></i>
+                    </div>
+                </button>
+            </div>
+            
+            <div class="mech-controls">
+                <span class="mech-status" id="modeLabel">Switch: 01_DAY // KEY_RELEASED</span>
+                <button class="sound-toggle-btn" id="soundToggle" title="Aktifkan/Nonaktifkan Audio Suara Klik">
+                    <i class="fa-solid fa-volume-high" id="soundIcon"></i>
+                    <span id="soundLabel">Audio: ON</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Demo Card -->
+        <div class="demo-card">
+            <div class="card-icon"><i class="fa-solid fa-keyboard"></i></div>
+            <h3>Sensasi Keyboard Mekanikal Murni</h3>
+            <p>Sangat dicintai oleh komunitas programmer, developer blog, studio indie game, dan website retro tech berkat umpan balik audio-visual yang memuaskan.</p>
+            <div class="card-meta">
+                <span><i class="fa-solid fa-wave-square"></i> Web Audio Synth (No MP3)</span>
+                <span><i class="fa-solid fa-code"></i> Pure CSS Spring Keycap</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

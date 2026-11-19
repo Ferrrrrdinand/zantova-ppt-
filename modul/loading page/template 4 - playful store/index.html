@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playful Boutique & Store - Loading Template</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== PLAYFUL STORE LOADER ===== -->
+    <div id="playful-loader">
+        <div class="candy-bg-elements">
+            <div class="floating-blob blob-1"></div>
+            <div class="floating-blob blob-2"></div>
+            <div class="floating-blob blob-3"></div>
+        </div>
+
+        <div class="playful-card">
+            <!-- Animated Bouncing Bag & Floating Icons -->
+            <div class="playful-mascot-wrap">
+                <div class="sparkle sp-1"><i class="fa-solid fa-star"></i></div>
+                <div class="sparkle sp-2"><i class="fa-solid fa-heart"></i></div>
+                <div class="sparkle sp-3"><i class="fa-solid fa-tag"></i></div>
+
+                <div class="bounce-bag">
+                    <div class="bag-handle"></div>
+                    <div class="bag-body">
+                        <i class="fa-solid fa-bag-shopping bag-icon"></i>
+                    </div>
+                </div>
+                <div class="bag-shadow"></div>
+            </div>
+
+            <!-- Loader Content -->
+            <div class="playful-content">
+                <span class="store-badge">
+                    <i class="fa-solid fa-bolt"></i> PROMO SPESIAL HARI INI
+                </span>
+                <h2 class="playful-title">Sedang Menata Toko...</h2>
+                <p class="playful-subtitle" id="playfulStatus">Menyiapkan keranjang belanja terbaikmu...</p>
+            </div>
+
+            <!-- Candy Progress Bar -->
+            <div class="candy-progress-wrap">
+                <div class="candy-track">
+                    <div class="candy-fill" id="playfulProgress">
+                        <div class="candy-stripes"></div>
+                    </div>
+                </div>
+                <div class="candy-info">
+                    <span class="candy-hint"><i class="fa-regular fa-face-smile"></i> Belanja makin seru!</span>
+                    <span class="candy-percent" id="playfulPercent">0%</span>
+                </div>
+            </div>
+
+            <!-- Mode Toggle -->
+            <div class="playful-controls">
+                <button id="toggleLoopBtn" class="playful-toggle-btn">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span id="loopStatusText">Mode: Auto Selesai (2.5s)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== REVEALED CONTENT ===== -->
+    <main class="page-content">
+        <div class="store-hero-card">
+            <div class="store-tag">TOKO ONLINE AKTIF</div>
+            <h1>Katalog Produk Siap Dijelajahi! 🛍️</h1>
+            <p>Ribuan pilihan produk berkualitas dan promo menarik telah siap menyambut pelanggan setiamu.</p>
+            <div class="btn-action-wrap">
+                <button class="store-btn" onclick="location.reload()">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>Coba Animasi Lagi</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

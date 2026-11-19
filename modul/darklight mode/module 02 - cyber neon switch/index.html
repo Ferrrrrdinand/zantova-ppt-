@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 02: Cyber Neon Switch - Dark/Light Toggle</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="cyber-container">
+        <header class="cyber-header">
+            <span class="cyber-badge"><span class="blink-dot"></span> MODULE 02 // SCI-FI HUD</span>
+            <h1 class="glitch-title">CYBER NEON SWITCH</h1>
+            <p>Saklar toggle cyberpunk bertenaga neon glow dengan indikator hexagonal track dan scanline HUD.</p>
+        </header>
+
+        <!-- ===== PLUG & PLAY CYBER SWITCH ===== -->
+        <div class="cyber-switch-wrapper">
+            <div class="cyber-telemetry-left">
+                <span class="hud-label">LIGHT</span>
+                <span class="hud-code">01_DAY</span>
+            </div>
+
+            <button class="cyber-switch" id="themeToggle" aria-label="Toggle Cyber Theme">
+                <div class="cyber-track">
+                    <div class="track-grid"></div>
+                    <div class="track-glow"></div>
+                </div>
+                <div class="cyber-thumb">
+                    <div class="thumb-core">
+                        <i class="fa-solid fa-sun icon-sun"></i>
+                        <i class="fa-solid fa-moon icon-moon"></i>
+                    </div>
+                    <div class="thumb-ring"></div>
+                </div>
+            </button>
+
+            <div class="cyber-telemetry-right">
+                <span class="hud-label">DARK</span>
+                <span class="hud-code">02_NIGHT</span>
+            </div>
+        </div>
+
+        <div class="cyber-status-bar">
+            <span class="status-prefix">&gt; SYSTEM_MODE:</span>
+            <span class="status-val" id="modeLabel">DARK_CYBER_V2</span>
+        </div>
+
+        <!-- Demo Card -->
+        <div class="cyber-card">
+            <div class="card-bracket tl"></div>
+            <div class="card-bracket tr"></div>
+            <div class="card-bracket bl"></div>
+            <div class="card-bracket br"></div>
+
+            <div class="card-head">
+                <i class="fa-solid fa-microchip"></i>
+                <h3>MODUL_STATUS: ONLINE</h3>
+            </div>
+            <p>Komponen siap integrasi plug-and-play untuk website bergaya Web3, Gaming, SaaS, atau Portfolio Developer.</p>
+            <div class="card-footer">
+                <span>PROTOCOL: DATA-THEME</span>
+                <span>SYNC: LOCALSTORAGE</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

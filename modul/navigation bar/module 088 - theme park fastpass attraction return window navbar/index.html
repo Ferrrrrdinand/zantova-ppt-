@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Park FastPass Attraction Return Window Navbar - Navigation Bar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="ambient-glow"></div>
+
+    <!-- DEDICATED NAVBAR PLUG & PLAY WRAPPER -->
+    <header class="navbar-wrapper" id="navbar-root">
+        <div class="nav-container">
+            <!-- Brand Logo & Domain Tag -->
+            <div class="nav-brand">
+                <span class="brand-avatar">🎢</span>
+                <div class="brand-info">
+                    <span class="brand-name">Navbar Tiket Jalur Kilat Wahana Favorit</span>
+                    <span class="brand-domain-tag">Bagan Travel & Hospitality</span>
+                </div>
+            </div>
+
+            <!-- Desktop Menu Links -->
+            <nav class="nav-links" id="nav-menu">
+                <a href="#beranda" class="nav-link active">Beranda</a>
+                <a href="#fitur" class="nav-link">Fitur Utama</a>
+                <a href="#katalog" class="nav-link">Katalog Produk</a>
+                <a href="#testimoni" class="nav-link">Testimoni</a>
+                <a href="#kontak" class="nav-link">Hubungi Kami</a>
+            </nav>
+
+            <!-- Widget Interaktif Khusus Sesuai Fungsi Bisnis Nyata -->
+            <div class="nav-extra-widget">
+                
+      <div class="nav-widget-box fastpass-nav-box">
+        <span>🎢 FastPass: 14:30 - 15:00</span>
+      </div>
+            </div>
+
+            <!-- Action Button & Mobile Toggle -->
+            <div class="nav-actions">
+                <button type="button" class="btn-nav-action" id="nav-cta-btn">Theme Park</button>
+                <button type="button" class="nav-toggle-btn" id="mobile-menu-toggle" aria-label="Toggle Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div class="mobile-drawer" id="mobile-drawer">
+            <a href="#beranda" class="drawer-link active">Beranda</a>
+            <a href="#fitur" class="drawer-link">Fitur Utama</a>
+            <a href="#katalog" class="drawer-link">Katalog Produk</a>
+            <a href="#testimoni" class="drawer-link">Testimoni</a>
+            <a href="#kontak" class="drawer-link">Hubungi Kami</a>
+            <div class="drawer-widget-wrap">
+                
+      <div class="nav-widget-box fastpass-nav-box">
+        <span>🎢 FastPass: 14:30 - 15:00</span>
+      </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Showcase Container / Area Uji Coba Navbar -->
+    <main class="showcase-content">
+        <div class="hero-card">
+            <div class="hero-badge-pill">
+                <span>Bagan Travel & Hospitality</span>
+                <span class="code-pill">MOD-088</span>
+            </div>
+            <h1>Theme Park FastPass Attraction Return Window Navbar</h1>
+            <p class="hero-desc">Lencana FastPass prioritas utama dengan jam kembali wahana (14:30 - 15:00) beranimasi.</p>
+
+            <div class="telemetry-grid">
+                <div class="telem-box">
+                    <span class="telem-num">100%</span>
+                    <span class="telem-lbl">Responsif Mobile & Desktop</span>
+                </div>
+                <div class="telem-box">
+                    <span class="telem-num">0 KB</span>
+                    <span class="telem-lbl">Tanpa Dependensi Luar</span>
+                </div>
+                <div class="telem-box">
+                    <span class="telem-num">PLUG & PLAY</span>
+                    <span class="telem-lbl">Format Standar Komersial</span>
+                </div>
+            </div>
+
+            <div class="demo-testing-panel">
+                <span class="testing-title">Panel Simulasi Interaksi Navbar:</span>
+                <div class="testing-actions">
+                    <button type="button" class="btn-test-action" id="btn-toggle-demo-cart">Simulasi Klik Aksi (Theme Park)</button>
+                    <button type="button" class="btn-test-action" id="btn-toggle-mobile-demo">Simulasi Menu Mobile</button>
+                </div>
+                <div class="testing-status-msg" id="testing-status-msg">Navbar siap digunakan dalam proyek Anda.</div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

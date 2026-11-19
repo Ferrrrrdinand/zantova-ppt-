@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 10: Glassmorphism Aurora - Dark/Light Toggle</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Ambient Aurora Orbs -->
+    <div class="aurora-ambient">
+        <div class="aurora-orb orb-1"></div>
+        <div class="aurora-orb orb-2"></div>
+    </div>
+
+    <div class="demo-wrapper">
+        <header class="demo-header">
+            <span class="badge">MODULE 10 // GLASSMORPHISM</span>
+            <h1>Glassmorphism Aurora</h1>
+            <p>Saklar kaca frosted glass mengambang dengan pencahayaan ambient aurora dinamis dan refleksi optik berkelas.</p>
+        </header>
+
+        <!-- ===== GLASSMORPHISM AURORA SWITCH ===== -->
+        <div class="glass-stage">
+            <button class="glass-switch" id="themeToggle" aria-label="Toggle Glass Theme">
+                <div class="glass-aurora-glow"></div>
+                <div class="glass-track">
+                    <span class="glass-icon-slot slot-left">
+                        <i class="fa-solid fa-sun"></i>
+                    </span>
+                    <span class="glass-icon-slot slot-right">
+                        <i class="fa-solid fa-moon"></i>
+                    </span>
+                    <div class="glass-thumb">
+                        <div class="thumb-core-icon">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                    </div>
+                </div>
+            </button>
+            <span class="glass-status" id="modeLabel">Spektrum: Fajar Keemasan (Golden Dawn)</span>
+        </div>
+
+        <!-- Demo Card -->
+        <div class="demo-card">
+            <div class="card-icon"><i class="fa-solid fa-gem"></i></div>
+            <h3>Kemilau Refraksi Kaca Modern</h3>
+            <p>Sangat ideal untuk produk premium, agensi desain visual, portfolio kreatif, dan platform Web3 kontemporer yang menginginkan tampilan kelas atas.</p>
+            <div class="card-meta">
+                <span><i class="fa-solid fa-shield"></i> Backdrop Blur 20px</span>
+                <span><i class="fa-solid fa-sliders"></i> Smooth Aurora Shifts</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

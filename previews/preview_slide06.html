@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desain Baru Slide 06 - Lebih Mudah Dimengerti & Realistik</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #070913;
+            color: #fff;
+            font-family: 'Inter', -apple-system, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .preview-wrapper {
+            width: 100%;
+            max-width: 1140px;
+            background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.08), transparent 40%),
+                        radial-gradient(circle at bottom left, rgba(6, 182, 212, 0.08), transparent 40%),
+                        #0B1021;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: clamp(24px, 3vw, 44px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+        }
+        .slide-header {
+            margin-bottom: 24px;
+        }
+        .section-number-pill {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #00F0FF;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            padding: 4px 14px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+        .slide-heading {
+            font-size: clamp(24px, 2.5vw, 34px);
+            font-weight: 800;
+            color: #fff;
+            margin: 0 0 10px 0;
+            letter-spacing: -0.5px;
+        }
+        .slide-heading span {
+            background: linear-gradient(135deg, #00F0FF, #A78BFA);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .slide-subheading {
+            font-size: clamp(13px, 1.1vw, 15px);
+            color: #94A3B8;
+            margin: 0;
+            line-height: 1.6;
+            max-width: 820px;
+        }
+
+        /* MARKET TRIO REFINED */
+        .market-trio-refined {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(14px, 1.8vw, 22px);
+            margin-bottom: 20px;
+        }
+        .refined-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 22px 20px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .refined-card:hover {
+            transform: translateY(-4px);
+        }
+        .refined-card.tam {
+            border-color: rgba(167, 139, 250, 0.35);
+            background: linear-gradient(180deg, rgba(167, 139, 250, 0.06) 0%, rgba(15, 23, 42, 0.8) 100%);
+        }
+        .refined-card.tam:hover {
+            box-shadow: 0 16px 36px rgba(167, 139, 250, 0.15);
+        }
+        .refined-card.sam {
+            border-color: rgba(96, 165, 250, 0.35);
+            background: linear-gradient(180deg, rgba(96, 165, 250, 0.06) 0%, rgba(15, 23, 42, 0.8) 100%);
+        }
+        .refined-card.sam:hover {
+            box-shadow: 0 16px 36px rgba(96, 165, 250, 0.15);
+        }
+        .refined-card.som {
+            border-color: rgba(6, 182, 212, 0.6);
+            background: linear-gradient(180deg, rgba(6, 182, 212, 0.12) 0%, rgba(15, 23, 42, 0.9) 100%);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.1);
+        }
+        .refined-card.som:hover {
+            box-shadow: 0 18px 40px rgba(6, 182, 212, 0.25);
+            border-color: #00F0FF;
+        }
+
+        .card-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .step-pill {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            padding: 3px 9px;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+        .tam .step-pill { background: rgba(167, 139, 250, 0.2); color: #C4B5FD; }
+        .sam .step-pill { background: rgba(96, 165, 250, 0.2); color: #93C5FD; }
+        .som .step-pill { background: rgba(6, 182, 212, 0.25); color: #67E8F9; border: 1px solid rgba(6, 182, 212, 0.4); }
+
+        .type-badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: #94A3B8;
+        }
+        .som .type-badge {
+            color: #00F0FF;
+        }
+
+        .card-big-value {
+            font-size: clamp(26px, 2.4vw, 34px);
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.1;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+        .som .card-big-value {
+            color: #00F0FF;
+        }
+
+        .card-sub-value {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+        .tam .card-sub-value { background: rgba(167, 139, 250, 0.15); color: #DDD6FE; }
+        .sam .card-sub-value { background: rgba(96, 165, 250, 0.15); color: #BFDBFE; }
+        .som .card-sub-value { background: rgba(6, 182, 212, 0.2); color: #A5F3FC; font-weight: 700; }
+
+        .card-desc {
+            font-size: 12.5px;
+            color: #94A3B8;
+            line-height: 1.5;
+            margin: 0 0 12px 0;
+            flex-grow: 1;
+        }
+
+        .card-footer-box {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 10px;
+            font-size: 11px;
+            color: #64748B;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .som .card-footer-box {
+            color: #67E8F9;
+            border-top-color: rgba(6, 182, 212, 0.2);
+        }
+
+        /* BOTTOM METRICS */
+        .bottom-meta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(12px, 1.6vw, 18px);
+            margin-bottom: 12px;
+        }
+        .meta-stat-card {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .meta-stat-left {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .meta-stat-title {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #E2E8F0;
+        }
+        .meta-stat-subtitle {
+            font-size: 11px;
+            color: #64748B;
+        }
+        .meta-stat-val {
+            font-size: 15px;
+            font-weight: 800;
+            color: #00F0FF;
+            text-align: right;
+            font-family: monospace;
+        }
+
+        .footnote {
+            font-size: 11px;
+            color: #64748B;
+            font-style: italic;
+            text-align: center;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="preview-wrapper">
+        <div class="slide-header">
+            <div class="section-number-pill">05 / PELUANG PASAR</div>
+            <h2 class="slide-heading">Peluang Nyata: <span>Dari Pasar Global ke Indonesia</span></h2>
+            <p class="slide-subheading">
+                Industri kreatif dunia bernilai ribuan triliun rupiah. ZANTOVA menyederhanakannya menjadi target lokal tahap awal yang masuk akal, terukur, dan realistis untuk dieksekusi.
+            </p>
+        </div>
+
+        <div class="market-trio-refined">
+            <!-- TAHAP 1: TAM -->
+            <div class="refined-card tam">
+                <div class="card-top-row">
+                    <span class="step-pill">LANGKAH 1 • DUNIA</span>
+                    <span class="type-badge">TAM</span>
+                </div>
+                <div class="card-big-value">$250B+</div>
+                <div class="card-sub-value">🌍 ± Rp 3.900 Triliun (Pasar Global)</div>
+                <p class="card-desc">
+                    Total perputaran uang industri konten kreatif, desain, dan media digital di seluruh dunia saat ini.
+                </p>
+                <div class="card-footer-box">
+                    <span>📊 Sumber: Riset Goldman Sachs</span>
+                </div>
+            </div>
+
+            <!-- TAHAP 2: SAM -->
+            <div class="refined-card sam">
+                <div class="card-top-row">
+                    <span class="step-pill">LANGKAH 2 • INDONESIA</span>
+                    <span class="type-badge">SAM</span>
+                </div>
+                <div class="card-big-value">Rp 15 Triliun+</div>
+                <div class="card-sub-value">🇮🇩 ± $1 Miliar (Indonesia &amp; ASEAN)</div>
+                <p class="card-desc">
+                    Kebutuhan belanja desain digital, template website, aset 3D, dan materi promosi UMKM di tanah air.
+                </p>
+                <div class="card-footer-box">
+                    <span>📈 Sumber: Data Kemenparekraf RI</span>
+                </div>
+            </div>
+
+            <!-- TAHAP 3: SOM -->
+            <div class="refined-card som">
+                <div class="card-top-row">
+                    <span class="step-pill">LANGKAH 3 • TARGET REALISTIS</span>
+                    <span class="type-badge">SOM ZANTOVA</span>
+                </div>
+                <div class="card-big-value">Rp 15 – 25 Miliar</div>
+                <div class="card-sub-value">🎯 Target Tahap 1 (2026–2027)</div>
+                <p class="card-desc">
+                    Target masuk akal tahap awal: Cukup meraih ~0,1% pasar lokal dengan melayani 10.000 kreator aktif dan 500 UMKM/agensi.
+                </p>
+                <div class="card-footer-box">
+                    <span>⚡ Target Terukur &amp; Dapat Dicapai</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM METRICS -->
+        <div class="bottom-meta-grid">
+            <div class="meta-stat-card">
+                <div class="meta-stat-left">
+                    <span class="meta-stat-title">Populasi Kreator &amp; Pelaku Usaha</span>
+                    <span class="meta-stat-subtitle">Pasar pengguna aktif yang butuh platform jual-beli</span>
+                </div>
+                <div class="meta-stat-val">15 Jt+ di Indonesia<br><span style="font-size:11px;color:#94a3b8;font-family:sans-serif;">(200 Jt+ Global)</span></div>
+            </div>
+
+            <div class="meta-stat-card">
+                <div class="meta-stat-left">
+                    <span class="meta-stat-title">Laju Pertumbuhan Pasar (CAGR)</span>
+                    <span class="meta-stat-subtitle">Kebutuhan karya digital melonjak setiap tahun</span>
+                </div>
+                <div class="meta-stat-val">+22.5% / Tahun<br><span style="font-size:11px;color:#34D399;font-family:sans-serif;">(Tumbuh Sangat Cepat)</span></div>
+            </div>
+        </div>
+
+        <div class="footnote">
+            Sumber Data: [Laporan Riset Goldman Sachs • Kemenparekraf RI • Grand View Research 2024–2026]
+        </div>
+    </div>
+
+</body>
+</html>

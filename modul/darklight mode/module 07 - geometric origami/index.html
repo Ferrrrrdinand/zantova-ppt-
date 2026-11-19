@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 07: Geometric Origami - Dark/Light Toggle</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="demo-wrapper">
+        <header class="demo-header">
+            <span class="badge">MODULE 07 // AVANT-GARDE ORIGAMI</span>
+            <h1>Geometric Origami Fold</h1>
+            <p>Seni lipat kertas geometris: faset poligon 3D yang melipat dan merekah kembali antara bentuk matahari dan bulan sabit.</p>
+        </header>
+
+        <!-- ===== GEOMETRIC ORIGAMI TOGGLE ===== -->
+        <div class="origami-stage">
+            <button class="origami-toggle" id="themeToggle" aria-label="Toggle Geometric Origami">
+                <div class="origami-canvas">
+                    <!-- SVG Poly Facets -->
+                    <svg class="origami-svg" viewBox="0 0 100 100" width="80" height="80">
+                        <g class="origami-sun">
+                            <!-- Sun Origami Facets -->
+                            <polygon points="50,15 65,35 50,50" class="facet f1" />
+                            <polygon points="50,15 35,35 50,50" class="facet f2" />
+                            <polygon points="85,50 65,65 50,50" class="facet f3" />
+                            <polygon points="85,50 65,35 50,50" class="facet f4" />
+                            <polygon points="50,85 35,65 50,50" class="facet f5" />
+                            <polygon points="50,85 65,65 50,50" class="facet f6" />
+                            <polygon points="15,50 35,35 50,50" class="facet f7" />
+                            <polygon points="15,50 35,65 50,50" class="facet f8" />
+                        </g>
+                        <g class="origami-moon">
+                            <!-- Moon Origami Facets -->
+                            <polygon points="50,15 75,35 60,50" class="moon-facet mf1" />
+                            <polygon points="60,50 75,65 50,85" class="moon-facet mf2" />
+                            <polygon points="50,85 35,65 45,50" class="moon-facet mf3" />
+                            <polygon points="45,50 35,35 50,15" class="moon-facet mf4" />
+                        </g>
+                    </svg>
+                </div>
+            </button>
+            <span class="origami-status" id="modeLabel">Lipatan: Matahari Geometris (Terang)</span>
+        </div>
+
+        <!-- Demo Card -->
+        <div class="demo-card">
+            <div class="card-icon"><i class="fa-solid fa-shapes"></i></div>
+            <h3>Estetika Arsitektural Modern</h3>
+            <p>Memberikan identitas visual yang khas dan berani untuk studio arsitektur, agency branding, desainer interior, dan produk teknologi mutakhir.</p>
+            <div class="card-meta">
+                <span><i class="fa-solid fa-draw-polygon"></i> Faceted 3D Shading</span>
+                <span><i class="fa-solid fa-check"></i> Modular & Clean</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

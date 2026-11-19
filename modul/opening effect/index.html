@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master Bagan 100 Modul Opening Effect — Bisnis & Komersial Terpadu</title>
+  <meta name="description" content="Katalog Master 1 Bagan Terpadu untuk 100 Modul Opening Effect interaktif berdasarkan 10 domain fungsi bisnis nyata. Siap pakai, plug & play, dan bebas error.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="catalog.css">
+</head>
+<body class="dashboard-body">
+
+  <!-- TOP HEADER -->
+  <header class="master-header">
+    <div class="header-left">
+      <div class="logo-mark">
+        <span class="logo-spark">✨</span>
+      </div>
+      <div class="logo-text">
+        <div class="brand-title">MASTER BAGAN OPENING EFFECT</div>
+        <div class="brand-sub">100 Modul Berbasis 10 Bagan Fungsi Bisnis Nyata • 100% Efek Berbeda & Bebas Error</div>
+      </div>
+    </div>
+
+    <div class="header-center">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="module-search" placeholder="Cari modul (contoh: 001, unbox, vault, crt, kuis, klinik)..." aria-label="Pencarian Modul">
+        <button class="clear-search" id="clear-search" aria-label="Hapus Pencarian">&times;</button>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="stat-pill">
+        <span class="dot-live"></span>
+        <span class="stat-text">100 / 100 AKTIF</span>
+      </div>
+      <button class="btn-guide" id="btn-guide" onclick="openGuideModal()">
+        <span>📖</span> Panduan Pemakaian
+      </button>
+    </div>
+  </header>
+
+  <!-- BAGAN FILTER TABS (10 BAGAN BISNIS NYATA) -->
+  <nav class="bagan-nav" id="bagan-nav" aria-label="Navigasi Bagan Bisnis">
+    <button class="bagan-tab active" data-domain="all">
+      <span class="tab-icon">🌐</span>
+      <span class="tab-name">Semua Bagan (100)</span>
+    </button>
+    <!-- Dynamic Tabs Injected by JS -->
+  </nav>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="workspace-layout">
+    
+    <!-- LEFT SIDEBAR: LIST OF MODULES -->
+    <aside class="sidebar-modules">
+      <div class="sidebar-header">
+        <div class="sidebar-title" id="active-category-title">Semua Modul Opening Effect</div>
+        <div class="sidebar-counter" id="active-category-count">100 Tema</div>
+      </div>
+      <div class="module-list" id="module-list">
+        <!-- Module Items Injected by JS -->
+      </div>
+    </aside>
+
+    <!-- RIGHT STAGE: LIVE PREVIEW & CONTROLS -->
+    <main class="preview-stage">
+      
+      <!-- STAGE TOOLBAR -->
+      <div class="stage-toolbar">
+        <div class="toolbar-left">
+          <div class="current-badge" id="current-badge">Bagan Jualan & E-Commerce</div>
+          <div class="current-title-wrap">
+            <h2 class="current-title" id="current-title">Module 001 - Golden Ribbon Silk Unbox & Gift Box Burst</h2>
+            <div class="current-tagline" id="current-tagline">Unboxing eksklusif dengan pita sutra emas dan letupan debu berkilau</div>
+          </div>
+        </div>
+
+        <div class="toolbar-right">
+          <!-- VIEWPORT CONTROLS -->
+          <div class="viewport-switch">
+            <button class="vp-btn active" data-vp="desktop" title="Desktop View (100%)">🖥️ Desktop</button>
+            <button class="vp-btn" data-vp="tablet" title="Tablet View (768px)">📱 Tablet</button>
+            <button class="vp-btn" data-vp="mobile" title="Mobile View (390px)">📱 Mobile</button>
+          </div>
+
+          <!-- ACTION BUTTONS -->
+          <button class="btn-stage-action" id="btn-stage-replay" title="Putar Ulang Efek Opening">
+            <span>↺</span> Putar Ulang
+          </button>
+          <button class="btn-stage-action primary" id="btn-copy-code">
+            <span>📋</span> Salin Kode
+          </button>
+          <a class="btn-stage-action" id="btn-open-tab" href="#" target="_blank" rel="noopener noreferrer" title="Buka Tab Penuh">
+            <span>↗</span> Tab Baru
+          </a>
+        </div>
+      </div>
+
+      <!-- IFRAME CONTAINER -->
+      <div class="iframe-canvas-wrap">
+        <div class="iframe-canvas-box" id="iframe-canvas-box">
+          <iframe id="preview-iframe" title="Pratinjau Modul Opening" sandbox="allow-scripts allow-same-origin allow-modals"></iframe>
+        </div>
+      </div>
+
+      <!-- STAGE FOOTER INFO -->
+      <footer class="stage-footer">
+        <div class="footer-meta">
+          <span class="meta-tag" id="meta-folder">Folder: Module 001 - Golden Ribbon Silk Unbox & Gift Box Burst</span>
+          <span class="meta-tag" id="meta-effect">Effect: golden_ribbon_unbox</span>
+          <span class="meta-tag highlight">Status: 100% Zero-Error Plug & Play</span>
+        </div>
+      </footer>
+    </main>
+
+  </div>
+
+  <!-- MODAL: SALIN KODE -->
+  <div class="code-modal-overlay" id="code-modal">
+    <div class="code-modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h3 id="modal-module-title">Salin Kode Modul</h3>
+          <p class="modal-sub">Pilih bahasa dan salin ke proyek website Anda</p>
+        </div>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="code-tab active" data-lang="html">HTML (index.html)</button>
+        <button class="code-tab" data-lang="css">CSS (style.css)</button>
+        <button class="code-tab" data-lang="js">JavaScript (script.js)</button>
+      </div>
+
+      <div class="modal-code-body">
+        <pre><code id="code-viewer">// Memuat kode...</code></pre>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-clipboard" id="btn-clipboard">
+          <span class="clip-icon">📋</span> Salin ke Clipboard
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PANDUAN PENGGUNAAN -->
+  <div class="code-modal-overlay" id="guide-modal">
+    <div class="code-modal-card guide-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h3>Panduan Integrasi 100 Modul Opening Effect</h3>
+          <p class="modal-sub">Standarisasi Penggunaan dan Komersialisasi</p>
+        </div>
+        <button class="modal-close" onclick="closeGuideModal()">&times;</button>
+      </div>
+      <div class="guide-modal-body">
+        <div class="guide-step">
+          <div class="step-num">1</div>
+          <div class="step-info">
+            <h4>Struktur Plug & Play Mandiri</h4>
+            <p>Setiap modul dibungkus dalam kontainer <code>&lt;div class="opening-effect-wrapper" id="opening-root"&gt;</code>. Kontainer ini beroperasi sebagai overlay fixed layar penuh di atas konten utama situs Anda.</p>
+          </div>
+        </div>
+
+        <div class="guide-step">
+          <div class="step-num">2</div>
+          <div class="step-info">
+            <h4>API Global Sederhana</h4>
+            <p>Gunakan fungsi bawaan <code>window.triggerOpening()</code> untuk memutar animasi intro pembuka, atau <code>window.dismissOpening()</code> untuk menutup overlay dan langsung menampilkan konten utama.</p>
+          </div>
+        </div>
+
+        <div class="guide-step">
+          <div class="step-num">3</div>
+          <div class="step-info">
+            <h4>Kustomisasi Token Warna CSS</h4>
+            <p>Ubah variabel warna di blok <code>:root</code> pada file <code>style.css</code> (seperti <code>--bg-color</code>, <code>--accent-color</code>, <code>--text-color</code>) sesuai dengan identitas merek Anda tanpa perlu mengubah struktur HTML.</p>
+          </div>
+        </div>
+
+        <div class="guide-step">
+          <div class="step-num">4</div>
+          <div class="step-info">
+            <h4>Nilai Jual & Komersialisasi</h4>
+            <p>Paket 100 modul ini memiliki harga pasar tinggi. Anda dapat menjualnya sebagai paket lengkap (All-Access License), bundel per fungsi bisnis (misal Bagan Jualan 10 modul seharga $49), atau lisensi tunggal kustom per klien.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="catalog.js"></script>
+</body>
+</html>

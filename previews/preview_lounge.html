@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        body { margin: 0; background: #040711; min-height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .waiting-lounge { position: relative !important; min-height: 100vh; width: 100%; display: flex; align-items: center; justify-content: center; }
+    </style>
+</head>
+<body>
+    <div id="waitingLounge" class="waiting-lounge" aria-label="Lounge Menunggu Presentasi">
+            <div class="lounge-background-glow"></div>
+            <div class="lounge-grid-mesh"></div>
+            
+            <div class="lounge-content">
+                <!-- STATUS BEACON -->
+                <div class="lounge-status-pill">
+                    <span class="beacon-dot"></span>
+                    <span>STANDBY LOUNGE • PRESENTASI SEGERA DIMULAI</span>
+                </div>
+
+                <!-- LOGO & BRAND -->
+                <div class="lounge-brand">
+                    <img src="../assets/symbol.png" alt="ZANTOVA" class="lounge-logo">
+                    <h1 class="lounge-title">ZANTOVA</h1>
+                    <p class="lounge-tagline">CIPTAKAN • BANGUN • BERDAYAKAN</p>
+                </div>
+
+                <p class="lounge-instructions">
+                    Sambil menunggu dosen &amp; rekan mahasiswa bersiap, silakan scan untuk terhubung dengan platform kami:
+                </p>
+
+                <!-- 3 QR CODES GRID -->
+                <div class="lounge-qr-grid">
+                    <!-- QR 1: WEBSITE RESMI -->
+                    <div class="lounge-qr-card">
+                        <div class="qr-card-header">
+                            <span class="qr-platform-badge badge-web">🌐 WEBSITE RESMI</span>
+                        </div>
+                        <div class="lounge-qr-box">
+                            <img src="../assets/qr-website-zantova.png" alt="QR Website Resmi ZANTOVA zantova.my.id" class="qr-code-img" style="object-fit: contain; background: #FFFFFF; padding: 4px;">
+                        </div>
+                        <div class="qr-card-footer">
+                            <a href="https://zantova.my.id/" target="_blank" rel="noopener noreferrer" class="qr-url-text" style="color: #A78BFA; text-decoration: none; font-weight: 700;">zantova.my.id ↗</a>
+                            <span class="qr-action-hint">Scan untuk Buka Website</span>
+                        </div>
+                    </div>
+
+                    <!-- QR 2: INSTAGRAM RESMI -->
+                    <div class="lounge-qr-card">
+                        <div class="qr-card-header">
+                            <span class="qr-platform-badge badge-ig">📸 INSTAGRAM RESMI</span>
+                        </div>
+                        <div class="lounge-qr-box">
+                            <img src="../assets/qr-instagram-zantova.jpg" alt="QR Instagram ZANTOVA @zantova.officiall" class="qr-code-img" style="object-fit: contain; background: #FFFFFF; padding: 4px;">
+                        </div>
+                        <div class="qr-card-footer">
+                            <a href="https://www.instagram.com/zantova.officiall?stkn=cm5naGQ1cHc2cGd6" target="_blank" rel="noopener noreferrer" class="qr-url-text" style="color: #F472B6; text-decoration: none; font-weight: 700;">@zantova.officiall ↗</a>
+                            <span class="qr-action-hint">Scan untuk Follow IG</span>
+                        </div>
+                    </div>
+
+                    <!-- QR 3: TIKTOK RESMI -->
+                    <div class="lounge-qr-card">
+                        <div class="qr-card-header">
+                            <span class="qr-platform-badge badge-tiktok">🎵 TIKTOK RESMI</span>
+                        </div>
+                        <div class="lounge-qr-box">
+                            <img src="../assets/qr-tiktok-zantova.jpg" alt="QR TikTok ZANTOVA @zantova.id" class="qr-code-img" style="object-fit: contain; background: #FFFFFF; padding: 4px;">
+                        </div>
+                        <div class="qr-card-footer">
+                            <a href="https://www.tiktok.com/@zantova.id?_r=1&amp;_t=ZS-99cXsbwW97h" target="_blank" rel="noopener noreferrer" class="qr-url-text" style="color: #67E8F9; text-decoration: none; font-weight: 700;">@zantova.id ↗</a>
+                            <span class="qr-action-hint">Scan untuk Buka TikTok</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LAUNCH BUTTON -->
+                <div class="lounge-action-bar">
+                    <button id="launchPresentationBtn" class="lounge-launch-btn" type="button">
+                        <span class="launch-icon">🚀</span>
+                        <span>MULAI PRESENTASI (LAUNCH ENTRANCE)</span>
+                        <span class="launch-arrow">▶</span>
+                    </button>
+                    <div class="lounge-hint-text">
+                        <span>Presenter: Tekan <strong>Enter</strong> atau <strong>Spasi</strong> untuk memulai entrance</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+</body>
+</html>

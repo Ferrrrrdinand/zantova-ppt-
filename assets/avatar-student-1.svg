@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+    <linearGradient id="borderGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="glowViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="300" height="300" rx="28" fill="url(#bgGrad1)"/>
+  <rect width="294" height="294" x="3" y="3" rx="26" fill="none" stroke="url(#borderGrad1)" stroke-width="2" stroke-dasharray="6 4" opacity="0.6"/>
+
+  <!-- Halo Glow behind Avatar -->
+  <circle cx="150" cy="120" r="68" fill="#8B5CF6" opacity="0.18"/>
+
+  <!-- Body Silhouette -->
+  <path d="M72 260 C72 208, 108 185, 150 185 C192 185, 228 208, 228 260 Z" fill="#334155" opacity="0.75"/>
+  <path d="M105 260 L150 198 L195 260 Z" fill="url(#glowViolet)" opacity="0.3"/>
+
+  <!-- Head Silhouette -->
+  <circle cx="150" cy="122" r="44" fill="#475569" opacity="0.85"/>
+  
+  <!-- Modern Graduation / Student Cap Outline & Camera Icon Hint -->
+  <path d="M150 68 L202 92 L150 114 L98 92 Z" fill="url(#glowViolet)" opacity="0.9"/>
+  <rect x="198" y="92" width="4" height="24" rx="2" fill="#C084FC"/>
+  <circle cx="200" cy="118" r="4" fill="#C084FC"/>
+
+  <!-- Camera / Standby Icon -->
+  <g transform="translate(115, 210)">
+    <rect width="70" height="26" rx="13" fill="rgba(139, 92, 246, 0.35)" stroke="#A855F7" stroke-width="1.2"/>
+    <text x="35" y="17" fill="#E9D5FF" font-family="'Space Grotesk', -apple-system, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" letter-spacing="0.8">SLOT 1</text>
+  </g>
+</svg>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Pro Dashboard - Loading Template</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== BUSINESS PRO LOADER ===== -->
+    <div id="biz-loader">
+        <div class="biz-mesh-grid"></div>
+
+        <div class="biz-card">
+            <!-- Enterprise Top Header -->
+            <div class="biz-meta-bar">
+                <div class="biz-badge">
+                    <span class="live-dot"></span>
+                    <span>ENTERPRISE CLOUD // STABLE</span>
+                </div>
+                <div class="biz-telemetry">
+                    <span>PING: <strong id="pingVal">24ms</strong></span>
+                    <span class="sep">|</span>
+                    <span>ID: <strong>JKT-01</strong></span>
+                </div>
+            </div>
+
+            <!-- Sleek Business Spinner -->
+            <div class="biz-spinner-box">
+                <div class="biz-spinner-ring">
+                    <div class="biz-spinner-dot"></div>
+                </div>
+                <div class="biz-center-logo">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+            </div>
+
+            <!-- Title & Subtitle -->
+            <div class="biz-header">
+                <h2 class="biz-title">Sinkronisasi Workspace Analytics</h2>
+                <p class="biz-desc">Menghubungkan layanan data enterprise dengan enkripsi TLS 1.3</p>
+            </div>
+
+            <!-- Linear Progress Bar -->
+            <div class="biz-progress-wrapper">
+                <div class="biz-progress-track">
+                    <div class="biz-progress-bar" id="bizProgressBar"></div>
+                </div>
+                <div class="biz-progress-labels">
+                    <span class="biz-status-text" id="bizCurrentStep">Memverifikasi lisensi & kredensial...</span>
+                    <span class="biz-percent" id="bizPercent">0%</span>
+                </div>
+            </div>
+
+            <!-- Step Verification Checklist -->
+            <div class="biz-steps-list">
+                <div class="step-item" id="step1">
+                    <div class="step-icon"><i class="fa-solid fa-check"></i></div>
+                    <span class="step-label">Autentikasi sesi kredensial aman</span>
+                </div>
+                <div class="step-item" id="step2">
+                    <div class="step-icon"><i class="fa-solid fa-check"></i></div>
+                    <span class="step-label">Sinkronisasi pipeline stream data</span>
+                </div>
+                <div class="step-item" id="step3">
+                    <div class="step-icon"><i class="fa-solid fa-check"></i></div>
+                    <span class="step-label">Kompilasi modul widget dashboard</span>
+                </div>
+            </div>
+
+            <!-- Preview Toggle Control -->
+            <div class="biz-controls">
+                <button id="toggleLoopBtn" class="biz-btn-control">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span id="loopStatusText">Mode: Auto Dismiss (2.8s)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== REVEALED DASHBOARD CONTENT ===== -->
+    <main class="page-content">
+        <div class="dashboard-preview-card">
+            <div class="dashboard-badge"><i class="fa-solid fa-shield-halved"></i> KONEKSI AMAN DIVERIFIKASI</div>
+            <h1>Workspace Analytics Enterprise</h1>
+            <p>Sistem analitik siap digunakan. Seluruh widget real-time, laporan metrik, dan basis data telah disinkronkan.</p>
+            
+            <div class="stats-preview-grid">
+                <div class="stat-mini-card">
+                    <span class="stat-title">Status Server</span>
+                    <span class="stat-value text-green">100% Uptime</span>
+                </div>
+                <div class="stat-mini-card">
+                    <span class="stat-title">Data Throughput</span>
+                    <span class="stat-value text-blue">4.2 Gbps</span>
+                </div>
+                <div class="stat-mini-card">
+                    <span class="stat-title">Latency Terukur</span>
+                    <span class="stat-value text-purple">18 ms</span>
+                </div>
+            </div>
+
+            <button class="biz-btn-primary" onclick="location.reload()">
+                <i class="fa-solid fa-rotate-right"></i>
+                <span>Muat Ulang Demo Sistem</span>
+            </button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

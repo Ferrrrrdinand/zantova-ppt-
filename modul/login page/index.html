@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Bagan 100 Modul Login Page - Showcase & Live Preview</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="catalog.css">
+</head>
+<body>
+    <!-- Top Master Header -->
+    <header class="master-header">
+        <div class="header-container">
+            <div class="brand-group">
+                <div class="brand-badge">
+                    <span class="badge-icon">🔐</span>
+                    <span class="badge-tag">100 IN 1 BAGAN</span>
+                </div>
+                <div class="brand-text">
+                    <h1>Master Bagan 100 Modul Login Page</h1>
+                    <p>Koleksi Modul Login Mandiri Berdasarkan Fungsi Bisnis Nyata • 100% Plug & Play</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button type="button" class="btn-bagan-toggle active" id="view-mode-toggle">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                    <span>Mode Tampilan Bagan</span>
+                </button>
+                <a href="PANDUAN_MODUL_LOGIN_FUNGSIONAL.md" target="_blank" class="btn-guide-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
+                    <span>Buku Panduan & Jual</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Summary Metrics Bar -->
+    <section class="metrics-bar">
+        <div class="metrics-inner">
+            <div class="metric-item">
+                <span class="m-val">100</span>
+                <span class="m-lbl">Total Modul Login</span>
+            </div>
+            <div class="metric-sep"></div>
+            <div class="metric-item">
+                <span class="m-val">10</span>
+                <span class="m-lbl">Bagan Fungsional</span>
+            </div>
+            <div class="metric-sep"></div>
+            <div class="metric-item">
+                <span class="m-val">100</span>
+                <span class="m-lbl">Efek Khusus Berbeda</span>
+            </div>
+            <div class="metric-sep"></div>
+            <div class="metric-item">
+                <span class="m-val">100%</span>
+                <span class="m-lbl">Pure Vanilla • 0 Errors</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Navigation Tabs per Bagan -->
+    <nav class="bagan-tabs-wrapper">
+        <div class="bagan-tabs-scroll" id="bagan-filter-tabs">
+            <button class="tab-pill active" data-domain="all">
+                <span class="tab-icon">🌐</span>
+                <span>Semua Bagan (100)</span>
+            </button>
+            <button class="tab-pill" data-domain="Bagan Jualan & E-Commerce">
+                <span class="tab-icon">🛒</span>
+                <span>Bagan Jualan (001-010)</span>
+            </button>
+            <button class="tab-pill" data-domain="Bagan Portofolio & Creative">
+                <span class="tab-icon">🎨</span>
+                <span>Bagan Portofolio (011-020)</span>
+            </button>
+            <button class="tab-pill" data-domain="Bagan SaaS & Web Application">
+                <span class="tab-icon">☁️</span>
+                <span>Bagan SaaS (021-030)</span>
+            </button>
+            <button class="tab-pill" data-domain="Bagan Fintech & Banking">
+                <span class="tab-icon">💳</span>
+                <span>Bagan Fintech (031-040)</span>
+            </button>
+            <button class="tab-pill" data-domain="Bagan Edukasi & LMS">
+                <span class="tab-icon">🎓</span>
+                <span>Bagan Edukasi (041-050)</span>
+            </button>
+            <button class="tab-pill" data-domain="Bagan Gaming & Esports">
+                <span class="tab-icon">🎮</span>
+                <span>Bagan Gaming (051-060)</span>
+            </button>
+            <button class="tab-pill" data-domain="Bagan Corporate & Enterprise">
+                <span class="tab-icon">🏛️</span>
+                <span>Bagan Corporate (061-070)</span>
+            </button>
+            <button class="tab-pill" data-domain="Bagan Kesehatan & Medis">
+                <span class="tab-icon">🩺</span>
+                <span>Bagan Kesehatan (071-080)</span>
+            </button>
+            <button class="tab-pill" data-domain="Bagan Travel & Hospitality">
+                <span class="tab-icon">✈️</span>
+                <span>Bagan Travel (081-090)</span>
+            </button>
+            <button class="tab-pill" data-domain="Bagan Media & Entertainment">
+                <span class="tab-icon">🎬</span>
+                <span>Bagan Media (091-100)</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Search & Quick Filter Bar -->
+    <div class="search-filter-bar">
+        <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="catalog-search" placeholder="Cari modul (contoh: Flash Sale, Portofolio 3D, Terminal, Finansial, 042)..." autocomplete="off">
+            <button type="button" id="clear-search-btn" class="btn-clear-search" style="display:none;">✕</button>
+        </div>
+        <div class="results-count" id="results-count">Menampilkan 100 dari 100 modul</div>
+    </div>
+
+    <!-- Main Workspace: Split Stage (Live Preview + Bagan Grid) -->
+    <main class="main-workspace" id="main-workspace">
+        
+        <!-- Kolom Kiri: Live Preview Iframe Stage -->
+        <section class="preview-stage-container">
+            <div class="stage-control-bar">
+                <div class="stage-now-info">
+                    <span class="live-pill">LIVE PREVIEW</span>
+                    <h3 id="stage-active-title">Module 001 - Toko Online Flash Sale Countdown</h3>
+                </div>
+
+                <!-- Viewport Switcher -->
+                <div class="viewport-buttons">
+                    <button class="vp-btn active" data-width="100%" title="Desktop (100%)">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+                        <span>Desktop</span>
+                    </button>
+                    <button class="vp-btn" data-width="768px" title="Tablet (768px)">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg>
+                        <span>Tablet</span>
+                    </button>
+                    <button class="vp-btn" data-width="390px" title="Mobile (390px)">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="20" x="5" y="2" rx="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg>
+                        <span>Mobile</span>
+                    </button>
+                </div>
+
+                <!-- Open Tab / Copy Code Actions -->
+                <div class="stage-action-btns">
+                    <button type="button" class="btn-copy-code" id="open-code-modal-btn" title="Salin Kode Lengkap Modul Ini">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                        <span>Salin Kode</span>
+                    </button>
+                    <a id="btn-open-tab" href="Module%20001%20-%20Toko%20Online%20Flash%20Sale%20Countdown/index.html" target="_blank" class="btn-open-standalone" title="Buka di tab baru mandiri">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                        <span>Buka Tab Baru</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Iframe Container Frame -->
+            <div class="iframe-viewport-wrapper" id="iframe-wrapper">
+                <iframe id="master-preview-iframe" src="Module%20001%20-%20Toko%20Online%20Flash%20Sale%20Countdown/index.html" title="Modul Login Live Preview"></iframe>
+            </div>
+
+            <!-- Quick Tips Bar -->
+            <div class="quick-tips-bar">
+                <span>📁 Folder: <code id="stage-folder-path">Module 001 - Toko Online Flash Sale Countdown/</code></span>
+                <span>Akun Uji Coba: <b>admin@example.com</b> / <b>admin123</b></span>
+            </div>
+        </section>
+
+        <!-- Kolom Kanan: Bagan Cards Matrix Grid -->
+        <section class="bagan-matrix-container">
+            <div class="bagan-tree-banner">
+                <div class="tree-badge">BAGAN SISTEMATIS</div>
+                <h2>Struktur Klasifikasi 100 Modul</h2>
+                <p>Pilih modul di bawah untuk langsung menguji interaksi dan melihat efek khususnya.</p>
+            </div>
+
+            <!-- Grid Kartu Modul -->
+            <div class="module-cards-grid" id="module-cards-grid">
+                <!-- Diisi secara dinamis oleh catalog.js -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Ekspor / Salin Kode -->
+    <div class="code-modal-backdrop" id="code-modal">
+        <div class="code-modal-card">
+            <div class="code-modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-badge" id="modal-mod-code">MOD-001</span>
+                    <h3 id="modal-mod-title">Kode Lengkap Modul</h3>
+                </div>
+                <button type="button" class="btn-close-modal" id="close-modal-btn">✕</button>
+            </div>
+
+            <div class="code-modal-tabs">
+                <button class="code-tab active" data-file="html">HTML (index.html)</button>
+                <button class="code-tab" data-file="css">CSS (style.css)</button>
+                <button class="code-tab" data-file="js">JavaScript (script.js)</button>
+            </div>
+
+            <div class="code-content-wrap">
+                <pre><code id="modal-code-display">Memuat kode modul...</code></pre>
+            </div>
+
+            <div class="code-modal-footer">
+                <span class="copy-status" id="copy-status-text">Siap disalin ke clipboard</span>
+                <button type="button" class="btn-do-copy" id="btn-do-copy">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    <span>Salin Kode ke Clipboard</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="catalog.js"></script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+/* ==========================================================================
+   MODULE 07: GEOMETRIC ORIGAMI - STYLESHEET
+   Plug & Play Dark/Light Mode Switch
+   ========================================================================== */
+
+/* Light Theme (Origami Warm Sunlight Paper) */
+:root, [data-theme="light"] {
+    --bg-page: #fafaf9;
+    --bg-card: #ffffff;
+    --border-card: #e7e5e4;
+    --text-heading: #1c1917;
+    --text-body: #78716c;
+    --origami-btn-bg: #f5f5f4;
+    --origami-btn-border: #e7e5e4;
+    --facet-color-1: #f59e0b;
+    --facet-color-2: #fbbf24;
+    --facet-color-3: #d97706;
+    --badge-bg: #f5f5f4;
+    --badge-color: #44403c;
+}
+
+/* Dark Theme (Origami Midnight Cyan Paper) */
+[data-theme="dark"] {
+    --bg-page: #0c0a09;
+    --bg-card: #1c1917;
+    --border-card: #292524;
+    --text-heading: #fafaf9;
+    --text-body: #a8a29e;
+    --origami-btn-bg: #1c1917;
+    --origami-btn-border: #44403c;
+    --facet-color-1: #2dd4bf;
+    --facet-color-2: #5eead4;
+    --facet-color-3: #0f766e;
+    --badge-bg: #292524;
+    --badge-color: #2dd4bf;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--text-heading);
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.demo-wrapper {
+    max-width: 520px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 32px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 14px;
+    background: var(--badge-bg);
+    color: var(--badge-color);
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 999px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.demo-header h1 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+}
+
+.demo-header p {
+    font-size: 0.9rem;
+    color: var(--text-body);
+    line-height: 1.55;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ==========================================================================
+   ORIGAMI TOGGLE COMPONENT
+   ========================================================================== */
+.origami-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.origami-toggle {
+    width: 86px;
+    height: 86px;
+    border-radius: 24px;
+    background: var(--origami-btn-bg);
+    border: 2px solid var(--origami-btn-border);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    outline: none;
+}
+
+.origami-toggle:hover {
+    transform: scale(1.08) rotate(4deg);
+}
+
+.origami-toggle:active {
+    transform: scale(0.95);
+}
+
+.origami-canvas {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.origami-svg {
+    transform-origin: center;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Sun Facets */
+.origami-sun {
+    transform-origin: 50px 50px;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+}
+
+.facet {
+    transition: fill 0.4s ease;
+}
+.f1, .f5 { fill: var(--facet-color-1); opacity: 0.9; }
+.f2, .f6 { fill: var(--facet-color-2); opacity: 1; }
+.f3, .f7 { fill: var(--facet-color-3); opacity: 0.8; }
+.f4, .f8 { fill: var(--facet-color-1); opacity: 0.7; }
+
+/* Moon Facets */
+.origami-moon {
+    transform-origin: 50px 50px;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+}
+
+.moon-facet {
+    transition: fill 0.4s ease;
+}
+.mf1 { fill: var(--facet-color-1); opacity: 0.95; }
+.mf2 { fill: var(--facet-color-2); opacity: 0.8; }
+.mf3 { fill: var(--facet-color-3); opacity: 0.65; }
+.mf4 { fill: var(--facet-color-1); opacity: 0.85; }
+
+/* Light Theme States */
+[data-theme="light"] .origami-sun {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+}
+[data-theme="light"] .origami-moon {
+    transform: scale(0) rotate(-60deg);
+    opacity: 0;
+}
+
+/* Dark Theme States */
+[data-theme="dark"] .origami-sun {
+    transform: scale(0) rotate(90deg);
+    opacity: 0;
+}
+[data-theme="dark"] .origami-moon {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+}
+[data-theme="dark"] .origami-svg {
+    transform: rotate(-15deg);
+}
+
+.origami-status {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-body);
+}
+
+/* Demo Card */
+.demo-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 20px;
+    padding: 26px 24px;
+    width: 100%;
+    text-align: left;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease;
+}
+
+.card-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--origami-btn-bg);
+    color: var(--facet-color-1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 14px;
+}
+
+.demo-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+}
+
+.demo-card p {
+    font-size: 0.88rem;
+    color: var(--text-body);
+    line-height: 1.55;
+    margin-bottom: 18px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.card-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 0.78rem;
+    color: var(--text-body);
+    border-top: 1px solid var(--border-card);
+    padding-top: 14px;
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 04: Minimalist Pill Slide - Dark/Light Toggle</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="demo-wrapper">
+        <header class="demo-header">
+            <span class="badge">MODULE 04 // CLEAN & ELEGANT</span>
+            <h1>Minimalist Pill Slider</h1>
+            <p>Slider pil gaya antarmuka Apple iOS / macOS dengan pergeseran pegas halus dan indikator ikon dual-state.</p>
+        </header>
+
+        <!-- ===== MINIMALIST PILL SLIDER ===== -->
+        <div class="pill-slider-box">
+            <button class="pill-slider" id="themeToggle" aria-label="Toggle Minimalist Pill">
+                <div class="pill-track">
+                    <span class="pill-slot slot-light">
+                        <i class="fa-solid fa-sun"></i>
+                    </span>
+                    <span class="pill-slot slot-dark">
+                        <i class="fa-solid fa-moon"></i>
+                    </span>
+                    <div class="pill-thumb">
+                        <div class="thumb-icon-wrap">
+                            <i class="fa-solid fa-sun thumb-icon-sun"></i>
+                            <i class="fa-solid fa-moon thumb-icon-moon"></i>
+                        </div>
+                    </div>
+                </div>
+            </button>
+            <span class="pill-label" id="modeLabel">Tema: Terang (Light)</span>
+        </div>
+
+        <!-- Demo Card -->
+        <div class="demo-card">
+            <div class="card-icon"><i class="fa-solid fa-sliders"></i></div>
+            <h3>Desain Minimalis & Universal</h3>
+            <p>Sangat ideal untuk antarmuka dashboard SaaS modern, aplikasi web, dan template admin yang mengutamakan kebersihan visual dan kemudahan penggunaan.</p>
+            <div class="card-meta">
+                <span><i class="fa-solid fa-mobile-screen"></i> Mobile Responsive</span>
+                <span><i class="fa-solid fa-microchip"></i> Zero Lag 60FPS</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
