@@ -7,9 +7,7 @@
  * Menjalankan HTTP server lokal & static asset server secara bersamaan.
  *
  * Cara menjalankan:
- *   npm start (atau node src/server.ts)
- * atau double-click file:
- *   start-server.bat
+ *   npm start (atau double-click file start-server.bat)
  * ==============================================================================
  */
 // @ts-ignore
@@ -57,7 +55,7 @@ const MIME_TYPES = {
     '.woff': 'font/woff',
     '.ttf': 'font/ttf'
 };
-// Root directory proyek (satu tingkat di atas src/ jika dijalankan dari src/, atau root)
+// Root directory proyek (satu tingkat di atas local-server/)
 const projectRootDir = path.resolve(__dirname, '..');
 // HTTP Static Server
 const server = http.createServer((req, res) => {
@@ -66,11 +64,7 @@ const server = http.createServer((req, res) => {
         reqUrl = '/index.html';
     }
     const safePath = path.normalize(decodeURIComponent(reqUrl)).replace(/^(\.\.[\/\\])+/, '');
-    // Coba resolve dari project root directory terlebih dahulu
-    let filePath = path.join(projectRootDir, safePath);
-    if (!fs.existsSync(filePath)) {
-        filePath = path.join(__dirname, safePath);
-    }
+    const filePath = path.join(projectRootDir, safePath);
     fs.stat(filePath, (err, stats) => {
         if (err || !stats || !stats.isFile()) {
             res.writeHead(404, { 'Content-Type': 'text/plain; charset=UTF-8' });
@@ -102,4 +96,3 @@ if (typeof module !== 'undefined' && module.exports) {
     // @ts-ignore
     module.exports = { server, getLocalIpAddress };
 }
-//# sourceMappingURL=server.js.map

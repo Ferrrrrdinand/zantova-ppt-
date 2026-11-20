@@ -9,10 +9,12 @@ echo.
 where node >nul 2>nul
 if %ERRORLEVEL% EQU 0 (
     echo Menggunakan engine Node.js...
-    if exist "%~dp0src\server.ts" (
-        node "%~dp0src\server.ts"
+    if exist "%~dp0local-server\server.js" (
+        node "%~dp0local-server\server.js"
+    ) else if exist "%~dp0local-server\server.ts" (
+        node "%~dp0local-server\server.ts"
     ) else (
-        node "%~dp0server.js"
+        echo [Error] File server tidak ditemukan di local-server.
     )
 ) else (
     echo [Info] Node.js tidak terdeteksi di sistem, menggunakan PowerShell Server mandiri...

@@ -2,12 +2,10 @@
   "name": "zantova-ppt",
   "version": "1.0.0",
   "description": "Interactive Pitch Deck & Presentation for ZANTOVA (TypeScript Edition).",
-  "main": "script.js",
   "scripts": {
     "build": "tsc",
     "watch": "tsc -w",
-    "start": "node src/server.ts",
-    "server": "node server.js",
+    "start": "node local-server/server.js",
     "typecheck": "tsc --noEmit"
   },
   "repository": {

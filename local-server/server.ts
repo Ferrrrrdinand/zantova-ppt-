@@ -6,9 +6,7 @@
  * Menjalankan HTTP server lokal & static asset server secara bersamaan.
  * 
  * Cara menjalankan:
- *   npm start (atau node src/server.ts)
- * atau double-click file:
- *   start-server.bat
+ *   npm start (atau double-click file start-server.bat)
  * ==============================================================================
  */
 
@@ -62,7 +60,7 @@ const MIME_TYPES: Record<string, string> = {
     '.ttf': 'font/ttf'
 };
 
-// Root directory proyek (satu tingkat di atas src/ jika dijalankan dari src/, atau root)
+// Root directory proyek (satu tingkat di atas local-server/)
 const projectRootDir: string = path.resolve(__dirname, '..');
 
 // HTTP Static Server
@@ -73,12 +71,7 @@ const server: import('http').Server = http.createServer((req: import('http').Inc
     }
 
     const safePath: string = path.normalize(decodeURIComponent(reqUrl)).replace(/^(\.\.[\/\\])+/, '');
-    
-    // Coba resolve dari project root directory terlebih dahulu
-    let filePath: string = path.join(projectRootDir, safePath);
-    if (!fs.existsSync(filePath)) {
-        filePath = path.join(__dirname, safePath);
-    }
+    const filePath: string = path.join(projectRootDir, safePath);
 
     fs.stat(filePath, (err: NodeJS.ErrnoException | null, stats?: import('fs').Stats): void => {
         if (err || !stats || !stats.isFile()) {
