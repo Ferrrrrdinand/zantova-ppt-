@@ -2,6 +2,7 @@
   "name": "zantova-ppt",
   "version": "1.0.0",
   "description": "Interactive Pitch Deck & Presentation for ZANTOVA (TypeScript Edition).",
+  "main": "app.js",
   "scripts": {
     "build": "tsc",
     "watch": "tsc -w",
