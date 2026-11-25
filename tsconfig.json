@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "module": "CommonJS",
+    "module": "ESNext",
     "lib": ["DOM", "DOM.Iterable", "ESNext"],
     "types": ["node"],
     "rootDir": "./src",
@@ -15,5 +15,5 @@
     "declaration": false
   },
   "include": ["src/**/*"],
-  "exclude": ["node_modules", "assets", "scratch", "modul"]
+  "exclude": ["node_modules", "assets", "scratch", "modul", "local-server"]
 }

@@ -342,5 +342,3 @@
     // Start camera on page load
     startCamera();
 })();
-
-export {};

@@ -14,7 +14,7 @@
  * ==============================================================================
  */
 
-export interface MqttBrokerConfig {
+interface MqttBrokerConfig {
     host: string;
     port: number;
     path: string;
@@ -22,7 +22,7 @@ export interface MqttBrokerConfig {
     name: string;
 }
 
-export interface SyncStatusPayload {
+interface SyncStatusPayload {
     status: 'connected' | 'connecting' | 'offline';
     connected: boolean;
     broker: string;
@@ -30,7 +30,7 @@ export interface SyncStatusPayload {
     transport: 'cloud' | 'tab' | 'storage';
 }
 
-export interface SyncMessagePacket {
+interface SyncMessagePacket {
     _msgId?: string;
     _senderId?: string;
     _roomId?: string;
@@ -39,7 +39,7 @@ export interface SyncMessagePacket {
     [key: string]: any;
 }
 
-export interface ZantovaSyncOptions {
+interface ZantovaSyncOptions {
     onMessage?: (data: SyncMessagePacket, transport?: string) => void;
     onStatusChange?: (status: SyncStatusPayload) => void;
     onStatus?: (status: SyncStatusPayload) => void;
@@ -478,5 +478,3 @@ export interface ZantovaSyncOptions {
     (windowObj as any).ZantofaSync = (windowObj as any).ZantovaSync = syncApi;
 
 })(typeof window !== "undefined" ? window : (globalThis as any));
-
-export {};

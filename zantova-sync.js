@@ -14,7 +14,6 @@
  * 4. LocalStorage Event (Fallback browser lokal).
  * ==============================================================================
  */
-Object.defineProperty(exports, "__esModule", { value: true });
 (function (windowObj) {
     "use strict";
     // Unik ID untuk instance browser ini agar tidak memproses echo sendiri

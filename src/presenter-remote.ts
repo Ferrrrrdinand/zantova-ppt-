@@ -368,5 +368,3 @@
         sendCommand("PRESENTER_CONNECTED", { device: "mobile", mode: "initial_sync" });
     }, 400);
 })();
-
-export {};

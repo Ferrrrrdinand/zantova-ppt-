@@ -6,7 +6,6 @@
  * Logika misi interaktif 5.000 hati (tap-tap animatif, sintesis audio),
  * sinkronisasi multi-device, dan pengiriman pertanyaan Q&A ke layar presentasi.
  */
-Object.defineProperty(exports, "__esModule", { value: true });
 (function () {
     "use strict";
     /* =========================================================

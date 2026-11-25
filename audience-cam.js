@@ -6,7 +6,6 @@
  * Logika pengambilan selfie mahasiswa, kompresi instan, pemilihan slot,
  * dan transmisi real-time ke layar utama presentasi ZANTOVA.
  */
-Object.defineProperty(exports, "__esModule", { value: true });
 (function () {
     "use strict";
     const video = document.getElementById("cameraVideo");

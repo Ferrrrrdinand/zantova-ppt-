@@ -7,7 +7,6 @@
  * Navigasi slide, laser virtual, spotlight, canvas annotation, timer, blackout,
  * dan sinkronisasi status bidireksional via ZantovaSync.
  */
-Object.defineProperty(exports, "__esModule", { value: true });
 (function () {
     "use strict";
     // State Remote
