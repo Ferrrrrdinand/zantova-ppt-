@@ -140,6 +140,8 @@
             <a href="#5w1h" class="nav-item">5W + 1H</a>
             <a href="#produk" class="nav-item">Produk</a>
             <a href="#bmc" class="nav-item">Grafik BMC</a>
+            <a href="#swot" class="nav-item">SWOT</a>
+            <a href="#leancanvas" class="nav-item">Lean Canvas</a>
             <a href="#profitabilitas" class="nav-item">Modal &amp; Profit</a>
             <a href="#kompetisi" class="nav-item">Keunggulan</a>
             <a href="#the-ask" class="nav-item">Kemitraan</a>
@@ -2119,9 +2121,406 @@
                 </div>
             </section>
 
+            <!-- SLIDE 16: ANALISIS SWOT & STRATEGI TOWS -->
+            <section class="presentation-slide" data-title="16 / Analisis SWOT: Kekuatan, Kelemahan, Peluang &amp; Ancaman">
+                <div class="slide-inner">
+                    <div class="slide-header">
+                        <div class="section-number-pill">13 / ANALISIS SWOT &amp; MATRIKS TOWS</div>
+                        <h2 class="slide-heading">Analisis SWOT &amp; Strategi Eksekusi ZANTOVA</h2>
+                        <p class="slide-subheading">Pemetaan komprehensif faktor internal (Kekuatan &amp; Kelemahan) dan eksternal (Peluang &amp; Ancaman) untuk memvalidasi kelayakan bisnis.</p>
+                    </div>
+
+                    <!-- TAB KONTROL TAMPILAN SWOT -->
+                    <div class="swot-view-tabs">
+                        <button type="button" class="swot-tab-btn active" data-view="matrix" onclick="switchSwotView(this, 'matrix')">
+                            <span>🔍</span> Matriks 4-Kuadran SWOT
+                        </button>
+                        <button type="button" class="swot-tab-btn" data-view="tows" onclick="switchSwotView(this, 'tows')">
+                            <span>🎯</span> Strategi Berdasarkan SWOT (TOWS)
+                        </button>
+                        <button type="button" class="swot-tab-btn" data-view="conclusion" onclick="switchSwotView(this, 'conclusion')">
+                            <span>📌</span> Kesimpulan &amp; Fokus Strategis
+                        </button>
+                    </div>
+
+                    <div class="swot-deck-stage">
+                        <!-- TAMPILAN 1: 4-KUADRAN SWOT -->
+                        <div class="swot-view-panel active" data-view="matrix">
+                            <div class="swot-matrix-grid">
+                                <!-- STRENGTHS -->
+                                <div class="swot-card swot-s">
+                                    <div class="swot-card-header">
+                                        <div class="swot-card-title-wrap">
+                                            <span class="swot-card-icon">🛡️</span>
+                                            <span class="swot-card-title">STRENGTHS — KEKUATAN</span>
+                                        </div>
+                                        <span class="swot-quadrant-badge">INTERNAL • POSITIF</span>
+                                    </div>
+                                    <ul class="swot-list">
+                                        <li class="swot-item">
+                                            <span class="swot-item-bullet"></span>
+                                            <div><strong>Platform Terpadu:</strong> Menggabungkan portofolio, marketplace, pembayaran, dan pengelolaan karya dalam satu ekosistem terintegrasi.</div>
+                                        </li>
+                                        <li class="swot-item">
+                                            <span class="swot-item-bullet"></span>
+                                            <div><strong>Model Komisi Menarik:</strong> Komisi 15–20% dapat menjadi daya tarik utama bagi kreator, sepanjang transparan dan kompetitif.</div>
+                                        </li>
+                                        <li class="swot-item">
+                                            <span class="swot-item-bullet"></span>
+                                            <div><strong>Fokus Perlindungan Karya:</strong> Konsep watermark cerdas, Smart IP Shield, dan sistem lisensi menunjukkan perhatian mendalam terhadap hak kekayaan intelektual (HKI).</div>
+                                        </li>
+                                        <li class="swot-item">
+                                            <span class="swot-item-bullet"></span>
+                                            <div><strong>Segmen Pengguna Beragam:</strong> Menjangkau dan melayani kreator individu, mahasiswa kreatif, hingga UMKM, agensi, dan perusahaan enterprise.</div>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <!-- WEAKNESSES -->
+                                <div class="swot-card swot-w">
+                                    <div class="swot-card-header">
+                                        <div class="swot-card-title-wrap">
+                                            <span class="swot-card-icon">🧩</span>
+                                            <span class="swot-card-title">WEAKNESSES — KELEMAHAN</span>
+                                        </div>
+                                        <span class="swot-quadrant-badge">INTERNAL • TANTANGAN</span>
+                                    </div>
+                                    <ul class="swot-list">
+                                        <li class="swot-item">
+                                            <span class="swot-item-bullet"></span>
+                                            <div><strong>Sejumlah Fitur Masih Berupa Konsep:</strong> Ketersediaan dan kesiapan fitur perlu dibuktikan melalui produk Minimum Viable Product (MVP) yang benar-benar berjalan.</div>
+                                        </li>
+                                        <li class="swot-item">
+                                            <span class="swot-item-bullet"></span>
+                                            <div><strong>Membutuhkan Biaya Berkelanjutan:</strong> Infrastruktur server cloud, keamanan, pengembangan berkelanjutan, payment gateway, dan pemeliharaan membutuhkan sumber daya modal.</div>
+                                        </li>
+                                        <li class="swot-item">
+                                            <span class="swot-item-bullet"></span>
+                                            <div><strong>Belum Ada Bukti Transaksi yang Cukup:</strong> Target pengguna dan koleksi karya masih berupa proyeksi, perlu dibedakan dari pencapaian aktual operasional.</div>
+                                        </li>
+                                        <li class="swot-item">
+                                            <span class="swot-item-bullet"></span>
+                                            <div><strong>Kompleksitas Pengembangan:</strong> Membangun terlalu banyak fitur sekaligus dapat memperlambat peluncuran ke pasar dan meningkatkan risiko teknis.</div>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <!-- OPPORTUNITIES -->
+                                <div class="swot-card swot-o">
+                                    <div class="swot-card-header">
+                                        <div class="swot-card-title-wrap">
+                                            <span class="swot-card-icon">🚀</span>
+                                            <span class="swot-card-title">OPPORTUNITIES — PELUANG</span>
+                                        </div>
+                                        <span class="swot-quadrant-badge">EKSTERNAL • POTENSI</span>
+                                    </div>
+                                    <ul class="swot-list">
+                                        <li class="swot-item">
+                                            <span class="swot-item-bullet"></span>
+                                            <div><strong>Pertumbuhan Ekonomi Kreatif:</strong> Meningkatnya kebutuhan terhadap desain, template, ilustrasi, aset 3D, dan produk digital membuka peluang pasar masif.</div>
+                                        </li>
+                                        <li class="swot-item">
+                                            <span class="swot-item-bullet"></span>
+                                            <div><strong>Digitalisasi UMKM:</strong> Sektor UMKM membutuhkan aset visual dan materi promosi berkualitas untuk mendukung kegiatan pemasaran bisnis.</div>
+                                        </li>
+                                        <li class="swot-item">
+                                            <span class="swot-item-bullet"></span>
+                                            <div><strong>Kemitraan Kampus &amp; Komunitas:</strong> Universitas dan komunitas kreatif dapat menjadi sumber utama pasokan kreator berbakat serta pengguna awal (early adopters).</div>
+                                        </li>
+                                        <li class="swot-item">
+                                            <span class="swot-item-bullet"></span>
+                                            <div><strong>Ekspansi B2B &amp; Internasional:</strong> Ada peluang kerja sama pengadaan aset kreatif dengan agensi, korporasi, dan pembeli dari luar negeri.</div>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <!-- THREATS -->
+                                <div class="swot-card swot-t">
+                                    <div class="swot-card-header">
+                                        <div class="swot-card-title-wrap">
+                                            <span class="swot-card-icon">⚡</span>
+                                            <span class="swot-card-title">THREATS — ANCAMAN</span>
+                                        </div>
+                                        <span class="swot-quadrant-badge">EKSTERNAL • RISIKO</span>
+                                    </div>
+                                    <ul class="swot-list">
+                                        <li class="swot-item">
+                                            <span class="swot-item-bullet"></span>
+                                            <div><strong>Persaingan Marketplace Global:</strong> ZANTOVA berhadapan dengan platform petahana yang telah memiliki basis pengguna luas dan reputasi mapan.</div>
+                                        </li>
+                                        <li class="swot-item">
+                                            <span class="swot-item-bullet"></span>
+                                            <div><strong>Pembajakan Karya Digital:</strong> Produk digital rentan disalin, didistribusikan ulang tanpa izin, atau disalahgunakan di luar lisensi.</div>
+                                        </li>
+                                        <li class="swot-item">
+                                            <span class="swot-item-bullet"></span>
+                                            <div><strong>Perubahan Cepat Lanskap AI:</strong> Perkembangan kecerdasan buatan (AI) generatif dan perangkat desain otomatis dapat mengubah pola kebutuhan kreator.</div>
+                                        </li>
+                                        <li class="swot-item">
+                                            <span class="swot-item-bullet"></span>
+                                            <div><strong>Faktor Kepercayaan Pengguna:</strong> Gangguan sistem pembayaran, insiden kebocoran data, atau sengketa lisensi dapat merusak reputasi platform.</div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAMPILAN 2: STRATEGI TOWS (SO, WO, ST, WT) -->
+                        <div class="swot-view-panel" data-view="tows">
+                            <div class="tows-matrix-grid">
+                                <!-- STRATEGI SO -->
+                                <div class="tows-card tows-so">
+                                    <div class="tows-card-header">
+                                        <span class="tows-card-badge">STRATEGI SO</span>
+                                        <span class="tows-direction">Kekuatan × Peluang</span>
+                                    </div>
+                                    <div class="tows-impl-title"><span>🎯</span> Arah Strategi:</div>
+                                    <p class="tows-direction">Memanfaatkan kekuatan platform untuk merebut dan mengoptimalkan peluang pasar.</p>
+                                    <div class="tows-impl-title"><span>💡</span> Implementasi untuk ZANTOVA:</div>
+                                    <div class="tows-impl-desc">
+                                        Mengembangkan marketplace kreatif lokal dengan memanfaatkan secara aktif penetrasi jaringan kampus, inkubator mahasiswa, dan komunitas kreator mandiri.
+                                    </div>
+                                </div>
+
+                                <!-- STRATEGI WO -->
+                                <div class="tows-card tows-wo">
+                                    <div class="tows-card-header">
+                                        <span class="tows-card-badge">STRATEGI WO</span>
+                                        <span class="tows-direction">Kelemahan × Peluang</span>
+                                    </div>
+                                    <div class="tows-impl-title"><span>🎯</span> Arah Strategi:</div>
+                                    <p class="tows-direction">Mengatasi kelemahan internal dengan memanfaatkan peluang pasar yang terbuka.</p>
+                                    <div class="tows-impl-title"><span>💡</span> Implementasi untuk ZANTOVA:</div>
+                                    <div class="tows-impl-desc">
+                                        Meluncurkan MVP dengan fokus pada 4 fitur inti terlebih dahulu agar alokasi modal operasional dan durasi waktu pengembangan jauh lebih terkendali.
+                                    </div>
+                                </div>
+
+                                <!-- STRATEGI ST -->
+                                <div class="tows-card tows-st">
+                                    <div class="tows-card-header">
+                                        <span class="tows-card-badge">STRATEGI ST</span>
+                                        <span class="tows-direction">Kekuatan × Ancaman</span>
+                                    </div>
+                                    <div class="tows-impl-title"><span>🎯</span> Arah Strategi:</div>
+                                    <p class="tows-direction">Memanfaatkan kekuatan untuk membentengi platform dari ancaman eksternal.</p>
+                                    <div class="tows-impl-title"><span>💡</span> Implementasi untuk ZANTOVA:</div>
+                                    <div class="tows-impl-desc">
+                                        Membangun kepercayaan pengguna melalui verifikasi ketat kreator, kurasi produk berkualitas, penegakan sistem lisensi hukum resmi, dan layanan pelanggan responsif.
+                                    </div>
+                                </div>
+
+                                <!-- STRATEGI WT -->
+                                <div class="tows-card tows-wt">
+                                    <div class="tows-card-header">
+                                        <span class="tows-card-badge">STRATEGI WT</span>
+                                        <span class="tows-direction">Kelemahan × Ancaman</span>
+                                    </div>
+                                    <div class="tows-impl-title"><span>🎯</span> Arah Strategi:</div>
+                                    <p class="tows-direction">Mengurangi kelemahan internal dan secara proaktif menghindari ancaman.</p>
+                                    <div class="tows-impl-title"><span>💡</span> Implementasi untuk ZANTOVA:</div>
+                                    <div class="tows-impl-desc">
+                                        Membatasi pengembangan fitur yang belum prioritas serta memperkuat protokol keamanan data, stabilitas server cloud, dan ketertiban pengelolaan operasional.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAMPILAN 3: KESIMPULAN SWOT -->
+                        <div class="swot-view-panel" data-view="conclusion">
+                            <div class="swot-conclusion-card">
+                                <div class="swot-conclusion-icon">💡</div>
+                                <div class="swot-conclusion-content">
+                                    <h4>Kesimpulan &amp; Sintesis Analisis SWOT ZANTOVA</h4>
+                                    <p>
+                                        ZANTOVA memiliki potensi pasar yang kuat karena menawarkan <strong>solusi terpadu satu atap (all-in-one)</strong> bagi kreator digital Indonesia. Namun, tantangan terbesarnya adalah membuktikan kebutuhan riil pasar, membangun reputasi kepercayaan pengguna terhadap hak cipta, dan <strong>menghasilkan transaksi nyata yang terverifikasi</strong> melalui MVP sebelum melakukan ekspansi skala besar.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 17: LEAN CANVAS STARTUP (9 ELEMEN) -->
+            <section class="presentation-slide" data-title="17 / Lean Canvas: 9 Kerangka Model Startup">
+                <div class="slide-inner">
+                    <div class="slide-header">
+                        <div class="section-number-pill">14 / LEAN CANVAS STARTUP (9 ELEMEN)</div>
+                        <h2 class="slide-heading">Lean Canvas ZANTOVA: Model Bisnis Startup</h2>
+                        <p class="slide-subheading">Kerangka 9 elemen startup berorientasi validasi pasar: memetakan friksi nyata kreator, arsitektur solusi, indikator kunci, dan keunggulan kompetitif.</p>
+                    </div>
+
+                    <!-- TAMPILAN MATRIKS 9 BLOK LEAN CANVAS STANDAR ASH MAURYA -->
+                    <div class="lean-deck-stage">
+                        <div class="lean-canvas-grid">
+                            <!-- 1. PROBLEM (PERMASALAHAN) -->
+                            <div class="lean-block lean-problem">
+                                <div class="lean-block-header">
+                                    <div class="lean-block-title-wrap">
+                                        <span class="lean-block-icon">⚠️</span>
+                                        <span class="lean-block-title">Problem (Masalah)</span>
+                                    </div>
+                                    <span class="lean-block-num">01</span>
+                                </div>
+                                <ul class="lean-block-list">
+                                    <li>Kreator kesulitan memasarkan karya digital secara mandiri.</li>
+                                    <li>Biaya atau komisi platform petahana dirasakan terlalu tinggi.</li>
+                                    <li>Aktivitas &amp; alur kerja kreator tersebar di berbagai aplikasi.</li>
+                                    <li>Karya digital berisiko tinggi dibajak atau dipakai tanpa izin.</li>
+                                </ul>
+                                <div class="lean-sub-box">
+                                    <strong>Alternatif Saat Ini:</strong> Marketplace global (komisi mahal), jualan manual di sosmed tanpa proteksi lisensi.
+                                </div>
+                            </div>
+
+                            <!-- 4. SOLUTION (SOLUSI) -->
+                            <div class="lean-block lean-solution">
+                                <div class="lean-block-header">
+                                    <div class="lean-block-title-wrap">
+                                        <span class="lean-block-icon">💡</span>
+                                        <span class="lean-block-title">Solution (Solusi)</span>
+                                    </div>
+                                    <span class="lean-block-num">04</span>
+                                </div>
+                                <ul class="lean-block-list">
+                                    <li>Marketplace produk &amp; aset digital terkurasi.</li>
+                                    <li>Portofolio &amp; etalase toko online pribadi instan.</li>
+                                    <li>Sistem pembayaran lokal &amp; pengiriman otomatis.</li>
+                                    <li>Sistem lisensi resmi serta fitur proteksi karya.</li>
+                                </ul>
+                            </div>
+
+                            <!-- 8. KEY METRICS (INDIKATOR KEBERHASILAN) -->
+                            <div class="lean-block lean-metrics">
+                                <div class="lean-block-header">
+                                    <div class="lean-block-title-wrap">
+                                        <span class="lean-block-icon">📈</span>
+                                        <span class="lean-block-title">Key Metrics (Indikator)</span>
+                                    </div>
+                                    <span class="lean-block-num">08</span>
+                                </div>
+                                <ul class="lean-block-list">
+                                    <li>Jumlah kreator aktif &amp; pembeli aktif bulanan.</li>
+                                    <li>Total produk tersedia &amp; unit terjual.</li>
+                                    <li>Volume &amp; frekuensi transaksi bulanan.</li>
+                                    <li>GMV (Gross Merchandise Value) &amp; Platform Revenue.</li>
+                                    <li>Tingkat repeat purchase &amp; retensi pengguna.</li>
+                                </ul>
+                            </div>
+
+                            <!-- 3. UNIQUE VALUE PROPOSITION (NILAI UNIK) -->
+                            <div class="lean-block lean-uvp">
+                                <div class="lean-block-header">
+                                    <div class="lean-block-title-wrap">
+                                        <span class="lean-block-icon">💎</span>
+                                        <span class="lean-block-title">Unique Value Proposition</span>
+                                    </div>
+                                    <span class="lean-block-num">03</span>
+                                </div>
+                                <ul class="lean-block-list">
+                                    <li><strong>Rumah digital kreator</strong> yang mengintegrasikan pembuatan portofolio, pemasaran, penjualan instan, dan perlindungan karya dalam satu platform.</li>
+                                    <li><em>Slogan:</em> "Ciptakan, Bangun, Berdayakan."</li>
+                                </ul>
+                                <div class="lean-sub-box">
+                                    <strong>Konsep Utama:</strong> Portofolio langsung jadi etalase jualan berlisensi resmi dengan komisi adil.
+                                </div>
+                            </div>
+
+                            <!-- 9. UNFAIR ADVANTAGE (KEUNGGULAN SULIT DITIRU) -->
+                            <div class="lean-block lean-advantage">
+                                <div class="lean-block-header">
+                                    <div class="lean-block-title-wrap">
+                                        <span class="lean-block-icon">🔥</span>
+                                        <span class="lean-block-title">Unfair Advantage</span>
+                                    </div>
+                                    <span class="lean-block-num">09</span>
+                                </div>
+                                <ul class="lean-block-list">
+                                    <li>Jejaring kreator lokal &amp; komunitas kampus yang kuat.</li>
+                                    <li>Kemitraan resmi universitas &amp; organisasi kreatif.</li>
+                                    <li>Sistem kurasi mutu, reputasi, &amp; legalitas lisensi.</li>
+                                    <li>Ekosistem penjual &amp; pembeli yang tumbuh bersama.</li>
+                                </ul>
+                            </div>
+
+                            <!-- 5. CHANNELS (SALURAN PEMASARAN) -->
+                            <div class="lean-block lean-channels">
+                                <div class="lean-block-header">
+                                    <div class="lean-block-title-wrap">
+                                        <span class="lean-block-icon">📢</span>
+                                        <span class="lean-block-title">Channels (Saluran)</span>
+                                    </div>
+                                    <span class="lean-block-num">05</span>
+                                </div>
+                                <ul class="lean-block-list">
+                                    <li>Website resmi ZANTOVA (zantova.com).</li>
+                                    <li>Instagram, TikTok, &amp; kanal media sosial interaktif.</li>
+                                    <li>Komunitas kreatif &amp; organisasi mahasiswa kampus.</li>
+                                    <li>Kerja sama strategis kampus, UMKM, &amp; agensi.</li>
+                                </ul>
+                            </div>
+
+                            <!-- 2. CUSTOMER SEGMENTS (SEGMEN PELANGGAN) -->
+                            <div class="lean-block lean-segments">
+                                <div class="lean-block-header">
+                                    <div class="lean-block-title-wrap">
+                                        <span class="lean-block-icon">🎯</span>
+                                        <span class="lean-block-title">Customer Segments</span>
+                                    </div>
+                                    <span class="lean-block-num">02</span>
+                                </div>
+                                <ul class="lean-block-list">
+                                    <li><strong>Penjual (Supply):</strong> Desainer grafis, ilustrator, kreator 3D, developer, &amp; mahasiswa kreatif.</li>
+                                    <li><strong>Pembeli (Demand):</strong> UMKM, agensi kreatif, startup, perusahaan, &amp; masyarakat umum.</li>
+                                    <li><strong>Peran:</strong> Kreator menyediakan karya, pembeli menghasilkan transaksi.</li>
+                                </ul>
+                                <div class="lean-sub-box">
+                                    <strong>Target Pengguna Awal:</strong> Mahasiswa kreatif &amp; UMKM lokal yang butuh aset visual cepat.
+                                </div>
+                            </div>
+
+                            <!-- 7. COST STRUCTURE (STRUKTUR BIAYA) -->
+                            <div class="lean-block lean-cost">
+                                <div class="lean-block-header">
+                                    <div class="lean-block-title-wrap">
+                                        <span class="lean-block-icon">💸</span>
+                                        <span class="lean-block-title">Cost Structure (Struktur Biaya)</span>
+                                    </div>
+                                    <span class="lean-block-num">07</span>
+                                </div>
+                                <ul class="lean-block-list" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;">
+                                    <li>Pengembangan, riset, &amp; pemeliharaan website platform.</li>
+                                    <li>Biaya server, arsitektur cloud, &amp; penyimpanan data.</li>
+                                    <li>Keamanan sistem, enkripsi, legalitas, &amp; pengelolaan HKI.</li>
+                                    <li>Biaya pemasaran, promosi pengguna, layanan pelanggan, &amp; operasional.</li>
+                                </ul>
+                            </div>
+
+                            <!-- 6. REVENUE STREAMS (SUMBER PENDAPATAN) -->
+                            <div class="lean-block lean-revenue">
+                                <div class="lean-block-header">
+                                    <div class="lean-block-title-wrap">
+                                        <span class="lean-block-icon">💰</span>
+                                        <span class="lean-block-title">Revenue Streams (Pendapatan)</span>
+                                    </div>
+                                    <span class="lean-block-num">06</span>
+                                </div>
+                                <ul class="lean-block-list" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;">
+                                    <li>Komisi transaksi penjualan karya (sekitar 15–20%).</li>
+                                    <li>Biaya langganan keanggotaan Creator Pro bulanan/tahunan.</li>
+                                    <li>Lisensi bisnis B2B untuk kebutuhan agensi &amp; perusahaan.</li>
+                                    <li>Sponsorship brand &amp; kemitraan institusi / industri kreatif.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             
-            <!-- SLIDE 13: PECAHAN MODAL MENJADI PROFIT (PATH TO PROFITABILITY) -->
-            <section class="presentation-slide" data-title="16 / Keuangan: Memecah Modal Hingga Profit">
+            <!-- SLIDE 15: PECAHAN MODAL MENJADI PROFIT (PATH TO PROFITABILITY) -->
+            <section class="presentation-slide" data-title="18 / Keuangan: Memecah Modal Hingga Profit">
                 <div class="slide-inner">
                     
                     <div class="slide-header">
@@ -2271,7 +2670,7 @@
             </section>
 
             <!-- SLIDE 13: PETA PERSAINGAN (COMPETITIVE LANDSCAPE) -->
-            <section class="presentation-slide" data-title="17 / Keunggulan: Dialog Keunggulan ZANTOVA">
+            <section class="presentation-slide" data-title="19 / Keunggulan: Dialog Keunggulan ZANTOVA">
                 <div class="slide-inner">
                     
                     <div class="slide-header">
@@ -2432,7 +2831,7 @@
             </section>
 
             <!-- SLIDE 14: KEUNGGULAN UTAMA (WHY US) -->
-            <section class="presentation-slide" data-title="18 / Keunggulan: 5 Pilar Utama">
+            <section class="presentation-slide" data-title="20 / Keunggulan: 5 Pilar Utama">
                 <div class="slide-inner">
                     <div class="slide-header">
                         <div class="section-number-pill">15 / KEUNGGULAN UTAMA</div>
@@ -2475,7 +2874,7 @@
             </section>
 
             <!-- SLIDE 15: TRAKSI & VALIDASI (TRACTION & VALIDATION) -->
-            <section class="presentation-slide" data-title="19 / Traksi: Pencapaian & Validasi">
+            <section class="presentation-slide" data-title="21 / Traksi: Pencapaian & Validasi">
                 <div class="slide-inner">
                     <div class="slide-header">
                         <div class="section-number-pill">16 / TRAKSI &amp; VALIDASI</div>
@@ -2546,7 +2945,7 @@
             </section>
 
             <!-- SLIDE 16: TIM PEMIMPIN & PETA JALAN (TEAM & ROADMAP) -->
-            <section class="presentation-slide" data-title="20 / Tim & Peta Jalan: Pimpinan & Masa Depan">
+            <section class="presentation-slide" data-title="22 / Tim & Peta Jalan: Pimpinan & Masa Depan">
                 <div class="slide-inner">
                     <div class="slide-header">
                         <div class="section-number-pill">18 / KEPEMIMPINAN &amp; PETA JALAN</div>
@@ -2657,7 +3056,7 @@
 
             <!-- SLIDE 17: KEMITRAAN & PENUTUP (THE ASK & CLOSING) -->
                         <!-- SLIDE 21: KEMITRAAN & APRESIASI (BOX HATI & SELURUH CODE QR) -->
-            <section class="presentation-slide" data-title="21 / Kemitraan: Peluang Kerja Sama & Apresiasi">
+            <section class="presentation-slide" data-title="23 / Kemitraan: Peluang Kerja Sama & Apresiasi">
                 <div class="slide-inner">
                     <div class="slide-header">
                         <div class="section-number-pill">🎓 PANGGUNG APRESIASI MAHASISWA</div>
@@ -2796,7 +3195,7 @@
             </section>
 
             <!-- ================= SLIDE 21: TANYA JAWAB & DISKUSI INTERAKTIF ================= -->
-            <section class="presentation-slide" data-title="22 / Tanya Jawab: Pertanyaan Rekan Mahasiswa" id="slide21Questions">
+            <section class="presentation-slide" data-title="24 / Tanya Jawab: Pertanyaan Rekan Mahasiswa" id="slide21Questions">
                 <div class="slide-inner">
                     <div class="slide-header">
                         <div class="section-number-pill">21 / TANYA JAWAB &amp; DISKUSI INTERAKTIF</div>
@@ -2928,7 +3327,7 @@
 
             <!-- PENGHITUNG SLIDE -->
             <div id="presentationCounter" class="ppt-counter" title="Klik untuk membuka kisi slide">
-                <span id="currentSlideNum">01</span> / <span id="totalSlideNum">22</span>
+                <span id="currentSlideNum">01</span> / <span id="totalSlideNum">24</span>
             </div>
 
             <!-- TOMBOL BERIKUTNYA -->
@@ -4728,13 +5127,424 @@
             </div>
         </section>
 
+        <!-- 15 / BAGIAN ANALISIS SWOT & STRATEGI TOWS -->
+        <section id="swot" class="section-pad bg-surface">
+            <div class="container reveal">
+                <div class="section-header-top">
+                    <div class="section-number">15 / ANALISIS SWOT &amp; MATRIKS TOWS</div>
+                    <button class="section-ppt-jump" onclick="jumpToSlide(23)">Buka Slide Ini ▶</button>
+                </div>
+                <h2 class="section-title">
+                    Analisis SWOT
+                    <br>
+                    <span class="gradient-text">&amp; Strategi Eksekusi ZANTOVA.</span>
+                </h2>
+                <p class="section-description">
+                    Pemetaan komprehensif faktor internal (Kekuatan &amp; Kelemahan) dan eksternal (Peluang &amp; Ancaman) untuk memvalidasi kelayakan bisnis serta strategi eksekusi nyata.
+                </p>
+
+                <!-- TAB KONTROL TAMPILAN SWOT -->
+                <div class="swot-view-tabs">
+                    <button type="button" class="swot-tab-btn active" data-view="matrix" onclick="switchSwotView(this, 'matrix')">
+                        <span>🔍</span> Matriks 4-Kuadran SWOT
+                    </button>
+                    <button type="button" class="swot-tab-btn" data-view="tows" onclick="switchSwotView(this, 'tows')">
+                        <span>🎯</span> Strategi Berdasarkan SWOT (TOWS)
+                    </button>
+                    <button type="button" class="swot-tab-btn" data-view="conclusion" onclick="switchSwotView(this, 'conclusion')">
+                        <span>📌</span> Kesimpulan &amp; Fokus Strategis
+                    </button>
+                </div>
+
+                <div class="swot-deck-stage">
+                    <!-- TAMPILAN 1: 4-KUADRAN SWOT -->
+                    <div class="swot-view-panel active" data-view="matrix">
+                        <div class="swot-matrix-grid">
+                            <!-- STRENGTHS -->
+                            <div class="swot-card swot-s">
+                                <div class="swot-card-header">
+                                    <div class="swot-card-title-wrap">
+                                        <span class="swot-card-icon">🛡️</span>
+                                        <span class="swot-card-title">STRENGTHS — KEKUATAN</span>
+                                    </div>
+                                    <span class="swot-quadrant-badge">INTERNAL • POSITIF</span>
+                                </div>
+                                <ul class="swot-list">
+                                    <li class="swot-item">
+                                        <span class="swot-item-bullet"></span>
+                                        <div><strong>Platform Terpadu:</strong> Menggabungkan portofolio, marketplace, pembayaran, dan pengelolaan karya dalam satu ekosistem terintegrasi.</div>
+                                    </li>
+                                    <li class="swot-item">
+                                        <span class="swot-item-bullet"></span>
+                                        <div><strong>Model Komisi Menarik:</strong> Komisi 15–20% dapat menjadi daya tarik utama bagi kreator, sepanjang transparan dan kompetitif.</div>
+                                    </li>
+                                    <li class="swot-item">
+                                        <span class="swot-item-bullet"></span>
+                                        <div><strong>Fokus Perlindungan Karya:</strong> Konsep watermark cerdas, Smart IP Shield, dan sistem lisensi menunjukkan perhatian mendalam terhadap hak kekayaan intelektual (HKI).</div>
+                                    </li>
+                                    <li class="swot-item">
+                                        <span class="swot-item-bullet"></span>
+                                        <div><strong>Segmen Pengguna Beragam:</strong> Menjangkau dan melayani kreator individu, mahasiswa kreatif, hingga UMKM, agensi, dan perusahaan enterprise.</div>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- WEAKNESSES -->
+                            <div class="swot-card swot-w">
+                                <div class="swot-card-header">
+                                    <div class="swot-card-title-wrap">
+                                        <span class="swot-card-icon">🧩</span>
+                                        <span class="swot-card-title">WEAKNESSES — KELEMAHAN</span>
+                                    </div>
+                                    <span class="swot-quadrant-badge">INTERNAL • TANTANGAN</span>
+                                </div>
+                                <ul class="swot-list">
+                                    <li class="swot-item">
+                                        <span class="swot-item-bullet"></span>
+                                        <div><strong>Sejumlah Fitur Masih Berupa Konsep:</strong> Ketersediaan dan kesiapan fitur perlu dibuktikan melalui produk Minimum Viable Product (MVP) yang benar-benar berjalan.</div>
+                                    </li>
+                                    <li class="swot-item">
+                                        <span class="swot-item-bullet"></span>
+                                        <div><strong>Membutuhkan Biaya Berkelanjutan:</strong> Infrastruktur server cloud, keamanan, pengembangan berkelanjutan, payment gateway, dan pemeliharaan membutuhkan sumber daya modal.</div>
+                                    </li>
+                                    <li class="swot-item">
+                                        <span class="swot-item-bullet"></span>
+                                        <div><strong>Belum Ada Bukti Transaksi yang Cukup:</strong> Target pengguna dan koleksi karya masih berupa proyeksi, perlu dibedakan dari pencapaian aktual operasional.</div>
+                                    </li>
+                                    <li class="swot-item">
+                                        <span class="swot-item-bullet"></span>
+                                        <div><strong>Kompleksitas Pengembangan:</strong> Membangun terlalu banyak fitur sekaligus dapat memperlambat peluncuran ke pasar dan meningkatkan risiko teknis.</div>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- OPPORTUNITIES -->
+                            <div class="swot-card swot-o">
+                                <div class="swot-card-header">
+                                    <div class="swot-card-title-wrap">
+                                        <span class="swot-card-icon">🚀</span>
+                                        <span class="swot-card-title">OPPORTUNITIES — PELUANG</span>
+                                    </div>
+                                    <span class="swot-quadrant-badge">EKSTERNAL • POTENSI</span>
+                                </div>
+                                <ul class="swot-list">
+                                    <li class="swot-item">
+                                        <span class="swot-item-bullet"></span>
+                                        <div><strong>Pertumbuhan Ekonomi Kreatif:</strong> Meningkatnya kebutuhan terhadap desain, template, ilustrasi, aset 3D, dan produk digital membuka peluang pasar masif.</div>
+                                    </li>
+                                    <li class="swot-item">
+                                        <span class="swot-item-bullet"></span>
+                                        <div><strong>Digitalisasi UMKM:</strong> Sektor UMKM membutuhkan aset visual dan materi promosi berkualitas untuk mendukung kegiatan pemasaran bisnis.</div>
+                                    </li>
+                                    <li class="swot-item">
+                                        <span class="swot-item-bullet"></span>
+                                        <div><strong>Kemitraan Kampus &amp; Komunitas:</strong> Universitas dan komunitas kreatif dapat menjadi sumber utama pasokan kreator berbakat serta pengguna awal (early adopters).</div>
+                                    </li>
+                                    <li class="swot-item">
+                                        <span class="swot-item-bullet"></span>
+                                        <div><strong>Ekspansi B2B &amp; Internasional:</strong> Ada peluang kerja sama pengadaan aset kreatif dengan agensi, korporasi, dan pembeli dari luar negeri.</div>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- THREATS -->
+                            <div class="swot-card swot-t">
+                                <div class="swot-card-header">
+                                    <div class="swot-card-title-wrap">
+                                        <span class="swot-card-icon">⚡</span>
+                                        <span class="swot-card-title">THREATS — ANCAMAN</span>
+                                    </div>
+                                    <span class="swot-quadrant-badge">EKSTERNAL • RISIKO</span>
+                                </div>
+                                <ul class="swot-list">
+                                    <li class="swot-item">
+                                        <span class="swot-item-bullet"></span>
+                                        <div><strong>Persaingan Marketplace Global:</strong> ZANTOVA berhadapan dengan platform petahana yang telah memiliki basis pengguna luas dan reputasi mapan.</div>
+                                    </li>
+                                    <li class="swot-item">
+                                        <span class="swot-item-bullet"></span>
+                                        <div><strong>Pembajakan Karya Digital:</strong> Produk digital rentan disalin, didistribusikan ulang tanpa izin, atau disalahgunakan di luar lisensi.</div>
+                                    </li>
+                                    <li class="swot-item">
+                                        <span class="swot-item-bullet"></span>
+                                        <div><strong>Perubahan Cepat Lanskap AI:</strong> Perkembangan kecerdasan buatan (AI) generatif dan perangkat desain otomatis dapat mengubah pola kebutuhan kreator.</div>
+                                    </li>
+                                    <li class="swot-item">
+                                        <span class="swot-item-bullet"></span>
+                                        <div><strong>Faktor Kepercayaan Pengguna:</strong> Gangguan sistem pembayaran, insiden kebocoran data, atau sengketa lisensi dapat merusak reputasi platform.</div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAMPILAN 2: STRATEGI TOWS (SO, WO, ST, WT) -->
+                    <div class="swot-view-panel" data-view="tows">
+                        <div class="tows-matrix-grid">
+                            <!-- STRATEGI SO -->
+                            <div class="tows-card tows-so">
+                                <div class="tows-card-header">
+                                    <span class="tows-card-badge">STRATEGI SO</span>
+                                    <span class="tows-direction">Kekuatan × Peluang</span>
+                                </div>
+                                <div class="tows-impl-title"><span>🎯</span> Arah Strategi:</div>
+                                <p class="tows-direction">Memanfaatkan kekuatan platform untuk merebut dan mengoptimalkan peluang pasar.</p>
+                                <div class="tows-impl-title"><span>💡</span> Implementasi untuk ZANTOVA:</div>
+                                <div class="tows-impl-desc">
+                                    Mengembangkan marketplace kreatif lokal dengan memanfaatkan secara aktif penetrasi jaringan kampus, inkubator mahasiswa, dan komunitas kreator mandiri.
+                                </div>
+                            </div>
+
+                            <!-- STRATEGI WO -->
+                            <div class="tows-card tows-wo">
+                                <div class="tows-card-header">
+                                    <span class="tows-card-badge">STRATEGI WO</span>
+                                    <span class="tows-direction">Kelemahan × Peluang</span>
+                                </div>
+                                <div class="tows-impl-title"><span>🎯</span> Arah Strategi:</div>
+                                <p class="tows-direction">Mengatasi kelemahan internal dengan memanfaatkan peluang pasar yang terbuka.</p>
+                                <div class="tows-impl-title"><span>💡</span> Implementasi untuk ZANTOVA:</div>
+                                <div class="tows-impl-desc">
+                                    Meluncurkan MVP dengan fokus pada 4 fitur inti terlebih dahulu agar alokasi modal operasional dan durasi waktu pengembangan jauh lebih terkendali.
+                                </div>
+                            </div>
+
+                            <!-- STRATEGI ST -->
+                            <div class="tows-card tows-st">
+                                <div class="tows-card-header">
+                                    <span class="tows-card-badge">STRATEGI ST</span>
+                                    <span class="tows-direction">Kekuatan × Ancaman</span>
+                                </div>
+                                <div class="tows-impl-title"><span>🎯</span> Arah Strategi:</div>
+                                <p class="tows-direction">Memanfaatkan kekuatan untuk membentengi platform dari ancaman eksternal.</p>
+                                <div class="tows-impl-title"><span>💡</span> Implementasi untuk ZANTOVA:</div>
+                                <div class="tows-impl-desc">
+                                    Membangun kepercayaan pengguna melalui verifikasi ketat kreator, kurasi produk berkualitas, penegakan sistem lisensi hukum resmi, dan layanan pelanggan responsif.
+                                </div>
+                            </div>
+
+                            <!-- STRATEGI WT -->
+                            <div class="tows-card tows-wt">
+                                <div class="tows-card-header">
+                                    <span class="tows-card-badge">STRATEGI WT</span>
+                                    <span class="tows-direction">Kelemahan × Ancaman</span>
+                                </div>
+                                <div class="tows-impl-title"><span>🎯</span> Arah Strategi:</div>
+                                <p class="tows-direction">Mengurangi kelemahan internal dan secara proaktif menghindari ancaman.</p>
+                                <div class="tows-impl-title"><span>💡</span> Implementasi untuk ZANTOVA:</div>
+                                <div class="tows-impl-desc">
+                                    Membatasi pengembangan fitur yang belum prioritas serta memperkuat protokol keamanan data, stabilitas server cloud, dan ketertiban pengelolaan operasional.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAMPILAN 3: KESIMPULAN SWOT -->
+                    <div class="swot-view-panel" data-view="conclusion">
+                        <div class="swot-conclusion-card">
+                            <div class="swot-conclusion-icon">💡</div>
+                            <div class="swot-conclusion-content">
+                                <h4>Kesimpulan &amp; Sintesis Analisis SWOT ZANTOVA</h4>
+                                <p>
+                                    ZANTOVA memiliki potensi pasar yang kuat karena menawarkan <strong>solusi terpadu satu atap (all-in-one)</strong> bagi kreator digital Indonesia. Namun, tantangan terbesarnya adalah membuktikan kebutuhan riil pasar, membangun reputasi kepercayaan pengguna terhadap hak cipta, dan <strong>menghasilkan transaksi nyata yang terverifikasi</strong> melalui MVP sebelum melakukan ekspansi skala besar.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 16 / BAGIAN LEAN CANVAS STARTUP -->
+        <section id="leancanvas" class="section-pad">
+            <div class="container reveal">
+                <div class="section-header-top">
+                    <div class="section-number">16 / LEAN CANVAS STARTUP (9 ELEMEN)</div>
+                    <button class="section-ppt-jump" onclick="jumpToSlide(22)">Buka Slide Ini ▶</button>
+                </div>
+                <h2 class="section-title">
+                    Lean Canvas
+                    <br>
+                    <span class="gradient-text">Model Bisnis Startup ZANTOVA.</span>
+                </h2>
+                <p class="section-description">
+                    Kerangka 9 elemen startup berorientasi validasi pasar: memetakan friksi nyata kreator, arsitektur solusi, indikator kunci, dan keunggulan kompetitif.
+                </p>
+
+                <!-- TAMPILAN MATRIKS 9 BLOK LEAN CANVAS STANDAR ASH MAURYA -->
+                <div class="lean-deck-stage">
+                    <div class="lean-canvas-grid">
+                        <!-- 1. PROBLEM (PERMASALAHAN) -->
+                        <div class="lean-block lean-problem">
+                            <div class="lean-block-header">
+                                <div class="lean-block-title-wrap">
+                                    <span class="lean-block-icon">⚠️</span>
+                                    <span class="lean-block-title">Problem (Masalah)</span>
+                                </div>
+                                <span class="lean-block-num">01</span>
+                            </div>
+                            <ul class="lean-block-list">
+                                <li>Kreator kesulitan memasarkan karya digital secara mandiri.</li>
+                                <li>Biaya atau komisi platform petahana dirasakan terlalu tinggi.</li>
+                                <li>Aktivitas &amp; alur kerja kreator tersebar di berbagai aplikasi.</li>
+                                <li>Karya digital berisiko tinggi dibajak atau dipakai tanpa izin.</li>
+                            </ul>
+                            <div class="lean-sub-box">
+                                <strong>Alternatif Saat Ini:</strong> Marketplace global (komisi mahal), jualan manual di sosmed tanpa proteksi lisensi.
+                            </div>
+                        </div>
+
+                        <!-- 4. SOLUTION (SOLUSI) -->
+                        <div class="lean-block lean-solution">
+                            <div class="lean-block-header">
+                                <div class="lean-block-title-wrap">
+                                    <span class="lean-block-icon">💡</span>
+                                    <span class="lean-block-title">Solution (Solusi)</span>
+                                </div>
+                                <span class="lean-block-num">04</span>
+                            </div>
+                            <ul class="lean-block-list">
+                                <li>Marketplace produk &amp; aset digital terkurasi.</li>
+                                <li>Portofolio &amp; etalase toko online pribadi instan.</li>
+                                <li>Sistem pembayaran lokal &amp; pengiriman otomatis.</li>
+                                <li>Sistem lisensi resmi serta fitur proteksi karya.</li>
+                            </ul>
+                        </div>
+
+                        <!-- 8. KEY METRICS (INDIKATOR KEBERHASILAN) -->
+                        <div class="lean-block lean-metrics">
+                            <div class="lean-block-header">
+                                <div class="lean-block-title-wrap">
+                                    <span class="lean-block-icon">📈</span>
+                                    <span class="lean-block-title">Key Metrics (Indikator)</span>
+                                </div>
+                                <span class="lean-block-num">08</span>
+                            </div>
+                            <ul class="lean-block-list">
+                                <li>Jumlah kreator aktif &amp; pembeli aktif bulanan.</li>
+                                <li>Total produk tersedia &amp; unit terjual.</li>
+                                <li>Volume &amp; frekuensi transaksi bulanan.</li>
+                                <li>GMV (Gross Merchandise Value) &amp; Platform Revenue.</li>
+                                <li>Tingkat repeat purchase &amp; retensi pengguna.</li>
+                            </ul>
+                        </div>
+
+                        <!-- 3. UNIQUE VALUE PROPOSITION (NILAI UNIK) -->
+                        <div class="lean-block lean-uvp">
+                            <div class="lean-block-header">
+                                <div class="lean-block-title-wrap">
+                                    <span class="lean-block-icon">💎</span>
+                                    <span class="lean-block-title">Unique Value Proposition</span>
+                                </div>
+                                <span class="lean-block-num">03</span>
+                            </div>
+                            <ul class="lean-block-list">
+                                <li><strong>Rumah digital kreator</strong> yang mengintegrasikan pembuatan portofolio, pemasaran, penjualan instan, dan perlindungan karya dalam satu platform.</li>
+                                <li><em>Slogan:</em> "Ciptakan, Bangun, Berdayakan."</li>
+                            </ul>
+                            <div class="lean-sub-box">
+                                <strong>Konsep Utama:</strong> Portofolio langsung jadi etalase jualan berlisensi resmi dengan komisi adil.
+                            </div>
+                        </div>
+
+                        <!-- 9. UNFAIR ADVANTAGE (KEUNGGULAN SULIT DITIRU) -->
+                        <div class="lean-block lean-advantage">
+                            <div class="lean-block-header">
+                                <div class="lean-block-title-wrap">
+                                    <span class="lean-block-icon">🔥</span>
+                                    <span class="lean-block-title">Unfair Advantage</span>
+                                </div>
+                                <span class="lean-block-num">09</span>
+                            </div>
+                            <ul class="lean-block-list">
+                                <li>Jejaring kreator lokal &amp; komunitas kampus yang kuat.</li>
+                                <li>Kemitraan resmi universitas &amp; organisasi kreatif.</li>
+                                <li>Sistem kurasi mutu, reputasi, &amp; legalitas lisensi.</li>
+                                <li>Ekosistem penjual &amp; pembeli yang tumbuh bersama.</li>
+                            </ul>
+                        </div>
+
+                        <!-- 5. CHANNELS (SALURAN PEMASARAN) -->
+                        <div class="lean-block lean-channels">
+                            <div class="lean-block-header">
+                                <div class="lean-block-title-wrap">
+                                    <span class="lean-block-icon">📢</span>
+                                    <span class="lean-block-title">Channels (Saluran)</span>
+                                </div>
+                                <span class="lean-block-num">05</span>
+                            </div>
+                            <ul class="lean-block-list">
+                                <li>Website resmi ZANTOVA (zantova.com).</li>
+                                <li>Instagram, TikTok, &amp; kanal media sosial interaktif.</li>
+                                <li>Komunitas kreatif &amp; organisasi mahasiswa kampus.</li>
+                                <li>Kerja sama strategis kampus, UMKM, &amp; agensi.</li>
+                            </ul>
+                        </div>
+
+                        <!-- 2. CUSTOMER SEGMENTS (SEGMEN PELANGGAN) -->
+                        <div class="lean-block lean-segments">
+                            <div class="lean-block-header">
+                                <div class="lean-block-title-wrap">
+                                    <span class="lean-block-icon">🎯</span>
+                                    <span class="lean-block-title">Customer Segments</span>
+                                </div>
+                                <span class="lean-block-num">02</span>
+                            </div>
+                            <ul class="lean-block-list">
+                                <li><strong>Penjual (Supply):</strong> Desainer grafis, ilustrator, kreator 3D, developer, &amp; mahasiswa kreatif.</li>
+                                <li><strong>Pembeli (Demand):</strong> UMKM, agensi kreatif, startup, perusahaan, &amp; masyarakat umum.</li>
+                                <li><strong>Peran:</strong> Kreator menyediakan karya, pembeli menghasilkan transaksi.</li>
+                            </ul>
+                            <div class="lean-sub-box">
+                                <strong>Target Pengguna Awal:</strong> Mahasiswa kreatif &amp; UMKM lokal yang butuh aset visual cepat.
+                            </div>
+                        </div>
+
+                        <!-- 7. COST STRUCTURE (STRUKTUR BIAYA) -->
+                        <div class="lean-block lean-cost">
+                            <div class="lean-block-header">
+                                <div class="lean-block-title-wrap">
+                                    <span class="lean-block-icon">💸</span>
+                                    <span class="lean-block-title">Cost Structure (Struktur Biaya)</span>
+                                </div>
+                                <span class="lean-block-num">07</span>
+                            </div>
+                            <ul class="lean-block-list" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;">
+                                <li>Pengembangan, riset, &amp; pemeliharaan website platform.</li>
+                                <li>Biaya server, arsitektur cloud, &amp; penyimpanan data.</li>
+                                <li>Keamanan sistem, enkripsi, legalitas, &amp; pengelolaan HKI.</li>
+                                <li>Biaya pemasaran, promosi pengguna, layanan pelanggan, &amp; operasional.</li>
+                            </ul>
+                        </div>
+
+                        <!-- 6. REVENUE STREAMS (SUMBER PENDAPATAN) -->
+                        <div class="lean-block lean-revenue">
+                            <div class="lean-block-header">
+                                <div class="lean-block-title-wrap">
+                                    <span class="lean-block-icon">💰</span>
+                                    <span class="lean-block-title">Revenue Streams (Pendapatan)</span>
+                                </div>
+                                <span class="lean-block-num">06</span>
+                            </div>
+                            <ul class="lean-block-list" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;">
+                                <li>Komisi transaksi penjualan karya (sekitar 15–20%).</li>
+                                <li>Biaya langganan keanggotaan Creator Pro bulanan/tahunan.</li>
+                                <li>Lisensi bisnis B2B untuk kebutuhan agensi &amp; perusahaan.</li>
+                                <li>Sponsorship brand &amp; kemitraan institusi / industri kreatif.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         
-        <!-- 14 / BAGIAN ALOKASI MODAL & PROFITABILITAS -->
+        <!-- 17 / BAGIAN ALOKASI MODAL & PROFITABILITAS -->
         <section id="profitabilitas" class="section-pad bg-surface">
             <div class="container reveal">
                     
                 <div class="section-header-top">
-                    <div class="section-number">15 / KEUANGAN &amp; STRATEGI MODAL</div>
+                    <div class="section-number">17 / KEUANGAN &amp; STRATEGI MODAL</div>
                     <button class="section-ppt-jump" onclick="jumpToSlide(15)">Buka Slide Ini ▶</button>
                 </div>
                 <h2 class="section-title">
@@ -5441,7 +6251,7 @@
                         <button id="footerLaunchPpt" class="button button-primary" style="padding: 6px 14px; font-size: 11px;">
                             Buka Seluruh 22 Slide PPT ▶
                         </button>
-                        <button class="button button-secondary" onclick="jumpToSlide(20)" style="padding: 6px 14px; font-size: 11px;">
+                        <button class="button button-secondary" onclick="jumpToSlide(22)" style="padding: 6px 14px; font-size: 11px;">
                             Tampilkan Slide Penutup ▶
                         </button>
                     </div>

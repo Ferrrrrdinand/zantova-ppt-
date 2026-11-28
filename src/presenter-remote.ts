@@ -12,8 +12,8 @@
 
     // State Remote
     let currentSlide: number = 0;
-    const totalSlides: number = 22;
-    let slideTitle: string = "01 / Sampul: ZANTOFA";
+    const totalSlides: number = 24;
+    let slideTitle: string = "01 / Sampul: ZANTOVA";
     let isLaser: boolean = false;
     let isSpotlight: boolean = false;
     let isDraw: boolean = false;
@@ -39,13 +39,15 @@
         "13 / Target Pasar: Segmen Pengguna",
         "14 / Model Bisnis: Monetisasi Terukur",
         "15 / Kanvas Bisnis: Grafik BMC",
-        "16 / Keuangan: Memecah Modal Hingga Profit",
-        "17 / Keunggulan: Dialog Keunggulan ZANTOVA",
-        "18 / Keunggulan: 5 Pilar Utama",
-        "19 / Traksi: Pencapaian & Validasi",
-        "20 / Tim & Peta Jalan: Pimpinan & Masa Depan",
-        "21 / Kemitraan: Peluang Kerja Sama & Apresiasi",
-        "22 / Tanya Jawab: Pertanyaan Rekan Mahasiswa"
+        "16 / Analisis SWOT: Kekuatan, Kelemahan, Peluang & Ancaman",
+        "17 / Lean Canvas: 9 Kerangka Model Startup",
+        "18 / Keuangan: Memecah Modal Hingga Profit",
+        "19 / Keunggulan: Dialog Keunggulan ZANTOVA",
+        "20 / Keunggulan: 5 Pilar Utama",
+        "21 / Traksi: Pencapaian & Validasi",
+        "22 / Tim & Peta Jalan: Pimpinan & Masa Depan",
+        "23 / Kemitraan: Peluang Kerja Sama & Apresiasi",
+        "24 / Tanya Jawab: Pertanyaan Rekan Mahasiswa"
     ];
 
     // DOM Elements

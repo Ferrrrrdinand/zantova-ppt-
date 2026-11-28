@@ -215,6 +215,66 @@
         }
     };
     /* =========================================================
+       FUNGSI BERALIH TAMPILAN ANALISIS SWOT (GLOBAL)
+       ========================================================= */
+    window.switchSwotView = function (btn, viewName) {
+        if (!btn)
+            return;
+        const container = btn.closest(".presentation-slide") || btn.closest(".section-pad") || btn.closest(".container") || document;
+        const tabBtns = container.querySelectorAll(".swot-tab-btn");
+        tabBtns.forEach(b => {
+            if (b.getAttribute("data-view") === viewName || b === btn) {
+                b.classList.add("active");
+            }
+            else {
+                b.classList.remove("active");
+            }
+        });
+        const panels = container.querySelectorAll(".swot-view-panel");
+        panels.forEach(p => {
+            if (p.getAttribute("data-view") === viewName) {
+                p.classList.add("active");
+            }
+            else {
+                p.classList.remove("active");
+            }
+        });
+        playSound(580, 0.08);
+        if (typeof adjustSlideScale === "function") {
+            setTimeout(adjustSlideScale, 30);
+        }
+    };
+    /* =========================================================
+       FUNGSI BERALIH TAMPILAN LEAN CANVAS (GLOBAL)
+       ========================================================= */
+    window.switchLeanCanvasView = function (btn, viewName) {
+        if (!btn)
+            return;
+        const container = btn.closest(".presentation-slide") || btn.closest(".section-pad") || btn.closest(".container") || document;
+        const tabBtns = container.querySelectorAll(".lean-tab-btn");
+        tabBtns.forEach(b => {
+            if (b.getAttribute("data-view") === viewName || b === btn) {
+                b.classList.add("active");
+            }
+            else {
+                b.classList.remove("active");
+            }
+        });
+        const panels = container.querySelectorAll(".lean-view-panel");
+        panels.forEach(p => {
+            if (p.getAttribute("data-view") === viewName) {
+                p.classList.add("active");
+            }
+            else {
+                p.classList.remove("active");
+            }
+        });
+        playSound(580, 0.08);
+        if (typeof adjustSlideScale === "function") {
+            setTimeout(adjustSlideScale, 30);
+        }
+    };
+    /* =========================================================
        FUNGSI BERALIH TAMPILAN PELUANG PASAR (GLOBAL)
        ========================================================= */
     window.switchMarketView = function (btn, viewName) {
@@ -619,6 +679,7 @@
             broadcastPresenterState();
         }
     }
+    window.goToSlide = goToSlide;
     /* =========================================================
        MEMULAI & MENUTUP PRESENTASI
        ========================================================= */

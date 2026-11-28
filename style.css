@@ -13541,3 +13541,472 @@ body.loupe-active .presenter-loupe {
     align-items: center;
     gap: 10px;
 }
+
+
+/* =========================================================
+   ANALISIS SWOT & LEAN CANVAS STYLING
+   ========================================================= */
+
+/* --- SWOT TABS & CONTROLS --- */
+.swot-view-tabs, .lean-view-tabs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.swot-tab-btn, .lean-tab-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    padding: 7px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #94A3B8;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.25s ease;
+}
+
+.swot-tab-btn:hover, .lean-tab-btn:hover {
+    color: #F8FAFC;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-1px);
+}
+
+.swot-tab-btn.active, .lean-tab-btn.active {
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.2) 0%, rgba(139, 92, 246, 0.25) 100%);
+    border-color: #22D3EE;
+    color: #FFFFFF;
+    box-shadow: 0 0 15px rgba(34, 211, 238, 0.25);
+}
+
+.swot-view-panel, .lean-view-panel {
+    display: none;
+    width: 100%;
+    animation: fadeInSlide 0.3s ease;
+}
+
+.swot-view-panel.active, .lean-view-panel.active {
+    display: block;
+}
+
+/* --- SWOT 4-QUADRANT MATRIX --- */
+.swot-matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(10px, 1.2vw, 16px);
+    width: 100%;
+}
+
+.swot-card {
+    background: rgba(14, 20, 36, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: clamp(12px, 1.4vw, 16px);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s ease;
+}
+
+.swot-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    opacity: 0.85;
+}
+
+.swot-card.swot-s::before { background: linear-gradient(90deg, #10B981, #06B6D4); }
+.swot-card.swot-w::before { background: linear-gradient(90deg, #F59E0B, #EF4444); }
+.swot-card.swot-o::before { background: linear-gradient(90deg, #3B82F6, #8B5CF6); }
+.swot-card.swot-t::before { background: linear-gradient(90deg, #EC4899, #F43F5E); }
+
+.swot-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.swot-card.swot-s:hover { border-color: rgba(16, 185, 129, 0.4); }
+.swot-card.swot-w:hover { border-color: rgba(245, 158, 11, 0.4); }
+.swot-card.swot-o:hover { border-color: rgba(59, 130, 246, 0.4); }
+.swot-card.swot-t:hover { border-color: rgba(244, 63, 94, 0.4); }
+
+.swot-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.swot-card-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.swot-card-icon {
+    font-size: 18px;
+}
+
+.swot-card-title {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.swot-s .swot-card-title { color: #34D399; }
+.swot-w .swot-card-title { color: #FBBF24; }
+.swot-o .swot-card-title { color: #60A5FA; }
+.swot-t .swot-card-title { color: #FB7185; }
+
+.swot-quadrant-badge {
+    font-size: 9.5px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+}
+
+.swot-s .swot-quadrant-badge { background: rgba(16, 185, 129, 0.15); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.3); }
+.swot-w .swot-quadrant-badge { background: rgba(245, 158, 11, 0.15); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.3); }
+.swot-o .swot-quadrant-badge { background: rgba(59, 130, 246, 0.15); color: #93C5FD; border: 1px solid rgba(59, 130, 246, 0.3); }
+.swot-t .swot-quadrant-badge { background: rgba(244, 63, 94, 0.15); color: #FDA4AF; border: 1px solid rgba(244, 63, 94, 0.3); }
+
+.swot-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.swot-item {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #CBD5E1;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.swot-item-bullet {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+}
+
+.swot-s .swot-item-bullet { background: #34D399; box-shadow: 0 0 6px #34D399; }
+.swot-w .swot-item-bullet { background: #FBBF24; box-shadow: 0 0 6px #FBBF24; }
+.swot-o .swot-item-bullet { background: #60A5FA; box-shadow: 0 0 6px #60A5FA; }
+.swot-t .swot-item-bullet { background: #FB7185; box-shadow: 0 0 6px #FB7185; }
+
+.swot-item strong {
+    color: #F8FAFC;
+    font-weight: 600;
+}
+
+/* --- TOWS STRATEGY MATRIX --- */
+.tows-matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(10px, 1.2vw, 14px);
+    width: 100%;
+}
+
+.tows-card {
+    background: rgba(14, 20, 36, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: clamp(12px, 1.4vw, 16px);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    transition: all 0.25s ease;
+}
+
+.tows-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(139, 92, 246, 0.4);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.tows-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.tows-card-badge {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    letter-spacing: 0.05em;
+}
+
+.tows-so .tows-card-badge { background: rgba(16, 185, 129, 0.2); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.4); }
+.tows-wo .tows-card-badge { background: rgba(59, 130, 246, 0.2); color: #60A5FA; border: 1px solid rgba(59, 130, 246, 0.4); }
+.tows-st .tows-card-badge { background: rgba(245, 158, 11, 0.2); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.4); }
+.tows-wt .tows-card-badge { background: rgba(239, 68, 68, 0.2); color: #F87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+.tows-direction {
+    font-size: 12px;
+    color: #94A3B8;
+    font-style: italic;
+}
+
+.tows-impl-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #E2E8F0;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.tows-impl-desc {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #CBD5E1;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    padding: 8px 12px;
+    border-left: 3px solid;
+}
+
+.tows-so .tows-impl-desc { border-color: #10B981; }
+.tows-wo .tows-impl-desc { border-color: #3B82F6; }
+.tows-st .tows-impl-desc { border-color: #F59E0B; }
+.tows-wt .tows-impl-desc { border-color: #EF4444; }
+
+/* --- SWOT CONCLUSION BANNER --- */
+.swot-conclusion-card {
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.08) 0%, rgba(139, 92, 246, 0.12) 100%);
+    border: 1px solid rgba(139, 92, 246, 0.35);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-top: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.swot-conclusion-icon {
+    font-size: 26px;
+    flex-shrink: 0;
+}
+
+.swot-conclusion-content h4 {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 700;
+    color: #F8FAFC;
+    margin: 0 0 6px 0;
+}
+
+.swot-conclusion-content p {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #CBD5E1;
+    margin: 0;
+}
+
+/* --- LEAN CANVAS GRID (9 BLOCKS) --- */
+.lean-canvas-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: clamp(6px, 0.8vw, 10px);
+    width: 100%;
+}
+
+.lean-block {
+    background: var(--dark-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: clamp(10px, 1.1vw, 13px);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.25s ease;
+    min-height: 110px;
+}
+
+.lean-block:hover {
+    border-color: rgba(34, 211, 238, 0.4);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    transform: translateY(-2px);
+}
+
+.lean-block-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.lean-block-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lean-block-icon {
+    font-size: 14px;
+}
+
+.lean-block-title {
+    font-family: var(--font-heading);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #F1F5F9;
+    letter-spacing: 0.02em;
+}
+
+.lean-block-num {
+    font-family: var(--font-heading);
+    font-size: 9px;
+    font-weight: 700;
+    color: #22D3EE;
+    background: rgba(34, 211, 238, 0.1);
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+.lean-block-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 11px;
+    line-height: 1.4;
+    color: #CBD5E1;
+}
+
+.lean-block-list li {
+    position: relative;
+    padding-left: 10px;
+}
+
+.lean-block-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #22D3EE;
+    font-weight: bold;
+}
+
+.lean-sub-box {
+    margin-top: auto;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.08);
+    font-size: 10px;
+    color: #94A3B8;
+}
+
+.lean-sub-box strong {
+    color: #E2E8F0;
+}
+
+/* Lean Canvas Grid Placements (Ash Maurya Model) */
+.lean-problem {
+    grid-column: 1;
+    grid-row: 1 / 3;
+}
+
+.lean-solution {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.lean-metrics {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.lean-uvp {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    background: linear-gradient(180deg, rgba(34, 211, 238, 0.08) 0%, rgba(14, 20, 36, 0.95) 100%);
+    border-color: rgba(34, 211, 238, 0.45);
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.1);
+}
+
+.lean-advantage {
+    grid-column: 4;
+    grid-row: 1;
+}
+
+.lean-channels {
+    grid-column: 4;
+    grid-row: 2;
+}
+
+.lean-segments {
+    grid-column: 5;
+    grid-row: 1 / 3;
+}
+
+.lean-cost {
+    grid-column: 1 / 4;
+    grid-row: 3;
+}
+
+.lean-revenue {
+    grid-column: 4 / 6;
+    grid-row: 3;
+}
+
+@media (max-width: 1024px) {
+    .swot-matrix-grid, .tows-matrix-grid {
+        grid-template-columns: 1fr;
+    }
+    .lean-canvas-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+    }
+    .lean-problem, .lean-solution, .lean-metrics,
+    .lean-uvp, .lean-advantage, .lean-channels,
+    .lean-segments {
+        grid-column: auto;
+        grid-row: auto;
+    }
+    .lean-cost, .lean-revenue {
+        grid-column: span 2;
+        grid-row: auto;
+    }
+}
+
+@media (max-width: 640px) {
+    .lean-canvas-grid {
+        grid-template-columns: 1fr;
+    }
+    .lean-cost, .lean-revenue {
+        grid-column: span 1;
+    }
+}
