@@ -29,7 +29,7 @@
         "05 / Masalah: Tiga Friksi Utama",
         "06 / Peluang: Potensi Pasar Global",
         "07 / Gagasan Utama: Memperkenalkan ZANTOVA",
-        "08 / Showcase Video: ZANTOVA in Action",
+        "08 / Video Promosi: ZANTOVA in Action",
         "09 / Kerangka: Analisis 5W + 1H",
         "10 / Cara Kerja: Alur Terpadu 7 Tahap",
         "11 / Produk: Rangkaian Modul Kreator",

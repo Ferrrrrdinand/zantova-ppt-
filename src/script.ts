@@ -1559,11 +1559,21 @@
         if (!deckMainVideo) return;
         
         // Cek apakah video sudah punya sumber
-        const hasSource = deckMainVideo.currentSrc || deckMainVideo.src;
+        const hasSource = (deckMainVideo as HTMLVideoElement).currentSrc || 
+                          (deckMainVideo as HTMLVideoElement).src || 
+                          (deckVideoSource && ((deckVideoSource as HTMLSourceElement).src || (deckVideoSource as HTMLSourceElement).getAttribute("src")));
         if (!hasSource) {
             // Minta pengguna memilih file video dari laptop jika belum ada sumber
             if (videoLocalFileInput) videoLocalFileInput.click();
             return;
+        }
+
+        if (!(deckMainVideo as HTMLVideoElement).currentSrc && !(deckMainVideo as HTMLVideoElement).src && deckVideoSource) {
+            const defaultSrc = (deckVideoSource as HTMLSourceElement).src || (deckVideoSource as HTMLSourceElement).getAttribute("src");
+            if (defaultSrc) {
+                (deckMainVideo as HTMLVideoElement).src = defaultSrc;
+                (deckMainVideo as HTMLVideoElement).load();
+            }
         }
 
         if (deckMainVideo.paused || forcePlay === true) {
@@ -1588,7 +1598,15 @@
 
         // Big Play Button di Poster
         if (btnBigPlayVideo) {
-            btnBigPlayVideo.addEventListener("click", () => {
+            btnBigPlayVideo.addEventListener("click", (e) => {
+                e.stopPropagation();
+                toggleDeckVideo(true);
+            });
+        }
+
+        // Klik poster overlay untuk langsung memutar video
+        if (videoPosterOverlay) {
+            videoPosterOverlay.addEventListener("click", () => {
                 toggleDeckVideo(true);
             });
         }
